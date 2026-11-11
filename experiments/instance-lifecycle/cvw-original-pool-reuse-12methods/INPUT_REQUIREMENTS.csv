@@ -1,0 +1,13 @@
+contract,method,parameter_keys,required_initial_state,required_validation
+compute,bigNumCal,{},固定原WASM；冻结参数/ctx长度与Gas上限；无账本写入,保存返回值和Gas；不得改循环拟合参考值
+compute,hashCal,{},固定原WASM；同一逻辑输入序列,Gas/返回一致，实际执行UUID二次命中
+compute,normalCal,{},固定原WASM；独立时间预算，保留慢请求,记录完整Invoke耗时；不可用bigNumCal代替
+erc721,mint,to;tokenId;metadata,先完成原合约init；合法地址；每笔独立tokenId,owner/余额/tokenInfo/元数据/事件与RWSet一致
+erc721,setApprovalForAll2,approvalFrom,approvalFrom与实际sender不同；固定身份和合法地址,读回operatorApprove键及ApprovalForAll2事件
+erc721,transferFrom,from;to;tokenId,每笔token实际存在并由from持有；先mint；合法且不同地址,旧owner减少、新owner增加、ownerOf=to、transfer事件
+exchange,buyNow,tokenId;from;to;metadata,部署并初始化identity和erc721；合法身份和地址；唯一tokenId,根+六个真实Guest子调用；最终ownerOf=to；Gas/事件/账本一致
+fact,saveAndFindByFileHash,file_hash;file_name;time,每笔唯一file_hash；固定合法time和可验证file_name,读回fileHash/fileName/time内容，保留JSON与RWSet
+identity,addWriteList,address,先初始化身份；冻结签名者；合法地址列表,实际identity状态写入并可查询；非仅检查返回字符串
+identity,isApprovedUser,address,先建白名单；确定query或invoke语义并冻结,期望true/false与账本一致；query不能计成功提交TPS
+raffle,registRaffle,peoples;level;timestamp,非空合法人员JSON；固定人员数/level/时间戳与确定性winner,登记/抽奖状态、中奖人和事件正确，防止空列表导致panic
+itinerary,saveAndQueryHistory,phone;itinerary,唯一或按协议固定phone；合法itinerary JSON；冻结历史长度,查询历史条数/内容一致，保存历史增长与RWSet

@@ -1,0 +1,13 @@
+id,dimension,observed,required,resolution,status
+D01,source_policy,c3强制true导致所有实例discard,Original Pool Reuse,未应用开关；异常回收冲突未解决,BLOCKING_PREFLIGHT
+D02,error_discard,shouldDiscard为errCount>10；panic Revert先于recover,Trap/异常实例绝不归还,不能仅删true；必须保留原predicate并可靠隔离异常,BLOCKING_PREFLIGHT
+D03,error_propagation,CallMethod err在GetGas处重写,业务错误必须保留并触发正确丢弃,静态已确认；未进行Trap动态注入,BLOCKING_PREFLIGHT
+D04,historical_formula,工具有sum与span两公式，目标表入口未知,逐方法保留原公式,待原脚本版本/原始日志/入口确认,BLOCKING_HISTORICAL_REPRODUCTION
+D05,load_config,4客户端，loop10/sleep10/thread4,可能4节点每节点1000笔但未证实,不能将该参数说成目标表协议,BLOCKING_HISTORICAL_REPRODUCTION
+D06,client_entry,历史cmc说明实际go run test.go；另有CLI工具,确认实际历史入口和版本,Go SDK/CLI/直接VM不可混称,UNRESOLVED
+D07,guest_family,c3 VM testdata与instrumented七合约hash均不同；toolkit=instrumented,历史部署WASM精确对应,候选可恢复，目标表部署hash未知,UNRESOLVED
+D08,query_vs_commit,12方法Gas脚本isApprovedUser走get,成功提交TPS需唯一已提交TxID,query应另报；不静默改为invoke,UNRESOLVED
+D09,legacy_parser,跳首条/固定源码行号/方法过滤前累分母/失败未过滤,分子分母明确且不丢失败慢交易,保留旧解析语义，另列干净指标,CONFIRMED_DIFFERENCE
+D10,pool_close,原close无join；旧Fresh已有addInstanceC阻塞证据,正常关闭及后台排空,本轮未验证且不得修改关闭协议绕过,BLOCKING_LIFECYCLE_CERTIFICATION
+D11,input_state,只有候选参数生成器，无原始批次payload/账本快照,写操作合法、初态可重复验证,待冻结身份/唯一key/授权和下游Guest,UNRESOLVED
+D12,historical_rows,用户给出12参考值，无原表批次日志关联,仅作核对，不拟合TPS,N/A差距；不归因未测性能,REFERENCE_ONLY

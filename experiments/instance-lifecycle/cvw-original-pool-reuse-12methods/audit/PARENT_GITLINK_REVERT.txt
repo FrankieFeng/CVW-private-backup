@@ -1,0 +1,36 @@
+Repo: /home/frankie/mygitprojects/chainmaker-vm-wasmer
+Commit: dc8be53a8d40dcfbd343869a340fa810387eba1b
+644: // RevertInstance revert instance to pool
+645: func (p *vmPool) RevertInstance(instance *wrappedInstance) {
+646: 	if p.shouldDiscard(instance) {
+647: 		go func() {
+648: 			p.removeInstanceC <- struct{}{}
+649: 			p.addInstanceC <- struct{}{}
+650: 			p.CloseInstance(instance)
+651: 		}()
+652: 		//p.log.Debugf(" vmPool handling an `remove instance` Signal")
+653: 		//p.currentSize--
+654: 		//
+655: 		//p.log.Debugf(" vmPool handling an `add instance` Signal")
+656: 		//p.grow(1)
+657: 		//p.CloseInstance(instance)
+658: 	} else {
+659: 		p.instances <- instance
+660: 	}
+661: }
+662:
+663: // NewInstance create a wasmer instance directly, for cross contract call
+664: func (p *vmPool) NewInstance() (*wrappedInstance, error) {
+665: 	return p.newInstanceFromModule()
+666: }
+667:
+668: // CloseInstance close a wasmer instance directly, for cross contract call
+669: func (p *vmPool) CloseInstance(instance *wrappedInstance) {
+670: 	if instance != nil {
+671: 		if err := CallDeallocate(instance.wasmInstance); err != nil {
+672: 			p.log.Errorf("CallDeallocate(...) error: %v", err)
+673: 		}
+674: 		instance.wasmInstance.Close()
+675: 		instance = nil
+676: 		p.log.Debugf("instance closed.")
+677: 	}

@@ -1,0 +1,123 @@
+
+HISTORICAL FILE /home/frankie/mygitprojects/CVW/experiments/instance-lifecycle/original-cvw-pool-diagnostic/raw_logs/O1-compute-hashCal-1/console.log
+83: 2026-11-10 19:18:37.819	[INFO]	[Vm] @chain02	v2@v2.4.0/runtime.go:165	contract invoke finished, tx:diag-target-0, contractName:compute, contractMethod:hashCal, runtimeContractResult:0, gasUsed:3072
+84: 2026-11-10 19:18:37.819	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:667	instance not reused, instance id: d63bfa3235ae4377bfbcc001174b45ea, errCount: 0
+85: 2026-11-10 19:18:37.819	[DEBUG]	[Vm] @chain02	v2@v2.4.0/runtime.go:65	wasmer runtime invoke[diag-target-0]: used gas 3072  used time 2
+86: 2026-11-10 19:18:37.819	[INFO]	step21c-real-fixture	v2@v2.4.0/vm_factory.go:438	invoke vm, tx id:diag-target-0, contractName:compute, contractMethod:hashCal, runtime type:WASMER, runtimeContractResult:0 ,startTime:1794309517817966262, endTime:1794309517819163221, executionTime:0.001197 s
+87: 2026-11-10 19:18:37.819	[DEBUG]	step21c-real-fixture	v2@v2.4.0/tx_sim_context.go:767	txSimContext[diag-target-0] access db spend time:0
+88: 2026-11-10 19:18:37.819	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:693	CallDeallocate site=CloseInstance instance_id=d63bfa3235ae4377bfbcc001174b45ea
+89: 2026-11-10 19:18:37.819	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:752	[compute_1.0.0] wasiEnv release freelist_len=1
+90: 2026-11-10 19:18:37.819	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:705	instance closed.
+91: ORIGINAL_DIAG {"event":"target","pools":[{"contract_pool":"compute_1.0.0","inventory_after_response":3,"store_native":"0x44c4300","store_wrapper":"0xc00045a660"}],"position":0,"receipt":{"label":"target-0","tx_id":"diag-target-0","contract":"compute","method":"hashCal","business_input":{},"before_hash":"fee9cb7c5fc89c6409383d9df23719f61b77600df50276456b2972242944e29a","after_hash":"fee9cb7c5fc89c6409383d9df23719f61b77600df50276456b2972242944e29a","runcontract_wall_ns_not_primary_metric":1449065,"status":0,"actual_result":{"result":"c3VjY2VzcyBoYXNoQ2FsIDJmNDlmZDc1Zjk1MGYyZjUxM2RlNTgzZjAxMDVlY2U0MTljMzRlMDkyNjNkYjg3MDEzZTYyNzI0ZWVhOGI0NGQ=","gas_used":3072},"actual_rwset":{"tx_id":"diag-target-0"},"inclusive_call_records_do_not_sum":null}}
+92: ORIGINAL_DIAG {"event":"request_window_end","ns":6029219}
+93: 2026-11-10 19:18:37.819	[INFO]	[Vm] @chain02	v2@v2.4.0/vm_instances_manager.go:141	close pool compute_1.0.0
+94: ORIGINAL_DIAG {"event":"CloseAllVmPool_returned","ns":86633,"warning":"signal return is not native cleanup completion"}
+95: 2026-11-10 19:18:37.820	[INFO]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:1289	new instance id: ed53d937deea4a3cadff12134666137e
+96: endNew:1794309517820386345
+97: 2026-11-10 19:18:37.820	[INFO]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:1181	vm pool grow size = 1
+98: 2026-11-10 19:18:37.820	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:1134	[compute_1.0.0] vmPool handling an `remove instance` Signal
+99: 2026-11-10 19:18:37.820	[DEBUG]	[Vm] @chain02	v2@v2.4.0/vm_pool.go:1106	[compute_1.0.0] vmPool handling an `close` Signal
+
+HISTORICAL FILE /home/frankie/mygitprojects/CVW/experiments/instance-lifecycle/original-cvw-pool-diagnostic/raw_logs/O1-compute-hashCal-1/console.log
+128: testing.runTests(0xc0001380f0, {0x2b45960, 0x9, 0x9}, {0x7?, 0xc0003e0f40?, 0x304d140?})
+129: 	/usr/local/go/src/testing/testing.go:2475 +0x4b4
+130: testing.(*M).Run(0xc00044e6e0)
+131: 	/usr/local/go/src/testing/testing.go:2337 +0x63a
+132: main.main()
+133: 	_testmain.go:71 +0x9b
+134:
+135: goroutine 6 [chan send]:
+136: chainmaker.org/chainmaker/vm-wasmer/v2.(*vmPool).RevertInstance.func1()
+137: 	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-diagnostic/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go:674 +0x5a
+138: created by chainmaker.org/chainmaker/vm-wasmer/v2.(*vmPool).RevertInstance in goroutine 21
+139: 	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-diagnostic/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go:668 +0x154
+140:
+141:     original_diagnostic_test.go:29: original pool background tasks still present
+142: --- FAIL: TestOriginalDiagnostic (2.56s)
+143: FAIL
+144: coverage: 15.1% of statements in chainmaker.org/chainmaker/vm-wasmer/v2, chainmaker.org/chainmaker/vm/v2
+145: Finished with result: exit-code
+
+HISTORICAL FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/readme.txt
+1: vmwasmer测试：
+2: 1.对标准库插桩
+3: go run ./instrumenter-go -input /usr/local/go/src -out-dir /usr/local/go-version/go1.24.1/src  -consume-gas-only
+4:
+5: 2.对合约插桩 并自动复制到vmwasmer的testdata目录
+6: python3 /home/projects/CVW/chainmaker/testdata-instrument/copy_wasm_to_vm_testdata_instrument.py
+7:
+8: 3.运行合约测试
+9: cd /home/projects/CVW/chainmaker
+10: go run run_testinvoke.go -name compute -method bigNumCal -type go -times 100
+11: go run run_testinvoke.go -name compute -method hashCal -type go -times 100
+12: go run run_testinvoke.go -name compute -method normalCal -type go -times 100
+13: go run run_testinvoke.go -name erc721 -method mint -type go -times 100
+14: go run run_testinvoke.go -name erc721 -method setApprovalForAll2 -type go -times 100
+15: go run run_testinvoke.go -name erc721 -method transferFrom -type go -times 100
+16: go run run_testinvoke.go -name exchange -method buyNow -type go -times 100
+17: go run run_testinvoke.go -name fact -method saveAndFindByFileHash -type go -times 100
+18: go run run_testinvoke.go -name identity -method addWriteList -type go -times 100
+19: go run run_testinvoke.go -name identity -method isApprovedUser -type go -times 100
+20: go run run_testinvoke.go -name raffle -method registRaffle -type go -times 100
+21: go run run_testinvoke.go -name itinerary -method saveAndQueryHistory -type go -times 100
+22:
+23: 进行cmc测试：
+24: 1.适配go1.24.0环境
+25: 已经集成到编译脚本
+26: 2.重新编译长安链
+27: ./build_release.sh
+28: 3.启动节点集群
+29: ./cluster_quick_start.sh normal
+30: 4.运行压测程序
+31: go run test.go
+32: 5.关闭脚本
+33: ./cluster_quick_stop.sh
+34: 清除记录
+35: ./cluster_quick_stop.sh clean
+36:
+37: 是否会重复导入合约？
+
+HISTORICAL FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/clients.yml
+1: node_num: 4
+
+HISTORICAL FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/chainmaker_performance_test.log.2026062313
+1: 2026/06/23 13:33:41 Init.go:319: ====================== 可配置参数 ======================
+2: 2026/06/23 13:33:41 Init.go:320: config.ContractParameters: &parallel.ContractParameters{ContractName:"compute", ContractType:"go", RuntimeType:"WASMER", ContractMethod:"hashCal", Params:"", FileName:"compute"}
+3: 2026/06/23 13:33:41 Init.go:321: config.PressureParameters: &parallel.PressureParameters{ThreadNum:0, LoopNum:100, SleepTime:0, AddOption:"no", ClimbTime:0}
+4: 2026/06/23 13:33:41 Init.go:345: ====================== 安装合约 ======================
+5: 2026/06/23 13:33:44 Init.go:460: BlockStart:2
+6: 2026/06/23 13:33:44 Init.go:461: resp.ContractResult.Code: 0
+7: 2026/06/23 13:33:44 Init.go:462: resp.ContractResult.Message:
+8: 2026/06/23 13:33:44 parallel_claim.go:674: ============ 开始非并发、顺序执行压测 ============
+9: 2026/06/23 13:37:27 parallel_claim.go:55: 压测结束，等待20秒后读取日志统计...
+10: 2026/06/23 13:37:51 parallel_claim.go:489: gas一致性: true, 本轮节点间误差: 0.000000%
+11: 2026/06/23 13:37:51 parallel_claim.go:492: 节点org1: matched=400, avgGas=3180.00, min=3180, max=3180
+12: 2026/06/23 13:37:51 parallel_claim.go:492: 节点org2: matched=400, avgGas=3180.00, min=3180, max=3180
+13: 2026/06/23 13:37:51 parallel_claim.go:492: 节点org3: matched=400, avgGas=3180.00, min=3180, max=3180
+14: 2026/06/23 13:37:51 parallel_claim.go:492: 节点org4: matched=400, avgGas=3180.00, min=3180, max=3180
+15: 2026/06/23 13:37:51 parallel_claim.go:431: 文件/home/projects/chainmaker-go/build/release/chainmaker-v2.4.0_alpha-wx-org2.chainmaker.org/log/system.log.2026062313 成功复制到 /home/projects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/experimentlog/system.log.20260623133751
+16: 2026/06/23 13:37:51 parallel_claim.go:754: 并发数: 0
+17: 2026/06/23 13:37:51 parallel_claim.go:755: timeStart: 2026-06-23 13:33:44 1782192824909535380 timeEnd: 2026-06-23 13:37:27 1782193047338692831
+18: 2026/06/23 13:37:51 parallel_claim.go:756: txNum: 1600 totalExecutionTime: 0.48269665241241455078125 s TPS: 3314.711285332336
+
+HISTORICAL FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/chainmaker_performance_test.log.2026082511
+1: 2026/08/25 11:45:13 Init.go:331: ====================== 可配置参数 ======================
+2: 2026/08/25 11:45:13 Init.go:332: config.ContractParameters: &parallel.ContractParameters{ContractName:"erc721", ContractType:"go", RuntimeType:"WASMER", ContractMethod:"mint", Params:"", FileName:"erc721"}
+3: 2026/08/25 11:45:13 Init.go:333: config.PressureParameters: &parallel.PressureParameters{ThreadNum:4, LoopNum:10, SleepTime:10, AddOption:"no", ClimbTime:0}
+4: 2026/08/25 11:45:13 Init.go:357: ====================== 安装合约 ======================
+5: 2026/08/25 11:45:16 Init.go:472: BlockStart:2
+6: 2026/08/25 11:45:16 Init.go:473: resp.ContractResult.Code: 0
+7: 2026/08/25 11:45:16 Init.go:474: resp.ContractResult.Message:
+8: 2026/08/25 11:45:16 parallel_claim.go:556: ============ 开始压测 ============
+9: 2026/08/25 11:45:16 parallel_claim.go:69: 压测结束，等待交易池清空(timeout=90s)...
+10: 2026/08/25 11:45:20 parallel_claim.go:105: 交易池已清空，继续读日志统计
+11: 2026/08/25 11:45:20 parallel_claim.go:546: gas一致性: false, 本轮节点间误差: 0.026827%
+12: 2026/08/25 11:45:20 parallel_claim.go:549: 节点org1: matched=40, avgGas=20909.05, min=20554, max=20920
+13: 2026/08/25 11:45:20 parallel_claim.go:549: 节点org2: matched=40, avgGas=20909.05, min=20554, max=20920
+14: 2026/08/25 11:45:20 parallel_claim.go:549: 节点org3: matched=816, avgGas=20914.66, min=20554, max=20920
+15: 2026/08/25 11:45:20 parallel_claim.go:549: 节点org4: matched=40, avgGas=20909.05, min=20554, max=20920
+16: 2026/08/25 11:45:20 parallel_claim.go:488: 文件/home/projects/chainmaker-go/build/release/chainmaker-v2.4.0_alpha-wx-org1.chainmaker.org/log/system.log.2026082511 成功复制到 /home/projects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/experimentlog/system.log.20260825114520
+17: 2026/08/25 11:45:20 parallel_claim.go:699: 并发数: 1
+18: 2026/08/25 11:45:20 parallel_claim.go:700: timeStart: 2026-08-25 11:45:16 1787629516731883714 timeEnd: 2026-08-25 11:45:19 1787629519300656784
+19: 2026/08/25 11:45:20 parallel_claim.go:701: txNum: 936 totalExecutionTime: 2.5687730312347412109375 s TPS: 364.3762895723599
+20: 2026/08/25 11:45:20 parallel_proposing_block.go:167: 出块报告: propose 2 块(41 tx), commit 8 条 -> /home/projects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/experimentlog/proposing_block_report.log.20260825114520

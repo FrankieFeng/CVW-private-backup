@@ -1,0 +1,1249 @@
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go L25-45
+25: const (
+26: 	// refresh vmPool time, use for grow or shrink
+27: 	defaultRefreshTime = time.Hour * 12
+28:
+29: 	// the max pool size for every contract
+30: 	defaultMaxSize = 10
+31: 	// the min pool size
+32: 	defaultMinSize = 5
+33: 	// grow pool size
+34: 	defaultChangeSize = 5
+35: 	// if get instance avg time greater than this value, should grow pool, Millisecond as unit
+36: 	defaultDelayTolerance = 10
+37: 	// if apply times greater than this value, should grow pool
+38: 	defaultApplyThreshold = 100
+39: 	// if wasmer instance invoke error more than N times, should close and discard this instance
+40: 	defaultDiscardCount = 10
+41: 	// max recycled wasiEnvs kept per contract pool. Cap is a safety net against
+42: 	// unbounded Tokio runtime accumulation if release/acquire ordering regresses;
+43: 	// steady-state freelist stays near concurrent discard depth (≤ pool size).
+44: 	defaultWasiFreelistMax = 10
+45: )
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go L628-680
+628: func (p *vmPool) GetInstance() *wrappedInstance {
+629:
+630: 	var instance *wrappedInstance
+631: 	// get instance from vm pool
+632: 	select {
+633: 	case instance = <-p.instances:
+634: 		// concurrency safe here
+635: 		atomic.AddInt32(&p.useCount, 1)
+636: 		instance.lastUseTime = utils.CurrentTimeMillisSeconds()
+637: 		return instance
+638: 	default:
+639: 		// nothing
+640: 	}
+641: 	if instance == nil {
+642: 		log.Debugf("can't get wrappedInstance from vmPool.")
+643: 	}
+644:
+645: 	// if we cannot get it right now, send apply signal and wait
+646: 	// add wait time to total delay
+647: 	curTimeMS1 := utils.CurrentTimeMillisSeconds()
+648: 	go func() {
+649: 		p.applySignalC <- struct{}{}
+650: 		log.Debugf("send 'applySignal' to vmPool.")
+651: 	}()
+652:
+653: 	instance = <-p.instances
+654: 	log.Debugf("got an wrappedInstance from vmPool.")
+655: 	atomic.AddInt32(&p.useCount, 1)
+656: 	curTimeMS2 := utils.CurrentTimeMillisSeconds()
+657: 	instance.lastUseTime = curTimeMS2
+658: 	elapsedTimeMS := int32(curTimeMS2 - curTimeMS1)
+659: 	atomic.AddInt32(&p.totalDelay, elapsedTimeMS)
+660:
+661: 	return instance
+662: }
+663:
+664: // RevertInstance revert instance to pool
+665: func (p *vmPool) RevertInstance(instance *wrappedInstance) {
+666: 	if true || p.shouldDiscard(instance) {
+667: 		p.log.Debugf("instance not reused, instance id: %s, errCount: %d", instance.id, instance.errCount)
+668: 		go func() {
+669: 			// Close first so wasiEnv is on freelist before grow→acquireWasiEnv.
+670: 			// Previously addInstanceC ran before CloseInstance, causing freelist
+671: 			// misses + Finalize storms and unbounded freelist growth under load.
+672: 			p.CloseInstance(instance)
+673: 			p.removeInstanceC <- struct{}{}
+674: 			p.addInstanceC <- struct{}{}
+675: 		}()
+676: 	} else {
+677: 		p.instances <- instance
+678: 	}
+679: }
+680:
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go L1016-1208
+1016: 	config.PushMeteringMiddleware(1e19, opmap, fnmap, "")
+1017:
+1018: 	//如果不设置默认上限为256页
+1019: 	config.MaxPagesLimit(512)
+1020:
+1021: 	engine := wasmergo.NewEngineWithConfig(config)
+1022: 	store := wasmergo.NewStore(engine)
+1023: 	if err := wasmergo.ValidateModule(store, byteCode); err != nil {
+1024: 		return nil, fmt.Errorf("[%s_%s], byte code validation failed, err = %v", contractId.Name, contractId.Version, err)
+1025: 	}
+1026:
+1027: 	startTime := time.Now().UnixNano()
+1028: 	module, err := wasmergo.NewModule(store, byteCode, log)
+1029: 	endTime := time.Now().UnixNano()
+1030: 	compileTime = float64(endTime-startTime) / 1e9
+1031: 	if err != nil {
+1032: 		return nil, fmt.Errorf("[%s_%s], byte code compile failed", contractId.Name, contractId.Version)
+1033: 	}
+1034: 	log.Debugf("[%s_%s], new module success", contractId.Name, contractId.Version)
+1035:
+1036: 	vmPool := &vmPool{
+1037: 		contractId:      contractId,
+1038: 		byteCode:        byteCode,
+1039: 		store:           store,
+1040: 		module:          module,
+1041: 		instances:       make(chan *wrappedInstance, defaultMaxSize),
+1042: 		currentSize:     0,
+1043: 		useCount:        0,
+1044: 		totalDelay:      0,
+1045: 		applyGrowCount:  0,
+1046: 		applySignalC:    make(chan struct{}),
+1047: 		removeInstanceC: make(chan struct{}),
+1048: 		addInstanceC:    make(chan struct{}),
+1049: 		closeC:          make(chan struct{}),
+1050: 		resetC:          make(chan struct{}),
+1051: 		log:             log,
+1052: 	}
+1053:
+1054: 	instance, err := vmPool.newInstanceFromModule()
+1055: 	vmPool.initialMemory, err = instance.wasmInstance.Exports.GetMemory("memory")
+1056: 	if err != nil {
+1057: 		return nil, fmt.Errorf("[%s_%s], byte code compile failed, %s", contractId.Name, contractId.Version, err.Error())
+1058: 	}
+1059:
+1060: 	vmPool.CloseInstance(instance)
+1061: 	log.Infof("vm pool verify byteCode finish.")
+1062:
+1063: 	go vmPool.startRefreshingLoop()
+1064: 	log.Infof("vm pool startRefreshingLoop...")
+1065: 	return vmPool, nil
+1066: }
+1067:
+1068: // startRefreshingLoop refreshing loop manages the vm pool
+1069: // all grow and shrink operations are called here
+1070: func (p *vmPool) startRefreshingLoop() {
+1071:
+1072: 	refreshTimer := time.NewTimer(defaultRefreshTime)
+1073:
+1074: 	key := p.contractId.Name + "_" + p.contractId.Version
+1075: 	for {
+1076: 		select {
+1077: 		case <-p.applySignalC:
+1078: 			log.Debug("vmPool handling an `apply` Signal")
+1079: 			p.applyGrowCount++
+1080: 			if p.shouldGrow() {
+1081: 				log.Debugf("vmPool should grow %v wrappedInstance.", defaultChangeSize)
+1082: 				p.grow(defaultChangeSize)
+1083: 				p.applyGrowCount = 0
+1084: 				p.log.Infof("[%s] vm pool grows by %d, the current size is %d",
+1085: 					key, defaultChangeSize, p.currentSize)
+1086: 			}
+1087: 		case <-refreshTimer.C:
+1088: 			p.log.Debugf("[%s] vmPool handling an `refresh` Signal", key)
+1089: 			if p.shouldGrow() {
+1090: 				p.grow(defaultChangeSize)
+1091: 				p.applyGrowCount = 0
+1092: 				p.log.Infof("[%s] vm pool grows by %d, the current size is %d",
+1093: 					key, defaultChangeSize, p.currentSize)
+1094: 			} else if p.shouldShrink() {
+1095: 				p.shrink(defaultChangeSize)
+1096: 				p.log.Infof("[%s] vm pool shrinks by %d, the current size is %d",
+1097: 					key, defaultChangeSize, p.currentSize)
+1098: 			}
+1099:
+1100: 			// other go routine may modify useCount & totalDelay
+1101: 			// so we use atomic operation here
+1102: 			atomic.StoreInt32(&p.useCount, 0)
+1103: 			atomic.StoreInt32(&p.totalDelay, 0)
+1104: 			refreshTimer.Reset(defaultRefreshTime)
+1105: 		case <-p.closeC:
+1106: 			p.log.Debugf("[%s] vmPool handling an `close` Signal", key)
+1107: 			refreshTimer.Stop()
+1108: 			for p.currentSize > 0 {
+1109: 				instance := <-p.instances
+1110: 				p.CloseInstance(instance)
+1111: 				p.currentSize--
+1112: 			}
+1113: 			close(p.instances)
+1114: 			// Drop freelist refs; GC finalizers may call wasi_env_delete (threads
+1115: 			// still may not reclaim — process is shutting this pool down).
+1116: 			p.wasiMu.Lock()
+1117: 			p.freeWasiEnvs = nil
+1118: 			p.wasiMu.Unlock()
+1119: 			p.module.Close()
+1120: 			p.store.Close()
+1121: 			return
+1122: 		case <-p.resetC:
+1123: 			p.log.Debugf("[%s] vmPool handling an `reset` Signal", key)
+1124: 			for p.currentSize > 0 {
+1125: 				instance := <-p.instances
+1126: 				p.CloseInstance(instance)
+1127: 				p.currentSize--
+1128: 			}
+1129: 			close(p.instances)
+1130: 			// Keep recycled wasiEnvs across reset; grow() will reuse them.
+1131: 			p.instances = make(chan *wrappedInstance, defaultMaxSize)
+1132: 			p.grow(defaultMinSize)
+1133: 		case <-p.removeInstanceC:
+1134: 			p.log.Debugf("[%s] vmPool handling an `remove instance` Signal", key)
+1135: 			p.currentSize--
+1136: 		case <-p.addInstanceC:
+1137: 			p.log.Debugf("[%s] vmPool handling an `add instance` Signal", key)
+1138: 			p.grow(1)
+1139: 		}
+1140: 	}
+1141: }
+1142:
+1143: // shouldGrow grow vm pool when
+1144: // 1. current size + grow size <= max size, AND
+1145: // 2.1. apply count >= apply threshold, OR
+1146: // 2.2. average delay > delay tolerance (int operation here is safe)
+1147: func (p *vmPool) shouldGrow() bool {
+1148: 	if p.currentSize < defaultMinSize {
+1149: 		return true
+1150: 	}
+1151:
+1152: 	if p.currentSize+defaultChangeSize <= defaultMaxSize {
+1153: 		if p.applyGrowCount > defaultApplyThreshold {
+1154: 			return true
+1155: 		}
+1156:
+1157: 		if p.getAverageDelay() > int32(defaultDelayTolerance) {
+1158: 			return true
+1159: 		}
+1160:
+1161: 		if p.currentSize < int32(defaultMinSize) {
+1162: 			return true
+1163: 		}
+1164: 	}
+1165: 	return false
+1166: }
+1167:
+1168: func (p *vmPool) grow(count int32) {
+1169: 	for count > 0 {
+1170: 		size := int32(defaultChangeSize)
+1171: 		if count < size {
+1172: 			size = count
+1173: 		}
+1174: 		count -= size
+1175:
+1176: 		for i := int32(0); i < size; i++ {
+1177: 			instance, _ := p.newInstanceFromModule()
+1178: 			p.instances <- instance
+1179: 			atomic.AddInt32(&p.currentSize, 1)
+1180: 		}
+1181: 		p.log.Infof("vm pool grow size = %d", size)
+1182: 	}
+1183: }
+1184:
+1185: // shouldShrink shrink vm pool when
+1186: // 1. current size > min size, AND
+1187: // 2. average delay <= delay tolerance (int operation here is safe)
+1188: func (p *vmPool) shouldShrink() bool {
+1189: 	if p.currentSize > defaultMinSize && p.getAverageDelay() <=
+1190: 		int32(defaultDelayTolerance) && p.currentSize > defaultChangeSize {
+1191: 		return true
+1192: 	}
+1193: 	return false
+1194: }
+1195:
+1196: func (p *vmPool) shrink(count int32) {
+1197: 	for i := int32(0); i < count; i++ {
+1198: 		instance := <-p.instances
+1199: 		p.CloseInstance(instance)
+1200: 		p.currentSize--
+1201: 	}
+1202: }
+1203:
+1204: // shouldDiscard discard instance when
+1205: // error count times more than defaultDiscardCount
+1206: func (p *vmPool) shouldDiscard(instance *wrappedInstance) bool {
+1207: 	return instance.errCount > defaultDiscardCount
+1208: 	//return true
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_pool.go L1229-1325
+1229: func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
+1230: 	startTime := time.Now().UnixNano()
+1231: 	fmt.Printf("startNew:%d\n", startTime)
+1232: 	vb := GetVmBridgeManager()
+1233: 	env := CMEnvironment{
+1234: 		instance: nil,
+1235: 		memory:   nil,
+1236: 	}
+1237:
+1238: 	wasiEnv, err := p.acquireWasiEnv()
+1239: 	if err != nil {
+1240: 		panic(fmt.Sprintf("Error creating WASI environment: %v", err))
+1241: 	}
+1242:
+1243: 	importObject, err := wasiEnv.GenerateImportObject(p.store, p.module)
+1244: 	if err != nil {
+1245: 		p.releaseWasiEnv(wasiEnv)
+1246: 		return nil, err
+1247: 	}
+1248:
+1249: 	imports, err := vb.GetImports(p.store, &env, importObject)
+1250: 	if imports == nil && err != nil {
+1251: 		p.releaseWasiEnv(wasiEnv)
+1252: 		return nil, errors.New("get imports failed when new instance from module, because of " + err.Error())
+1253: 	}
+1254:
+1255: 	wasmInstance, err := wasmergo.NewInstance(p.module, imports)
+1256: 	if err != nil {
+1257: 		p.releaseWasiEnv(wasiEnv)
+1258: 		p.log.Errorf("newInstanceFromModule fail: %s", err.Error())
+1259: 		return nil, err
+1260: 	}
+1261: 	p.log.Debugf("newInstanceFromModule success")
+1262:
+1263: 	err = wasiEnv.Initialize(p.store, wasmInstance)
+1264: 	if err != nil {
+1265: 		wasmInstance.Close()
+1266: 		p.releaseWasiEnv(wasiEnv)
+1267: 		return nil, err
+1268: 	}
+1269: 	// 如果有wasi，获取并执行 WASI start 函数
+1270: 	start, _ := wasmInstance.Exports.GetWasiStartRawFunction()
+1271: 	if start != nil {
+1272: 		start.Call()
+1273: 	}
+1274:
+1275: 	env.instance = wasmInstance
+1276: 	env.memory, _ = wasmInstance.Exports.GetMemory("memory")
+1277:
+1278: 	//limitsAgain := env.memory.Type().Limits()
+1279: 	//fmt.Printf("env.memory.limit %+v\n", limitsAgain)
+1280: 	//fmt.Printf("env.memory dataSize %d字节 %d页\n", env.memory.DataSize(), env.memory.Size())
+1281: 	instance := &wrappedInstance{
+1282: 		id:           uuid.GetUUID(),
+1283: 		wasmInstance: wasmInstance,
+1284: 		wasiEnv:      wasiEnv,
+1285: 		lastUseTime:  utils.CurrentTimeMillisSeconds(),
+1286: 		createTime:   utils.CurrentTimeMillisSeconds(),
+1287: 		errCount:     0,
+1288: 	}
+1289: 	p.log.Infof("new instance id: %s", instance.id)
+1290: 	//WarmUpFunction := "testgasWarmUp"
+1291: 	//runtimeFn, err := wasmInstance.Exports.GetRawFunction(WarmUpFunction)
+1292: 	//if err != nil {
+1293: 	//	//p.log.Infof("WarmUpFunction [%s] not export, err = %v", WarmUpFunction, err)
+1294: 	//} else {
+1295: 	//	defer runtimeFn.Close()
+1296: 	//	runtimeFn.Call()
+1297: 	//	p.log.Infof("WarmUpFunction [%s] success", WarmUpFunction)
+1298: 	//}
+1299: 	endTime := time.Now().UnixNano()
+1300: 	fmt.Printf("endNew:%d\n", endTime)
+1301: 	newInstanceTime += float64(endTime-startTime) / 1e9
+1302: 	return instance, nil
+1303: }
+1304:
+1305: // getAverageDelay average delay calculation here maybe not so accurate due to concurrency
+1306: // but we can still use it to decide grow/shrink or not
+1307: func (p *vmPool) getAverageDelay() int32 {
+1308: 	delay := atomic.LoadInt32(&p.totalDelay)
+1309: 	count := atomic.LoadInt32(&p.useCount)
+1310: 	if count == 0 {
+1311: 		return 0
+1312: 	}
+1313: 	return delay / count
+1314: }
+1315:
+1316: // reset the pool instances
+1317: func (p *vmPool) reset() {
+1318: 	p.resetC <- struct{}{}
+1319: }
+1320:
+1321: // close the pool
+1322: func (p *vmPool) close() {
+1323: 	close(p.closeC)
+1324: }
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go L44-169
+44: func (r *RuntimeInstance) Invoke(contract *commonPb.Contract, method string, byteCode []byte,
+45: 	parameters map[string][]byte, txContext protocol.TxSimContext, gasUsed uint64) (
+46: 	contractResult *commonPb.ContractResult, specialTxType protocol.ExecOrderTxType) {
+47:
+48: 	r.log.Debugf("called invoke for tx:%s", txContext.GetTx().Payload.TxId)
+49: 	logStr := fmt.Sprintf("wasmer runtime invoke[%s]: ", txContext.GetTx().Payload.TxId)
+50: 	startTime := utils.CurrentTimeMillisSeconds()
+51: 	blockVersion := txContext.GetBlockVersion()
+52:
+53: 	// set default return value
+54: 	contractResult = &commonPb.ContractResult{
+55: 		Code:    uint32(0),
+56: 		Result:  nil,
+57: 		Message: "",
+58: 	}
+59: 	specialTxType = protocol.ExecOrderTxTypeNormal
+60:
+61: 	var instanceInfo *wrappedInstance
+62: 	defer func() {
+63: 		endTime := utils.CurrentTimeMillisSeconds()
+64: 		logStr = fmt.Sprintf("%s used time %d", logStr, endTime-startTime)
+65: 		r.log.Debugf(logStr)
+66: 		panicErr := recover()
+67: 		if panicErr != nil {
+68: 			contractResult.Code = 1
+69: 			contractResult.Message = fmt.Sprint(panicErr)
+70: 			r.log.Infof("panic recover err:%v", panicErr)
+71: 			if instanceInfo != nil {
+72: 				instanceInfo.errCount++
+73: 			}
+74: 			specialTxType = protocol.ExecOrderTxTypeNormal
+75: 		}
+76: 	}()
+77:
+78: 	// if cross contract call, then new instance
+79: 	if txContext.GetDepth() > 0 {
+80: 		//var err error
+81: 		//instanceInfo, err = r.pool.NewInstance()
+82: 		//defer r.pool.CloseInstance(instanceInfo)
+83: 		//if err != nil {
+84: 		//	panic(err)
+85: 		//}
+86: 		r.log.Debugf("depth>0 before get instance for tx: %s", txContext.GetTx().Payload.TxId)
+87: 		instanceInfo = r.pool.GetInstance()
+88: 		r.log.Debugf("depth>0 after get instance for tx: %s", txContext.GetTx().Payload.TxId)
+89: 		defer r.pool.RevertInstance(instanceInfo)
+90: 	} else {
+91: 		r.log.Debugf("before get instance for tx: %s", txContext.GetTx().Payload.TxId)
+92: 		instanceInfo = r.pool.GetInstance()
+93: 		r.log.Debugf("after get instance for tx: %s", txContext.GetTx().Payload.TxId)
+94: 		defer r.pool.RevertInstance(instanceInfo)
+95: 	}
+96:
+97: 	instance := instanceInfo.wasmInstance
+98: 	gasLimit := runtimeGasLimit
+99: 	availableGas := gasLimit
+100: 	if gasUsed < gasLimit {
+101: 		availableGas = gasLimit - gasUsed
+102: 	} else {
+103: 		availableGas = 0
+104: 	}
+105: 	r.log.Debugf("gasLimit:%d", availableGas)
+106: 	setGasErr := setGasByExport(instance, availableGas)
+107: 	if setGasErr != nil {
+108: 		panic(setGasErr)
+109: 	}
+110:
+111: 	var sc = NewSimContext(method, r.log, r.chainId)
+112: 	defer sc.removeCtxPointer()
+113: 	sc.Contract = contract
+114: 	sc.TxSimContext = txContext
+115: 	sc.ContractResult = contractResult
+116: 	sc.parameters = parameters
+117: 	sc.Instance = instance
+118: 	sc.SpecialTxType = protocol.ExecOrderTxTypeNormal
+119:
+120: 	//运行中如果死循环或者gas超值，它会自动中止，返回unreachable的err
+121: 	err := sc.CallMethod(instance)
+122: 	//r.log.Infof("contract invoke finished, tx:%s, call method err is %s",
+123: 	//	txContext.GetTx().Payload.TxId, err)
+124: 	if err != nil {
+125: 		r.log.Infof("contract invoke failed, %s, tx: %s", err, txContext.GetTx().Payload.TxId)
+126: 	}
+127: 	specialTxType = sc.SpecialTxType
+128:
+129: 	// gas Log
+130: 	gasRemaining, err := getGasByExport(instance)
+131: 	if err != nil {
+132: 		panic(err)
+133: 	}
+134: 	//这里用于判断是否属于gas超支的err
+135: 	//注意这里判断条件是有问题的，以前是判断GetGasRemaining<=0，但是gasremaining是uint64无符号，
+136: 	//所以如果gas消耗完，要么是GetGasRemaining=0或GetGasRemaining=uint64的max
+137: 	if gasRemaining == 0 || gasRemaining == ^uint64(0) {
+138: 		err = fmt.Errorf("contract invoke failed, out of gas %d, tx: %s", runtimeGasLimit,
+139: 			txContext.GetTx().Payload.TxId)
+140: 	}
+141: 	gas := gasLimit - gasRemaining
+142: 	logStr += fmt.Sprintf("used gas %d ", gas)
+143: 	contractResult.GasUsed = gas
+144:
+145: 	if err != nil {
+146: 		contractResult.Code = 1
+147: 		msg := fmt.Sprintf("contract invoke failed, %s, tx: %s", err.Error(), txContext.GetTx().Payload.TxId)
+148: 		r.log.Infof(msg)
+149: 		contractResult.Message = msg
+150: 		if method == InitContractFunc && txContext.GetBlockVersion() >= 2201 {
+151: 			r.instancesManager.CloseAVmPool(contract)
+152: 		} else {
+153: 			instanceInfo.errCount++
+154: 		}
+155: 		return
+156: 	} else if blockVersion >= 2030100 && contractResult.Code != 0 {
+157: 		if method == InitContractFunc || method == UpgradeContractFunc {
+158: 			r.instancesManager.CloseAVmPool(contract)
+159: 		} else {
+160: 			instanceInfo.errCount++
+161: 		}
+162: 	}
+163: 	contractResult.ContractEvent = sc.ContractEvent
+164: 	contractResult.GasUsed = gas
+165: 	r.log.Infof("contract invoke finished, tx:%s, contractName:%s, contractMethod:%s, runtimeContractResult:%d, gasUsed:%d",
+166: 		txContext.GetTx().Payload.TxId, contract.Name, method, sc.ContractResult.Code, gas)
+167:
+168: 	return
+169: }
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go L55-170
+55: func (sc *SimContext) CallMethod(instance *wasmer.Instance) error {
+56: 	var bytes []byte
+57:
+58: 	runtimeFn, err := instance.Exports.GetRawFunction(protocol.ContractRuntimeTypeMethod)
+59: 	if err != nil {
+60: 		return fmt.Errorf("method [%s] not export, err = %v", protocol.ContractRuntimeTypeMethod, err)
+61: 	}
+62: 	defer runtimeFn.Close()
+63:
+64: 	sdkType, err := runtimeFn.Call()
+65: 	if err != nil {
+66: 		return err
+67: 	}
+68:
+69: 	runtimeSdkType, ok := sdkType.(int32)
+70: 	if !ok {
+71: 		return fmt.Errorf("sdkType is not int32 type")
+72: 	}
+73: 	//runtimeSdkType := int32(2)
+74: 	//长安链原本go的wasm程序用的是GASM（wazero）跑的，这里是个语言和运行时检查，我添加了int32(commonPb.RuntimeType_GASM) == runtimeSdkType
+75: 	//让wasmer也可以跑go的wasm程序
+76: 	if int32(commonPb.RuntimeType_WASMER) == runtimeSdkType || int32(commonPb.RuntimeType_GASM) == runtimeSdkType {
+77:
+78: 		//这个ctxptr是递增的，导致后面ec.Marshal序列化长度不一样，从而导致原本后面在allocateFunc.Call(lengthOfSubject)把参数写入内存的gas计量会有小误差
+79: 		//sc.Log.Debugf("length of ctx_ptr %d", len(sc.parameters[protocol.ContractContextPtrParam]))
+80: 		sc.parameters[protocol.ContractContextPtrParam] = []byte(strconv.Itoa(int(sc.CtxPtr)))
+81:
+82: 		//这个CONTRACT_BYTECODE在合约部署阶段会把这个当作上下文参数传过来，由于标准go编译的wasm太长了，导致上下文创建不出来，为此手动把这个参数设置为空
+83: 		//rust、tinygo没有这个问题是因为他们的字节码比较短
+84: 		sc.parameters["CONTRACT_BYTECODE"] = []byte("")
+85: 		ec := serialize.NewEasyCodecWithMap(sc.parameters)
+86: 		bytes = ec.Marshal()
+87: 	} else {
+88: 		return fmt.Errorf("runtime type error, expect rust:[%d], but got %d",
+89: 			uint64(commonPb.RuntimeType_WASMER), runtimeSdkType)
+90: 	}
+91:
+92: 	return sc.callContract(instance, sc.method, bytes)
+93: }
+94:
+95: func (sc *SimContext) callContract(instance *wasmer.Instance, methodName string, bytes []byte) error {
+96:
+97: 	sc.Log.Debugf("sc.Contract = %v", sc.Contract)
+98: 	sc.Log.Debugf("sc.method = %v", sc.method)
+99: 	//sc.Log.Debugf("sc.parameters = %v", sc.parameters)
+100:
+101: 	//不知道为什么反复调用情况下，这个lengthOfSubject并不是一个固定值，会有一些大小差异，导致allocateFunc.Call(lengthOfSubject)这个函数它的gas开销有所出入
+102: 	//如果按照之前的方法在runtime.go中进行插桩的话对gas结果存在影响，是否应该对我们需要的exportFunc进行插桩？
+103: 	//已解决，有个参数ctxptr是递增的，导致后面ec.Marshal序列化长度不一样，从而导致原本后面在allocateFunc.Call(lengthOfSubject)把参数写入内存的gas计量会有小误差
+104: 	lengthOfSubject := len(bytes)
+105:
+106: 	allocateFunc, err := instance.Exports.GetRawFunction(protocol.ContractAllocateMethod)
+107: 	if err != nil {
+108: 		return fmt.Errorf("method [%s] not export, err = %v", protocol.ContractAllocateMethod, err)
+109: 	}
+110: 	defer allocateFunc.Close()
+111: 	sc.Log.Debugf("lengthOfSubject: %d", lengthOfSubject)
+112:
+113: 	// Allocate memory for the subject, and get a pointer to it.
+114: 	allocateResult, err := allocateFunc.Call(lengthOfSubject)
+115: 	if err != nil {
+116: 		sc.Log.Errorf("contract invoke %s failed, %s", protocol.ContractAllocateMethod, err.Error())
+117: 		return fmt.Errorf("%s invoke failed. There may not be enough memory or CPU", protocol.ContractAllocateMethod)
+118: 	}
+119: 	dataPtr, ok := allocateResult.(int32)
+120: 	if !ok {
+121: 		return fmt.Errorf("allocateResult is not int32 type")
+122: 	}
+123:
+124: 	// Write the subject into the memory.
+125: 	// 经测试instance.Exports.GetMemory("memory")并不会影响开销，应该只有Call的会影响
+126: 	exportMemory, err := instance.Exports.GetMemory("memory")
+127: 	if err != nil {
+128: 		return fmt.Errorf("[%s] can't get exported memory, err = %v", protocol.ContractAllocateMethod, err)
+129: 	}
+130: 	memory := exportMemory.Data()[dataPtr:]
+131:
+132: 	//copy(memory, bytes)
+133: 	for nth := 0; nth < lengthOfSubject; nth++ {
+134: 		memory[nth] = bytes[nth]
+135: 	}
+136:
+137: 	exportFunc, err := instance.Exports.GetRawFunction(methodName)
+138: 	if err != nil {
+139: 		//if methodName == "init_contract" {
+140: 		//	sc.Log.Debugf("init_contract not export")
+141: 		//	return nil
+142: 		//}
+143: 		if sc.TxSimContext.GetBlockVersion() < 2200 {
+144: 			return fmt.Errorf("method [%s] not export", methodName)
+145: 		}
+146: 		return fmt.Errorf("find method [%s] failed, err = %v", methodName, err)
+147: 	}
+148: 	defer exportFunc.Close()
+149: 	// Calls the `invoke` exported function. Given the pointer to the subject.
+150: 	_, err = exportFunc.Call()
+151: 	if err != nil {
+152: 		return err
+153: 	}
+154: 	sc.Log.Debugf("contract invoke success")
+155:
+156: 	return err
+157: }
+158:
+159: // CallDeallocate deallocate vm memory before closing the instance
+160: func CallDeallocate(instance *wasmer.Instance) error {
+161: 	// TODO 这里setgaslimit是否会影响gas计量？
+162: 	instance.SetGasLimit(1e19)
+163: 	// TODO 这里deallocate，主要是因为原本做法参数是写在合约实例的全局变量，这里把合约实例的参数argsmap设置为空
+164: 	deallocFunc, err := instance.Exports.GetFunction(protocol.ContractDeallocateMethod)
+165: 	if err != nil {
+166: 		return err
+167: 	}
+168: 	_, err = deallocFunc(0)
+169: 	return err
+170: 	//return nil
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_instances_manager.go L43-180
+43: func (m *InstancesManager) NewRuntimeInstance(
+44: 	txSimContext protocol.TxSimContext,
+45: 	chainId, method, codePath string,
+46: 	contract *commonPb.Contract,
+47: 	byteCode []byte,
+48: 	log protocol.Logger) (protocol.RuntimeInstance, error) {
+49: 	var err error
+50: 	if contract == nil || contract.Name == "" || contract.Version == "" {
+51: 		err = fmt.Errorf("contract id is nil")
+52: 		m.log.Warn(err)
+53: 		return nil, err
+54: 	}
+55:
+56: 	if len(byteCode) == 0 {
+57: 		err = fmt.Errorf("[%s_%s], byte code is nil", contract.Name, contract.Version)
+58: 		m.log.Warn(err)
+59: 		return nil, err
+60: 	}
+61:
+62: 	pool, err := m.getVmPool(contract, byteCode)
+63: 	if err != nil || pool == nil {
+64: 		return nil, err
+65: 	}
+66:
+67: 	runtime := &RuntimeInstance{
+68: 		pool:             pool,
+69: 		log:              m.log,
+70: 		chainId:          m.chainId,
+71: 		instancesManager: m,
+72: 	}
+73:
+74: 	return runtime, nil
+75: }
+76:
+77: // CloseRuntimeInstance comment at next version
+78: func (m *InstancesManager) CloseRuntimeInstance(
+79: 	contractName string,
+80: 	contractVersion string) error {
+81: 	m.log.Debugf("wasmer instance manager => close runtime instance => %v(%v)", contractName, contractVersion)
+82: 	contract := commonPb.Contract{
+83: 		Name:    contractName,
+84: 		Version: contractVersion,
+85: 	}
+86:
+87: 	m.CloseAVmPool(&contract)
+88: 	return nil
+89: }
+90:
+91: func (m *InstancesManager) getVmPool(contractId *commonPb.Contract, byteCode []byte) (*vmPool, error) {
+92: 	var err error
+93: 	key := contractId.Name + "_" + contractId.Version
+94:
+95: 	m.m.RLock()
+96: 	pool, ok := m.instanceMap[key]
+97: 	m.m.RUnlock()
+98: 	if !ok {
+99: 		m.m.Lock()
+100: 		defer m.m.Unlock()
+101:
+102: 		pool, ok = m.instanceMap[key]
+103: 		if !ok {
+104: 			start := utils.CurrentTimeMillisSeconds()
+105: 			m.log.Infof("[%s] init vm pool start", key)
+106:
+107: 			pool, err = newVmPool(contractId, byteCode, m.log)
+108: 			if err != nil {
+109: 				return nil, err
+110: 			}
+111:
+112: 			pool.grow(defaultMinSize)
+113: 			m.instanceMap[key] = pool
+114: 			end := utils.CurrentTimeMillisSeconds()
+115: 			m.log.Infof("[%s] init vmPool done, currentSize=%d, spend %dms", key, pool.currentSize, end-start)
+116: 		}
+117: 	}
+118: 	return pool, err
+119: }
+120:
+121: // CloseAVmPool close the contract vm pool
+122: func (m *InstancesManager) CloseAVmPool(contractId *commonPb.Contract) {
+123: 	m.m.Lock()
+124: 	defer m.m.Unlock()
+125:
+126: 	key := contractId.Name + "_" + contractId.Version
+127: 	pool, ok := m.instanceMap[key]
+128: 	if ok {
+129: 		m.log.Infof("close pool %s", key)
+130: 		pool.close()
+131: 		delete(m.instanceMap, key)
+132: 	}
+133: }
+134:
+135: // CloseAllVmPool close all contract vm pool
+136: func (m *InstancesManager) CloseAllVmPool() {
+137: 	m.m.Lock()
+138: 	defer m.m.Unlock()
+139:
+140: 	for key, pool := range m.instanceMap {
+141: 		m.log.Infof("close pool %s", key)
+142: 		pool.close()
+143: 	}
+144: 	m.instanceMap = make(map[string]*vmPool)
+145: }
+146:
+147: // ResetAVmPool reset a contract vm pool install
+148: // FIXME: 确认函数名是否多了字符A？@taifu
+149: func (m *InstancesManager) ResetAVmPool(contractId *commonPb.Contract) {
+150: 	m.m.Lock()
+151: 	defer m.m.Unlock()
+152:
+153: 	key := contractId.Name + "_" + contractId.Version
+154: 	pool, ok := m.instanceMap[key]
+155: 	if ok {
+156: 		m.log.Infof("reset pool %s", key)
+157: 		pool.reset()
+158: 	}
+159: }
+160:
+161: // ResetAllPool reset all contract pool instance
+162: func (m *InstancesManager) ResetAllPool() {
+163: 	m.m.Lock()
+164: 	defer m.m.Unlock()
+165:
+166: 	for key, pool := range m.instanceMap {
+167: 		m.log.Infof("reset pool %s", key)
+168: 		pool.reset()
+169: 	}
+170: }
+171:
+172: // StartVM comment at next version
+173: func (m *InstancesManager) StartVM() error {
+174: 	return nil
+175: }
+176:
+177: // StopVM comment at next version
+178: func (m *InstancesManager) StopVM() error {
+179: 	return nil
+180: }
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm/v2@v2.4.0/vm_factory.go L390-444
+390: 	}
+391:
+392: 	//new instance
+393: 	runtimeInstance, err := vmInstancesManager.NewRuntimeInstance(txContext, m.ChainId, method, m.WxvmCodePath,
+394: 		contract, byteCode, m.Log)
+395: 	if err != nil {
+396: 		contractResult.Message = fmt.Sprintf("failed to create vm runtime, contract: %s, %s",
+397: 			contract.Name, err.Error())
+398: 		return contractResult, protocol.ExecOrderTxTypeNormal, commonPb.TxStatusCode_CREATE_RUNTIME_INSTANCE_FAILED
+399: 	}
+400:
+401: 	sender, creator, origin, orderTxType, statusCode, err := m.getMember(contract, txContext, runtimeType)
+402: 	if err != nil {
+403: 		contractResult.Message = err.Error()
+404: 		return contractResult, orderTxType, statusCode
+405: 	}
+406:
+407: 	m.setParams(parameters, txContext, sender, creator, origin, txId)
+408:
+409: 	// calc the gas used by byte code
+410: 	// gasUsed := uint64(GasPerByte * len(byteCode))
+411:
+412: 	m.Log.Debugf("invoke vm, tx id:%s, tx type:%+v, contractId:%+v, method:%+v,"+
+413: 		" runtime type:%+v, byte code len:%+v, params:%+v",
+414: 		txId, txType, contract, method, runtimeType, len(byteCode), len(parameters))
+415:
+416: 	// begin save point for sql
+417: 	var dbTransaction protocol.SqlDBTransaction
+418: 	if m.ChainConf.ChainConfig().Contract.EnableSqlSupport && txType != commonPb.TxType_QUERY_CONTRACT {
+419: 		txKey := commonPb.GetTxKeyWith(txContext.GetBlockProposer().MemberInfo, txContext.GetBlockHeight())
+420: 		dbTransaction, err = txContext.GetBlockchainStore().GetDbTransaction(txKey)
+421: 		if err != nil {
+422: 			contractResult.Message = fmt.Sprintf("get db transaction from [%s] error %+v", txKey, err)
+423: 			return contractResult, protocol.ExecOrderTxTypeNormal, commonPb.TxStatusCode_INTERNAL_ERROR
+424: 		}
+425: 		err := dbTransaction.BeginDbSavePoint(txId)
+426: 		if err != nil {
+427: 			m.Log.Warn("[%s] begin db save point error, %s", txId, err.Error())
+428: 		}
+429: 		//txContext.Put(contractId.Name, []byte("target"), []byte("mysql")) // for dag
+430: 	}
+431: 	//记录开始时间
+432: 	startTime := time.Now().UnixNano()
+433: 	runtimeContractResult, specialTxType := runtimeInstance.Invoke(contract, method, byteCode, parameters, txContext,
+434: 		gasUsed)
+435: 	//记录结束时间。并写入日志
+436: 	endTime := time.Now().UnixNano()
+437: 	executionTime := float64(endTime-startTime) / 1e9
+438: 	m.Log.Infof("invoke vm, tx id:%s, contractName:%+v, contractMethod:%+v, runtime type:%+v, runtimeContractResult:%d ,startTime:%d, endTime:%d, executionTime:%.6f s",
+439: 		txId, contractName, method, runtimeType, runtimeContractResult.Code, startTime, endTime, executionTime)
+440: 	if runtimeContractResult.Code == 0 {
+441: 		return runtimeContractResult, specialTxType, commonPb.TxStatusCode_SUCCESS
+442: 	}
+443: 	if m.ChainConf.ChainConfig().Contract.EnableSqlSupport && txType != commonPb.TxType_QUERY_CONTRACT {
+444: 		err := dbTransaction.RollbackDbSavePoint(txId)
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm/v2@v2.4.0/tx_sim_context.go L934-1020
+934: func (s *txSimContextImpl) CallContract(caller, contract *common.Contract, method string, byteCode []byte,
+935: 	parameter map[string][]byte, gasUsed uint64, refTxType common.TxType) (
+936: 	*common.ContractResult, protocol.ExecOrderTxType, common.TxStatusCode) {
+937: 	s.gasUsed = gasUsed
+938: 	s.currentDepth = s.currentDepth + 1
+939: 	defer func() {
+940: 		s.currentDepth--
+941: 	}()
+942:
+943: 	// exceed max depth, return err
+944: 	if s.currentDepth > protocol.CallContractDepth {
+945: 		contractResult := &common.ContractResult{
+946: 			Code:    uint32(1),
+947: 			Result:  nil,
+948: 			Message: fmt.Sprintf("CallContract too depth %d", s.currentDepth),
+949: 		}
+950: 		return contractResult, protocol.ExecOrderTxTypeNormal, common.TxStatusCode_CONTRACT_TOO_DEEP_FAILED
+951: 	}
+952: 	s.txRWSetWithDepth[s.currentDepth] = make(map[string]*rwSet)
+953:
+954: 	//exceed gas limit, return err
+955: 	if s.gasUsed > protocol.GasLimit {
+956: 		contractResult := &common.ContractResult{
+957: 			Code:   uint32(1),
+958: 			Result: nil,
+959: 			Message: fmt.Sprintf("There is not enough gas, gasUsed %d GasLimit %d ",
+960: 				gasUsed, int64(protocol.GasLimit)),
+961: 		}
+962: 		return contractResult, protocol.ExecOrderTxTypeNormal, common.TxStatusCode_CONTRACT_FAIL
+963: 	}
+964:
+965: 	//if byte code null, get it
+966: 	if len(byteCode) == 0 && contract.RuntimeType != common.RuntimeType_DOCKER_GO &&
+967: 		contract.RuntimeType != common.RuntimeType_GO {
+968: 		dbByteCode, err := s.GetContractBytecode(contract.Name)
+969: 		if err != nil {
+970: 			return nil, protocol.ExecOrderTxTypeNormal, common.TxStatusCode_CONTRACT_FAIL
+971: 		}
+972: 		byteCode = dbByteCode
+973: 	}
+974:
+975: 	if s.blockVersion >= blockVersion2300 && caller != nil && caller.Address != "" {
+976: 		if caller.RuntimeType == common.RuntimeType_GO || s.blockVersion >= 2030100 {
+977: 			parameter[protocol.ContractCrossCallerParam] = []byte(caller.Address)
+978: 		}
+979: 	}
+980:
+981: 	if err := s.verifyCallContract(contract, method, s.blockVersion); err != nil {
+982: 		resultMsg := fmt.Sprintf("the tx has no right to call contract `%v:%v`", contract.Name, method)
+983: 		s.logger.Warnf("tx[%v] call contract failed: %s", s.tx.Payload.TxId, err)
+984: 		result := callContractResult{
+985: 			depth:        s.currentDepth,
+986: 			gasUsed:      s.gasUsed,
+987: 			result:       []byte(resultMsg),
+988: 			contractName: contract.Name,
+989: 			method:       method,
+990: 			param:        parameter,
+991: 		}
+992: 		s.hisResult = append(s.hisResult, &result)
+993: 		s.currentResult = []byte(resultMsg)
+994:
+995: 		return &common.ContractResult{
+996: 			Code:    1,
+997: 			Message: resultMsg,
+998: 		}, protocol.ExecOrderTxTypeNormal, common.TxStatusCode_CONTRACT_FAIL
+999: 	}
+1000:
+1001: 	// call `vmManager` to run contract
+1002: 	r, specialTxType, code := s.vmManager.RunContract(contract, method, byteCode, parameter, s, gasUsed, refTxType)
+1003:
+1004: 	// set result of the call contract
+1005: 	result := callContractResult{
+1006: 		depth:        s.currentDepth,
+1007: 		gasUsed:      s.gasUsed,
+1008: 		result:       r.Result,
+1009: 		contractName: contract.Name,
+1010: 		method:       method,
+1011: 		param:        parameter,
+1012: 	}
+1013: 	s.hisResult = append(s.hisResult, &result)
+1014: 	s.currentResult = r.Result
+1015:
+1016: 	if r.Code != 0 {
+1017: 		if s.blockVersion < 2300 {
+1018: 			s.commitRWSetToPreDepth()
+1019: 			return r, specialTxType, code
+1020: 		}
+
+FILE /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/testdata/exchange/exchange.go L30-110
+30: //go:wasmexport buyNow
+31: func buyNow() {
+32: 	ctx := sdk.NewSimContext()
+33:
+34: 	tokenId, _ := ctx.ArgString(paramToken)
+35: 	from, _ := ctx.ArgString(paramFrom)
+36: 	to, _ := ctx.ArgString(paramTo)
+37: 	metadata, _ := ctx.ArgString(paramMetaData)
+38:
+39: 	if tokenId == "" || from == "" || to == "" {
+40: 		ctx.ErrorResult("tokenId/from/to should not be empty")
+41: 		return
+42: 	}
+43:
+44: 	// 添加白名单
+45: 	args := map[string][]byte{
+46: 		"address": []byte(from + "," + to),
+47: 	}
+48: 	resp, code := ctx.CallContract("identity", "addWriteList", args)
+49: 	if code != sdk.SUCCESS || string(resp) != "add write list success" {
+50: 		ctx.Log("[buyNow] addWriteList failed: " + string(resp))
+51: 		ctx.ErrorResult("[buyNow] addWriteList failed" + " " + string(resp))
+52: 		return
+53: 	}
+54:
+55: 	// 检查from是否在白名单
+56: 	args = map[string][]byte{"address": []byte(from)}
+57: 	resp, code = ctx.CallContract("identity", "isApprovedUser", args)
+58: 	if code != sdk.SUCCESS || string(resp) != trueString {
+59: 		ctx.ErrorResult("address[" + from + "] not registered")
+60: 		return
+61: 	}
+62:
+63: 	// 检查to是否在白名单
+64: 	args = map[string][]byte{"address": []byte(to)}
+65: 	resp, code = ctx.CallContract("identity", "isApprovedUser", args)
+66: 	if code != sdk.SUCCESS || string(resp) != trueString {
+67: 		ctx.ErrorResult("address[" + to + "] not registered")
+68: 		return
+69: 	}
+70:
+71: 	// 向from铸造 NFT
+72: 	args = map[string][]byte{
+73: 		"to":       []byte(from),
+74: 		"tokenId":  []byte(tokenId),
+75: 		"metadata": []byte(metadata),
+76: 	}
+77: 	resp, code = ctx.CallContract("erc721", "mint", args)
+78: 	if code != sdk.SUCCESS || string(resp) != "mint success" {
+79: 		ctx.Log("[buyNow] mint failed: " + string(resp))
+80: 		ctx.ErrorResult("[buyNow] mint failed")
+81: 		return
+82: 	}
+83:
+84: 	// 设置 from 的资产授权
+85: 	args = map[string][]byte{
+86: 		"approvalFrom": []byte(from),
+87: 	}
+88: 	resp, code = ctx.CallContract("erc721", "setApprovalForAll2", args)
+89: 	if code != sdk.SUCCESS || string(resp) != "setApprovalForAll2 success" {
+90: 		ctx.Log("[buyNow] setApprovalForAll2 failed: " + string(resp))
+91: 		ctx.ErrorResult("[buyNow] setApprovalForAll2 failed")
+92: 		return
+93: 	}
+94:
+95: 	// erc721 NFT 转移 from -> to
+96: 	args = map[string][]byte{
+97: 		"from":    []byte(from),
+98: 		"to":      []byte(to),
+99: 		"tokenId": []byte(tokenId),
+100: 	}
+101: 	resp, code = ctx.CallContract("erc721", "transferFrom", args)
+102: 	if code != sdk.SUCCESS || string(resp) != "transfer success" {
+103: 		ctx.ErrorResult("erc721 transferFrom error: " + string(resp))
+104: 		return
+105: 	}
+106: 	spender, _ := ctx.GetSenderPk()
+107: 	ctx.EmitEvent("buyNow", from+to+spender)
+108: 	ctx.SuccessResult("buyNow success")
+109: 	return
+110: }
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/parallel_claim.go L133-214
+133: func getLastTimestamp(logFilePath string) ([]TransactionRunningInfo, int64, int64, int64) {
+134: 	// 正则表达式匹配交易信息
+135: 	logPattern := regexp.MustCompile(`tx id:(?P<txid>[a-f0-9]+),\s*` +
+136: 		`contractName:(?P<contractName>[^,]+),\s*` +
+137: 		`contractMethod:(?P<contractMethod>[^,]+),\s*` +
+138: 		`runtime type:(?P<runtime_type>\w+),\s*` +
+139: 		`runtimeContractResult:(?P<runtimeContractResult>\d+)\s*,\s*` +
+140: 		`startTime:(?P<startTime>\d+),\s*` +
+141: 		`endTime:(?P<endTime>\d+),\s*` +
+142: 		`executionTime:(?P<executionTime>[\d.]+) s`)
+143:
+144: 	var txData []TransactionRunningInfo
+145: 	var minStartTime int64 = 1<<63 - 1 // 设为 int64 最大值
+146: 	var maxEndTime int64 = 0
+147: 	var totalExecutionTime int64 = 0
+148: 	// 打开日志文件
+149: 	file, err := os.Open(logFilePath)
+150: 	if err != nil {
+151: 		fmt.Println("无法打开文件:", logFilePath, "错误:", err)
+152: 		return nil, 0, 0, 0
+153: 	}
+154: 	defer file.Close()
+155: 	cnt := 0
+156: 	scanner := bufio.NewScanner(file)
+157: 	for scanner.Scan() {
+158: 		line := scanner.Text()
+159: 		//vm2.3.1"vm_factory.go:417" vm2.3.7"vm_factory.go:380" vm2.4.0"vm_factory.go:438"
+160: 		if strings.Contains(line, "vm_factory.go:438") { // 仅匹配包含特定标识的行
+161:
+162: 			matches := logPattern.FindStringSubmatch(line)
+163: 			if matches != nil {
+164: 				//第一个匹配的是安装合约执行的结果，跳过
+165: 				if cnt == 0 {
+166: 					cnt++
+167: 					continue
+168: 				}
+169: 				// 提取匹配组
+170: 				txId := matches[1]
+171: 				thisContractName := matches[2]
+172: 				thisContractMethod := matches[3]
+173: 				runtimeType := matches[4]
+174: 				runtimeContractResult, _ := strconv.Atoi(matches[5])
+175: 				startTime, _ := strconv.ParseInt(matches[6], 10, 64)
+176: 				endTime, _ := strconv.ParseInt(matches[7], 10, 64)
+177: 				//这个executionTime是在虚拟机执行的时候直接计算了，保留了6位小数，为了提高计算精度最好还是自己弄
+178: 				executionTime, _ := strconv.ParseFloat(matches[8], 64)
+179: 				totalExecutionTime += endTime - startTime
+180: 				//如果合约执行结果失败跳过
+181: 				//if runtimeContractResult != 0 || thisContractName != ContractName || thisContractMethod != contractMethod {
+182: 				//	continue
+183: 				//}
+184: 				if thisContractName != ContractName || thisContractMethod != contractMethod {
+185: 					continue
+186: 				}
+187: 				transaction := TransactionRunningInfo{
+188: 					txId:                  txId,
+189: 					contractName:          ContractName,
+190: 					contractMethod:        contractMethod,
+191: 					RuntimeType:           runtimeType,
+192: 					RuntimeContractResult: runtimeContractResult,
+193: 					StartTime:             startTime,
+194: 					EndTime:               endTime,
+195: 					ExecutionTime:         executionTime,
+196: 				}
+197: 				txData = append(txData, transaction)
+198: 				// 更新最小开始时间 & 最大结束时间
+199: 				if startTime < minStartTime {
+200: 					minStartTime = startTime
+201: 				}
+202: 				if endTime > maxEndTime {
+203: 					maxEndTime = endTime
+204: 				}
+205: 			}
+206: 		}
+207: 	}
+208:
+209: 	if len(txData) > 0 && maxEndTime > minStartTime {
+210:
+211: 	} else {
+212: 		fmt.Printf("文件: %s, 没有有效交易数据\n", logFilePath)
+213: 	}
+214:
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/parallel_claim.go L678-704
+678: 		txNum = txNum + currentTxNum
+679: 		totalExecutionTime = totalExecutionTime + currentTotalExecutionTime
+680: 	}
+681: 	printGasConsistency(nodeGasStats)
+682: 	distDir := "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/experimentlog"
+683: 	copyFile(lastSrcPath, distDir)
+684: 	//timeStart := pTimeStart
+685: 	timeStart := time.Unix(0, minStartTime)
+686: 	dateStart := timeStart.Format("2006-01-02 15:04:05")
+687: 	timeEnd := time.Unix(0, maxEndTime)
+688: 	dateEnd := timeEnd.Format("2006-01-02 15:04:05")
+689: 	//fmt.Println(timeStart.UnixNano(), timeEnd.UnixNano())
+690: 	// txNum交易数
+691: 	//txNum := LoopNum * ThreadNum * Clientslen*Clientslen
+692: 	// txNum为实际虚拟机执行成功的交易数,如果全都正常完成的话等于loop_num*thread_num* Clientslen*Clientslen
+693: 	count := float64(txNum)
+694: 	timeResult := float64(maxEndTime-minStartTime) / 1e9
+695:
+696: 	datahandler.TestResult.TxNum = txNum
+697: 	datahandler.TestResult.TPS = count / timeResult
+698:
+699: 	logger.Logger.Printf("并发数: %d\n", ThreadNum)
+700: 	logger.Logger.Println("timeStart:", dateStart, timeStart.UnixNano(), "timeEnd:", dateEnd, timeEnd.UnixNano())
+701: 	logger.Logger.Println("txNum:", txNum, "totalExecutionTime:", strconv.FormatFloat(timeResult, 'g', 30, 32)+" s",
+702: 		"TPS:", count/timeResult)
+703: 	//totalTimeMap := make(map[int64]int64)
+704: 	//for key, _ := range txIdMap {
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/parallel_claim.go L794-817
+794: 		txNum = txNum + currentTxNum
+795: 		totalExecutionTime = totalExecutionTime + currentTotalExecutionTime
+796: 	}
+797: 	printGasConsistency(nodeGasStats)
+798: 	distDir := "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/log/experimentlog"
+799: 	copyFile(lastSrcPath, distDir)
+800:
+801: 	timeStart := time.Unix(0, minStartTime)
+802: 	dateStart := timeStart.Format("2006-01-02 15:04:05")
+803: 	timeEnd := time.Unix(0, maxEndTime)
+804: 	dateEnd := timeEnd.Format("2006-01-02 15:04:05")
+805: 	count := float64(txNum)
+806: 	timeResult := float64(totalExecutionTime) / 1e9
+807:
+808: 	datahandler.TestResult.TxNum = txNum
+809: 	datahandler.TestResult.TPS = count / timeResult
+810:
+811: 	logger.Logger.Printf("并发数: %d\n", ThreadNum)
+812: 	logger.Logger.Println("timeStart:", dateStart, timeStart.UnixNano(), "timeEnd:", dateEnd, timeEnd.UnixNano())
+813: 	logger.Logger.Println("txNum:", txNum, "totalExecutionTime:", strconv.FormatFloat(timeResult, 'g', 30, 32)+" s",
+814: 		"TPS:", count/timeResult)
+815: 	fmt.Println("timeStart:", dateStart, timeStart.UnixNano(), "timeEnd:", dateEnd, timeEnd.UnixNano(), "totalExecutionTime:", strconv.FormatFloat(timeResult, 'g', 30, 32)+" s",
+816: 		"TPS:", count/timeResult)
+817: 	return nil
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/Init.go L260-310
+260:
+261: 	yamlFile1, err := os.ReadFile("/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/clients.yml")
+262: 	if err != nil {
+263: 		logger.Logger.Panic("打开文件失败:", err)
+264: 	}
+265: 	err = yaml.Unmarshal(yamlFile1, &ClientsParameter)
+266: 	if err != nil {
+267: 		logger.Logger.Panic(err)
+268: 	}
+269: 	Clientslen = ClientsParameter.NodeNum // 节点个数
+270:
+271: 	yamlFile, err := os.ReadFile("/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/const_config.yml")
+272: 	if err != nil {
+273: 		logger.Logger.Panic("打开文件失败:", err)
+274: 	}
+275: 	err = yaml.Unmarshal(yamlFile, &ConfigurableParameter)
+276: 	if err != nil {
+277: 		logger.Logger.Panic(err)
+278: 	}
+279: 	//num := fmt.Sprintf("%08v", rand.Intn(99999999))
+280: 	Model = ConfigurableParameter.ChainParameters.Model // 身份认证模式
+281: 	//ContractName = ConfigurableParameter.ContractParameters.ContractName + num  // 智能合约名称
+282: 	ContractName = ConfigurableParameter.ContractParameters.ContractName // 智能合约名称
+283: 	FileName = ConfigurableParameter.ContractParameters.FileName
+284: 	ContractType = ConfigurableParameter.ContractParameters.ContractType // 智能合约类型
+285: 	fmt.Println(ContractType)
+286: 	RuntimeTypeString = ConfigurableParameter.ContractParameters.RuntimeType // 智能合约语言类型
+287: 	contractMethod = ConfigurableParameter.ContractParameters.ContractMethod // 智能合约被压测方法
+288:
+289: 	//if judgeAdmin(ContractName, contractMethod) {
+290: 	//	Clientslen = 1
+291: 	//}
+292:
+293: 	ThreadNum = ConfigurableParameter.PressureParameters.ThreadNum / Clientslen // 单次并发进程数,总并发进程/节点数
+294: 	AddOption = ConfigurableParameter.PressureParameters.AddOption
+295: 	// 压测并发次数
+296: 	if AddOption == "yes" {
+297: 		LoopNum = ConfigurableParameter.PressureParameters.LoopNum + 10*loopi
+298: 	} else {
+299: 		LoopNum = ConfigurableParameter.PressureParameters.LoopNum
+300: 	}
+301:
+302: 	SleepTime = ConfigurableParameter.PressureParameters.SleepTime // 并发间隔,单位ms
+303: 	ClimbTime = ConfigurableParameter.PressureParameters.ClimbTime // 爬坡时间,单位s
+304: 	Params = ConfigurableParameter.ContractParameters.Params       // yaml params
+305: 	Params = getMethodParams(ContractName, contractMethod)         // 智能合约被压测方法参数
+306: 	RandomSeed = 0
+307: 	lastTokenId.SetString("111111111111111111111111", 10)
+308: 	if len(Params) > 50 {
+309: 		fmt.Println(ContractType, ContractName, contractMethod, RuntimeTypeString)
+310: 	} else {
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/Init.go L397-430
+397:
+398: // SdkConfigPathsMake 生成cert模式链配置文件数组
+399: func SdkConfigPathsMake() {
+400: 	sdkConfigPaths = make([]string, Clientslen)
+401: 	for i := 0; i < Clientslen; i++ {
+402: 		sdkConfigPaths[i] = "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/sdk_config" + strconv.Itoa(i+1) + ".yml"
+403: 	}
+404: }
+405:
+406: // SdkPKConfigPathsMake 生成pubilc模式链配置文件数组
+407: func SdkPKConfigPathsMake() {
+408: 	sdkPKConfigPaths = make([]string, Clientslen)
+409: 	for i := 0; i < Clientslen; i++ {
+410: 		sdkPKConfigPaths[i] = "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/sdk_config_pk" + strconv.Itoa(i+1) + ".yml"
+411: 	}
+412: }
+413:
+414: // SdkPWKConfigPathsMake 生成permissionedWithKey模式链配置文件数组
+415: func SdkPWKConfigPathsMake() {
+416: 	SdkPWKConfigPaths = make([]string, Clientslen)
+417: 	for i := 0; i < Clientslen; i++ {
+418: 		SdkPWKConfigPaths[i] = "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/sdk_config_pwk" + strconv.Itoa(i+1) + ".yml"
+419: 	}
+420: }
+421:
+422: // generateByteCodePath 示例智能合约路径修改
+423: func generateByteCodePath(contractName string) string {
+424: 	codePathPrefix := "/home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/contract/claim_demo/"
+425: 	contractByteCodePath := ""
+426: 	if RuntimeType == common.RuntimeType_WASMER {
+427: 		if len(contractName) == 0 {
+428: 			contractByteCodePath = codePathPrefix + FileName + "-" + ContractType + ".wasm"
+429: 		} else {
+430: 			contractByteCodePath = codePathPrefix + contractName + "-" + ContractType + ".wasm"
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/parallel/process_pressure.go L32-43
+32: 	var pressureTester1 ClaimPressureTester
+33: 	//var pressureTester2 QueryPressureTester
+34: 	var clientCreator chainclient.ClientCreate
+35: 	var blockSubscriber sub.SubscribeBlock
+36: 	var err error
+37: 	if ThreadNum > 0 {
+38: 		err = ClaimTPSCTPSWithSub(pressureTester1, clientCreator, &blockSubscriber)
+39: 	} else {
+40: 		err = normalTPSTest(pressureTester1)
+41: 	}
+42:
+43: 	if err != nil {
+
+FILE /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/config/const_config.yml L1-30
+1: chain_information:
+2:   model: "PermissionWithCert"
+3: contract_configurable_parameters:
+4:
+5:   contract_method: "normalCal"
+6:   contract_name: "compute"
+7:   file_name: "compute"
+8:
+9:   contract_type: go
+10:   # mint 参数在 Init.getMethodParams 中按方法生成；tokenId 每次调用会随机递增
+11:   params: ""
+12:   runtime_type: "WASMER"
+13:
+14: pressure_configurable_parameters:
+15:   climb_time: 0
+16:   loop_num: 10
+17:   add_option: "no"
+18:   sleep_time: 10
+19:   thread_num: 4
