@@ -1,0 +1,59 @@
+{
+  "label": "formal-erc721-transferFrom-c1",
+  "mode": "formal",
+  "contract": "erc721",
+  "method": "transferFrom",
+  "n": 100,
+  "concurrency": 1,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.9295430709607899,
+  "rss_peak_mib": 365.75390625,
+  "threads_peak": 96,
+  "pids": [
+    3377270
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 1,
+      "contract": "erc721",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "transferFrom",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 1,
+      "contract": "erc721",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 14620,
+      "gas_min": 14186,
+      "init_calls": 1,
+      "mean_ns": 309729.14,
+      "method": "transferFrom",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 261390,
+      "p95_ns": 554396,
+      "setup_calls": 100,
+      "success": 100,
+      "wall_tps": 1396.428750769921,
+      "window_ns": 71611244
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 16349
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 295181
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

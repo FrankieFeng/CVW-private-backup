@@ -1,0 +1,59 @@
+{
+  "label": "preflight-erc721-mint-c1",
+  "mode": "preflight",
+  "contract": "erc721",
+  "method": "mint",
+  "n": 8,
+  "concurrency": 1,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.8156105759553611,
+  "rss_peak_mib": 360.1640625,
+  "threads_peak": 96,
+  "pids": [
+    3372702
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 1,
+      "contract": "erc721",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "mint",
+      "mode": "preflight",
+      "n": 8,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 1,
+      "contract": "erc721",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 15701,
+      "gas_min": 11322,
+      "init_calls": 1,
+      "mean_ns": 644665.875,
+      "method": "mint",
+      "mode": "preflight",
+      "n": 8,
+      "p50_ns": 543189,
+      "p95_ns": 1381255,
+      "setup_calls": 0,
+      "success": 8,
+      "wall_tps": 339.3047721562093,
+      "window_ns": 23577623
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 36209
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 21381908
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

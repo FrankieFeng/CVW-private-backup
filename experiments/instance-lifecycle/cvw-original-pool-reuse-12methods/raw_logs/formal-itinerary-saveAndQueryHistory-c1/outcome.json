@@ -1,0 +1,59 @@
+{
+  "label": "formal-itinerary-saveAndQueryHistory-c1",
+  "mode": "formal",
+  "contract": "itinerary",
+  "method": "saveAndQueryHistory",
+  "n": 100,
+  "concurrency": 1,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.8144614489283413,
+  "rss_peak_mib": 367.46875,
+  "threads_peak": 96,
+  "pids": [
+    3378215
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 1,
+      "contract": "itinerary",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "saveAndQueryHistory",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 1,
+      "contract": "itinerary",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 70300,
+      "gas_min": 20073,
+      "init_calls": 1,
+      "mean_ns": 245661.32,
+      "method": "saveAndQueryHistory",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 175393,
+      "p95_ns": 652650,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 1296.5536165697063,
+      "window_ns": 77127547
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 16169
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 297566
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

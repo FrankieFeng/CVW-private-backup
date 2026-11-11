@@ -1,6 +1,16 @@
 # CVW Original Pool Reuse — 12 Methods Benchmark
 
-本轮结论：**完成第一阶段只读审计，停在协议与错误实例回收检查；未启动 Reuse 预检、12 方法正式采样或 Forced Fresh 对照。** 这不是运行失败，也没有新 TPS 结果。按照用户“原 CMC 配置／TPS 公式不能确认时先输出差异清单”的要求，交付下列证据和待确认项。
+## 2026-11-12 目标变更后的最终状态
+
+用户随后将目标改为“隔离环境中的原始 Pool Reuse 探索”。该任务已经完成：12 个方法分别在并发 1、4、8 下运行 100 个根调用，共 36 个独立受限子进程、3600/3600 个根调用成功。结果入口为 [EXPLORATORY_RESULTS.md](EXPLORATORY_RESULTS.md)，结构化数据见 `RESULTS.csv`、`POOL_TRACE.csv`、`RESOURCE_TRACE.csv` 与 `raw_logs/TRANSACTIONS.csv`。
+
+本轮是单链本地 Factory VM 探索，不是 CMC、四节点或论文正式实验。Forced Fresh 与灵活策略均未做正式矩阵，也没有混入结果。
+
+## 2026-11-11 只读审计记录
+
+以下内容保留目标变更前的审计结论，仅用于说明为什么采用隔离本地 Factory 协议；其中“未运行”的说法不代表 2026-11-12 最终状态。
+
+当时结论：**完成第一阶段只读审计，停在协议与错误实例回收检查；未启动 Reuse 预检、12 方法正式采样或 Forced Fresh 对照。** 按照当时“原 CMC 配置／TPS 公式不能确认时先输出差异清单”的要求，交付下列证据和待确认项。
 
 - 固定源码：`c3e8f2cc1479a11450d61e342a93c3b2416b7cff`。
 - 独立分支：`experiment/cvw-original-pool-reuse-12methods`。

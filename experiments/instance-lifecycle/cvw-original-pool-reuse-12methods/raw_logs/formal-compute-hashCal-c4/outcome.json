@@ -1,0 +1,59 @@
+{
+  "label": "formal-compute-hashCal-c4",
+  "mode": "formal",
+  "contract": "compute",
+  "method": "hashCal",
+  "n": 100,
+  "concurrency": 4,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.9271630540024489,
+  "rss_peak_mib": 372.79296875,
+  "threads_peak": 99,
+  "pids": [
+    3378463
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 4,
+      "contract": "compute",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "hashCal",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 4,
+      "contract": "compute",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 300072,
+      "gas_min": 300072,
+      "init_calls": 1,
+      "mean_ns": 5551240.57,
+      "method": "hashCal",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 5066627,
+      "p95_ns": 7948090,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 597.6033309644736,
+      "window_ns": 167335078
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 22674
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 453037
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

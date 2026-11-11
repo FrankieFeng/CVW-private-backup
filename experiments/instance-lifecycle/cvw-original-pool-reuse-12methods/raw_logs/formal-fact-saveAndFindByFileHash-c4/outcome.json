@@ -1,0 +1,59 @@
+{
+  "label": "formal-fact-saveAndFindByFileHash-c4",
+  "mode": "formal",
+  "contract": "fact",
+  "method": "saveAndFindByFileHash",
+  "n": 100,
+  "concurrency": 4,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.8051494350656867,
+  "rss_peak_mib": 429.55859375,
+  "threads_peak": 97,
+  "pids": [
+    3379422
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 4,
+      "contract": "fact",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "saveAndFindByFileHash",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 4,
+      "contract": "fact",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 1585,
+      "gas_min": 991,
+      "init_calls": 1,
+      "mean_ns": 327105.54,
+      "method": "saveAndFindByFileHash",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 195207,
+      "p95_ns": 667282,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 2246.6992617795568,
+      "window_ns": 44509740
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 15454
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 325647
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

@@ -388,6 +388,9 @@ func (s *WaciInstance) callContractCore(isLen bool) int32 {
 	gasUsed := runtimeGasLimit - gasRemaining
 	result, gas, specialTxType, err := wacsi.CallContract(s.Sc.Contract, s.RequestBody, s.Sc.TxSimContext, s.Memory,
 		s.Sc.GetStateCache, gasUsed, isLen)
+	if err != nil {
+		fmt.Printf("ORIGINAL_CROSSCALL_ERROR is_len=%t error=%q\n", isLen, err.Error())
+	}
 	if result == nil {
 		s.Sc.GetStateCache = nil // reset data
 		//s.Sc.ContractEvent = nil

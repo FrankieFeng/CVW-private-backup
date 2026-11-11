@@ -586,6 +586,11 @@ type vmPool struct {
 	// total application count for pool grow
 	// if we cannot get instance right now, applyGrowCount++
 	applyGrowCount int32
+	// Observation-only counters for the bounded original-pool experiment.
+	createCount        uint64
+	revertCount        uint64
+	reuseReturnCount   uint64
+	discardReturnCount uint64
 	// apply signal channel
 	applySignalC    chan struct{}
 	closeC          chan struct{}
@@ -634,6 +639,7 @@ func (p *vmPool) GetInstance() *wrappedInstance {
 		// concurrency safe here
 		atomic.AddInt32(&p.useCount, 1)
 		instance.lastUseTime = utils.CurrentTimeMillisSeconds()
+		p.log.Debugf("ORIGINAL_POOL_TRACE event=get instance_id=%s inventory_after_get=%d current_size=%d", instance.id, len(p.instances), atomic.LoadInt32(&p.currentSize))
 		return instance
 	default:
 		// nothing
@@ -657,13 +663,16 @@ func (p *vmPool) GetInstance() *wrappedInstance {
 	instance.lastUseTime = curTimeMS2
 	elapsedTimeMS := int32(curTimeMS2 - curTimeMS1)
 	atomic.AddInt32(&p.totalDelay, elapsedTimeMS)
+	p.log.Debugf("ORIGINAL_POOL_TRACE event=get_waited instance_id=%s inventory_after_get=%d current_size=%d wait_ms=%d", instance.id, len(p.instances), atomic.LoadInt32(&p.currentSize), elapsedTimeMS)
 
 	return instance
 }
 
 // RevertInstance revert instance to pool
 func (p *vmPool) RevertInstance(instance *wrappedInstance) {
-	if true || p.shouldDiscard(instance) {
+	atomic.AddUint64(&p.revertCount, 1)
+	if p.shouldDiscard(instance) {
+		atomic.AddUint64(&p.discardReturnCount, 1)
 		p.log.Debugf("instance not reused, instance id: %s, errCount: %d", instance.id, instance.errCount)
 		go func() {
 			// Close first so wasiEnv is on freelist before grow→acquireWasiEnv.
@@ -674,6 +683,8 @@ func (p *vmPool) RevertInstance(instance *wrappedInstance) {
 			p.addInstanceC <- struct{}{}
 		}()
 	} else {
+		atomic.AddUint64(&p.reuseReturnCount, 1)
+		p.log.Debugf("ORIGINAL_POOL_TRACE event=revert_reuse instance_id=%s inventory_before_revert=%d current_size=%d errCount=%d", instance.id, len(p.instances), atomic.LoadInt32(&p.currentSize), instance.errCount)
 		p.instances <- instance
 	}
 }
@@ -1223,6 +1234,7 @@ func (p *vmPool) NewInstanceFromByteCode() (*wrappedInstance, error) {
 		createTime:   utils.CurrentTimeMillisSeconds(),
 		errCount:     0,
 	}
+	atomic.AddUint64(&p.createCount, 1)
 	return instance, nil
 }
 
@@ -1286,6 +1298,7 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 		createTime:   utils.CurrentTimeMillisSeconds(),
 		errCount:     0,
 	}
+	atomic.AddUint64(&p.createCount, 1)
 	p.log.Infof("new instance id: %s", instance.id)
 	//WarmUpFunction := "testgasWarmUp"
 	//runtimeFn, err := wasmInstance.Exports.GetRawFunction(WarmUpFunction)

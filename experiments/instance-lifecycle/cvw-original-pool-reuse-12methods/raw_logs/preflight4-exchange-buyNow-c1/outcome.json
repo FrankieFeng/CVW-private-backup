@@ -1,0 +1,59 @@
+{
+  "label": "preflight4-exchange-buyNow-c1",
+  "mode": "preflight",
+  "contract": "exchange",
+  "method": "buyNow",
+  "n": 8,
+  "concurrency": 1,
+  "exit_code": 1,
+  "reason": "",
+  "wall_s": 2.1182367119472474,
+  "rss_peak_mib": 749.62890625,
+  "threads_peak": 266,
+  "pids": [
+    3374227
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 1,
+      "contract": "exchange",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "buyNow",
+      "mode": "preflight",
+      "n": 8,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 1,
+      "contract": "exchange",
+      "event": "summary",
+      "failed": 8,
+      "gas_max": 331,
+      "gas_min": 331,
+      "init_calls": 3,
+      "mean_ns": 348944.375,
+      "method": "buyNow",
+      "mode": "preflight",
+      "n": 8,
+      "p50_ns": 220664,
+      "p95_ns": 796879,
+      "setup_calls": 0,
+      "success": 0,
+      "wall_tps": 0,
+      "window_ns": 18054535
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 37790
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 20706813
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

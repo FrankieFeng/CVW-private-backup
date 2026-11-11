@@ -1,0 +1,59 @@
+{
+  "label": "formal-exchange-buyNow-c8",
+  "mode": "formal",
+  "contract": "exchange",
+  "method": "buyNow",
+  "n": 100,
+  "concurrency": 8,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 2.2995720629114658,
+  "rss_peak_mib": 979.89453125,
+  "threads_peak": 271,
+  "pids": [
+    3380887
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 8,
+      "contract": "exchange",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "buyNow",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 8,
+      "contract": "exchange",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 12769400,
+      "gas_min": 12748737,
+      "init_calls": 3,
+      "mean_ns": 14692883.81,
+      "method": "buyNow",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 14139582,
+      "p95_ns": 22993843,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 475.5920296806333,
+      "window_ns": 210264247
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 9603
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 573117
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

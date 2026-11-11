@@ -1,0 +1,59 @@
+{
+  "label": "formal-raffle-registRaffle-c8",
+  "mode": "formal",
+  "contract": "raffle",
+  "method": "registRaffle",
+  "n": 100,
+  "concurrency": 8,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.7716002820525318,
+  "rss_peak_mib": 475.265625,
+  "threads_peak": 99,
+  "pids": [
+    3381598
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 8,
+      "contract": "raffle",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "registRaffle",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 8,
+      "contract": "raffle",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 21106,
+      "gas_min": 17146,
+      "init_calls": 1,
+      "mean_ns": 426453.56,
+      "method": "registRaffle",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 239091,
+      "p95_ns": 1103533,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 2231.3381310227023,
+      "window_ns": 44816157
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 15272
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 308002
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

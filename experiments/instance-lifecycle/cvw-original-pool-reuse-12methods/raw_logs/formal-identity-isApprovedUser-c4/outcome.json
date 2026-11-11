@@ -1,0 +1,59 @@
+{
+  "label": "formal-identity-isApprovedUser-c4",
+  "mode": "formal",
+  "contract": "identity",
+  "method": "isApprovedUser",
+  "n": 100,
+  "concurrency": 4,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.8095241490518674,
+  "rss_peak_mib": 387.75,
+  "threads_peak": 97,
+  "pids": [
+    3379672
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 4,
+      "contract": "identity",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "isApprovedUser",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 4,
+      "contract": "identity",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 229,
+      "gas_min": 229,
+      "init_calls": 1,
+      "mean_ns": 156797.61,
+      "method": "isApprovedUser",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 102149,
+      "p95_ns": 458925,
+      "setup_calls": 100,
+      "success": 100,
+      "wall_tps": 3767.6848533568077,
+      "window_ns": 26541498
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 8194
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 281395
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}

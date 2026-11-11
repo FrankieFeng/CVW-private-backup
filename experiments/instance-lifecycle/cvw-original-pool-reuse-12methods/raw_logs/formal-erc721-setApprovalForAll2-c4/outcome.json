@@ -1,0 +1,59 @@
+{
+  "label": "formal-erc721-setApprovalForAll2-c4",
+  "mode": "formal",
+  "contract": "erc721",
+  "method": "setApprovalForAll2",
+  "n": 100,
+  "concurrency": 4,
+  "exit_code": 0,
+  "reason": "",
+  "wall_s": 0.8558169669704512,
+  "rss_peak_mib": 465.42578125,
+  "threads_peak": 98,
+  "pids": [
+    3378840
+  ],
+  "pids_gone": true,
+  "events": [
+    {
+      "concurrency": 4,
+      "contract": "erc721",
+      "event": "start",
+      "ledger": "isolated in-memory single-chain VM ledger",
+      "manager_type": "*wasmer.InstancesManager",
+      "method": "setApprovalForAll2",
+      "mode": "formal",
+      "n": 100,
+      "policy": "original vmPool with only literal true removed"
+    },
+    {
+      "concurrency": 4,
+      "contract": "erc721",
+      "event": "summary",
+      "failed": 0,
+      "gas_max": 281,
+      "gas_min": 281,
+      "init_calls": 1,
+      "mean_ns": 275247.85,
+      "method": "setApprovalForAll2",
+      "mode": "formal",
+      "n": 100,
+      "p50_ns": 156557,
+      "p95_ns": 1038393,
+      "setup_calls": 0,
+      "success": 100,
+      "wall_tps": 1889.6727419393364,
+      "window_ns": 52919216
+    },
+    {
+      "event": "CloseAllVmPool_returned",
+      "ns": 8820
+    },
+    {
+      "event": "pool_stack_quiet_observed",
+      "ns": 289055
+    }
+  ],
+  "goroutine_dump_present": false,
+  "oom_or_task_kill": false
+}
