@@ -1,0 +1,58 @@
+--- /home/frankie/mygitprojects/.worktrees/cvw-corrected-fresh-37/experiments/instance-lifecycle/corrected-fresh-37methods/source/vm/step34_owner.go	2026-11-10 22:48:40.099251949 +0800
++++ safe_node_unlimited/source/vm/step34_owner.go	2026-11-13 06:02:44.308452623 +0800
+@@ -37,8 +37,8 @@
+ }
+ 
+ func NewSafeFreshOwner(limit int, cleanup func() error) (*SafeFreshOwner, error) {
+-	if limit < 1 || limit > 32 {
+-		return nil, errors.New("bounded owner request limit 1..32")
++	if limit < 0 {
++		return nil, errors.New("owner request limit must be nonnegative; 0 means unlimited")
+ 	}
+ 	select {
+ 	case ownerLease <- struct{}{}:
+@@ -110,7 +110,7 @@
+ 		return fn()
+ 	} // same-owner parent/child callback, no self-queue
+ 	o.mu.Lock()
+-	if o.closing || o.resetting || o.poisoned || o.accepted >= o.limit {
++	if o.closing || o.resetting || o.poisoned || (o.limit > 0 && o.accepted >= o.limit) {
+ 		o.mu.Unlock()
+ 		return ErrOwnerClosed
+ 	}
+--- /home/frankie/mygitprojects/.worktrees/cvw-corrected-fresh-37/experiments/instance-lifecycle/corrected-fresh-37methods/source/vm/step35_node.go	2026-11-10 22:48:40.099251949 +0800
++++ safe_node_unlimited/source/vm/step35_node.go	2026-11-13 06:02:44.312583115 +0800
+@@ -16,6 +16,7 @@
+ 	"fmt"
+ 	"os"
+ 	"runtime"
++	"strconv"
+ 	"sync/atomic"
+ 	"time"
+ )
+@@ -89,7 +90,15 @@
+ 		return nil, errors.New("missing immutable native/compiler/Gas/config identity")
+ 	}
+ 	m := &nodeFreshManager{chain: chain, config: cfg, copy: os.Getenv("CM_STATIC_MEMORY_COPY") == "1", caches: map[string]*nodeFreshCache{}}
+-	o, e := NewSafeFreshOwner(32, func() error { defer nodeOwnerTID.Store(0); return m.clear() })
++	limit := 32
++	if value, ok := os.LookupEnv("CM_SAFE_FRESH_ROOT_LIMIT"); ok {
++		var err error
++		limit, err = strconv.Atoi(value)
++		if err != nil || limit < 0 {
++			return nil, errors.New("CM_SAFE_FRESH_ROOT_LIMIT must be nonnegative; 0 means unlimited")
++		}
++	}
++	o, e := NewSafeFreshOwner(limit, func() error { defer nodeOwnerTID.Store(0); return m.clear() })
+ 	if e != nil {
+ 		return nil, e
+ 	}
+@@ -101,7 +110,7 @@
+ 		return nil, errors.New("invalid contract/bytecode")
+ 	}
+ 	// Admission uses the existing Owner state. Same-owner children finish accepted roots.
+- if m.owner!=nil && int64(syscallTID())!=m.owner.tid.Load(){m.owner.mu.Lock();defer m.owner.mu.Unlock();if m.owner.closing||m.owner.resetting||m.owner.poisoned||m.owner.accepted>=m.owner.limit{return nil,ErrOwnerClosed}}
++ if m.owner!=nil && int64(syscallTID())!=m.owner.tid.Load(){m.owner.mu.Lock();defer m.owner.mu.Unlock();if m.owner.closing||m.owner.resetting||m.owner.poisoned||(m.owner.limit>0&&m.owner.accepted>=m.owner.limit){return nil,ErrOwnerClosed}}
+  begin:=time.Now();r:=&nodeFreshRuntime{m:m,contract:*c,rid:e39Next.Add(1)}
+  if e39Mode!="A" { a,err:=m.artifacts.acquire(m.chain,m.config+fmt.Sprint("/copy=",m.copy),c,raw,&r.costs);if err!=nil{return nil,err};r.artifact=a }
+  if e39Mode=="C"||e39Mode=="D" { r.raw=r.artifact.raw } else { b:=time.Now();r.raw=append([]byte(nil),raw...);r.costs=append(r.costs,e39Cost{"runtime_clone",time.Since(b).Nanoseconds(),1,len(raw)}) }

@@ -1,23 +1,23 @@
-# Safe Fresh 四节点测试
+# Safe Fresh 四节点（累计预算可配置）
 
-7 方法 × S0/S1/S2 共 21 组已实际启动四节点并运行 Toolkit test.go。
+CM_SAFE_FRESH_ROOT_LIMIT 默认 32；本轮为 0（unlimited）。仅改累计预算，队列/并发、Store、Reset/Stop/Close 与每笔执行逻辑保持原样。PATCH.diff 保存两份执行文件的最小变更。
 
 | 方法 | Original Reuse | Original Fresh | Safe Fresh S0 | +Copy S1 | +Copy+Arena S2 |
 |---|---:|---:|---:|---:|---:|
-| compute.bigNumCal | 524.87 | 270.88 | N/A | N/A | N/A |
+| compute.bigNumCal | 524.87 | 270.88 | 96.10 | 101.72 | 105.93 |
 | compute.normalCal | 223.20 | 144.02 | N/A | N/A | N/A |
-| erc721.setApprovalForAll2 | 1224.37 | 418.80 | N/A | N/A | N/A |
-| erc721.transferFrom | 1164.51 | 418.63 | N/A | N/A | N/A |
-| identity.addWriteList | 599.73 | 261.58 | N/A | N/A | N/A |
-| identity.isApprovedUser | 881.90 | 297.58 | N/A | N/A | N/A |
-| raffle.registRaffle | 1312.68 | 304.43 | N/A | N/A | N/A |
+| erc721.setApprovalForAll2 | 1224.37 | 418.80 | 303.93 | 321.71 | 488.07 |
+| erc721.transferFrom | 1164.51 | 418.63 | 248.39 | 276.06 | 304.90 |
+| identity.addWriteList | 599.73 | 261.58 | 226.26 | 234.13 | 254.84 |
+| identity.isApprovedUser | 881.90 | 297.58 | 236.01 | 240.27 | 254.56 |
+| raffle.registRaffle | 1312.68 | 304.43 | 229.61 | 258.37 | 285.05 |
 
-TPS 使用原 Toolkit 的四节点目标 VM 日志数 / 全局 VM 起止窗口。三组均启用 SHA-only；S0 Copy 关，S1 Copy C0，S2 同源 Arena Guest + Copy C0。
+已完成 21/21 组；状态：{'VALID': 18, 'ABNORMAL_REPLAY': 3}。
 
-21 组均在原安全 Owner 累计接纳 32 次后触发拒绝和重试，按资源规则终止当前组并继续下一组。没有一组完成 400 笔及正常 1600 条 VM 记录，因此 Safe TPS 全记 N/A。未修改 Owner 上限、Runtime、Copy、Arena、Gas 或 Guest。
+TPS = 四节点目标 VM 行数 / (全局最晚 endTime − 最早 startTime)。使用归档后的完整日志按原 Toolkit 公式复算；现场异步日志读取的原始数值另保留于 tool_vm_rows/tool_vm_log_tps 和 toolkit.log。该值为 4-node VM-log TPS。
 
-`unique_tx` 是四节点均观测到目标方法成功执行的 TxID 交集，仅作异常进度；未据此宣称链上提交完成。`peak_rss` 单位 KiB。Gas 是终止前已归档分布的比较；不完整运行即使 Gas 相同也不算通过。
+successful_tx 为四节点目标 VM 均成功的唯一 TxID 交集，配合交易池排空及块提交日志检查；不冒充额外逐笔链查询。RSS 单位 KiB，threads 为单节点峰值；Store/Instance/pending 为四节点正常关闭后的计数汇总。逐节点 Gas 和生命周期见 safe_node_unlimited/NODE_LIFECYCLE.csv。
 
-源码、三个 binary SHA：`safe_node/build_manifest.json`。每组 Guest SHA、配置、四节点 PID/environment、binary/native maps、system/panic 日志、资源轨迹：`safe_node/raw_logs/<method>-<variant>/`。
+原 32 上限失败样本完整保留在 safe_node/；本轮身份、PID/environment、WASM SHA、配置及日志在 safe_node_unlimited/raw_logs/；二进制身份在 build_manifest.json。冻结 B0/B1/B2 Guest 未变；Original 的历史 Toolkit Guest 独立。未扩方法、未 push。
 
-构建使用既有 Go1.25 与 node-step39c 的 quic/qtls 依赖版本、`-checklinkname=0` 兼容旧节点依赖；VM 源码通过 symlink 原样引用 corrected-fresh-37methods。节点环境在完成后停止并恢复前一轮二进制与 native 库。未扩展方法，未 push。
+normalCal S0/S1/S2 分别出现 1912/1956/1829 条 VM 记录，故主表 N/A；观测 TPS 留在 observed_vm_log_tps。所有组 Gas 一致、关闭计数配平、pending=0；峰值 RSS 2.64 GiB，单节点线程峰值 31，无 OOM。
