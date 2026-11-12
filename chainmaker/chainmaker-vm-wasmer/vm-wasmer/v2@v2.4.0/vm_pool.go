@@ -11,6 +11,7 @@ import (
 	//"chainmaker.org/chainmaker/protocol/v2"
 	"errors"
 	"fmt"
+	"os"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -46,6 +47,9 @@ const (
 
 var (
 	newInstanceTime = float64(0)
+	// forceNoReuse restores the source snapshot's forced-discard behavior while
+	// keeping BASE-R and BASE-F on the same binary and original vmPool path.
+	forceNoReuse = os.Getenv("CM_WASMER_FORCE_NO_REUSE") == "1"
 )
 
 // OpCode，wasm运算符表，在计算gas时是依据这些运算指令计算
@@ -671,7 +675,7 @@ func (p *vmPool) GetInstance() *wrappedInstance {
 // RevertInstance revert instance to pool
 func (p *vmPool) RevertInstance(instance *wrappedInstance) {
 	atomic.AddUint64(&p.revertCount, 1)
-	if p.shouldDiscard(instance) {
+	if forceNoReuse || p.shouldDiscard(instance) {
 		atomic.AddUint64(&p.discardReturnCount, 1)
 		p.log.Debugf("instance not reused, instance id: %s, errCount: %d", instance.id, instance.errCount)
 		go func() {

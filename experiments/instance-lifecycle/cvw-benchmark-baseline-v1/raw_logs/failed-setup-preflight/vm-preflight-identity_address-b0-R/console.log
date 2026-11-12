@@ -1,0 +1,47 @@
+Running as unit: cvw-bv1-vm-preflight-identity-address-b0-r.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:18:51.802	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:18:51.802	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001448000 
+2026-11-12 12:18:51.802	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4906752 
+Total function bodies: 2889
+2026-11-12 12:18:52.361	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457132361652204
+2026-11-12 12:18:52.361	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:18:52.362	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:18:52.365	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:52.366	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: f120c51a3eee4160945ecb301e45eef2
+endNew:1794457132366830678
+2026-11-12 12:18:52.366	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=f120c51a3eee4160945ecb301e45eef2
+2026-11-12 12:18:52.366	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:18:52.366	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:18:52.366	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:18:52.366	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:18:52.372	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:18:52.373	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:18:52.373	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:18:52.373	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457132373095362
+2026-11-12 12:18:52.373	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:18:52.375	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:52.377	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: b93e03e55d3149029dab4a0d2e37f987
+endNew:1794457132377198231
+startNew:1794457132377207401
+2026-11-12 12:18:52.377	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=b93e03e55d3149029dab4a0d2e37f987 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:18:52.377	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e54008cb35704407ad0fc298a8a74ff6 contract: method:init_contract instanceId:b93e03e55d3149029dab4a0d2e37f987 same_all_fields:true
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=b93e03e55d3149029dab4a0d2e37f987 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:52.377	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e54008cb35704407ad0fc298a8a74ff6, contractName:, contractMethod:init_contract, runtimeContractResult:1 ,startTime:1794457132372974298, endTime:1794457132377812039, executionTime:0.004838 s, callMethodTime:0.000274 s
+    runtime_test.go:399: BASELINE_V1_SETUP_FAILED contract=identity method=init_contract code=1 message="runtime error: invalid memory address or nil pointer dereference" result=""
+--- FAIL: TestInvoke (0.63s)
+FAIL
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 662ms
+CPU time consumed: 5.644s
+Memory peak: 5.4M
+Memory swap peak: 0B

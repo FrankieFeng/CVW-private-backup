@@ -1,0 +1,98 @@
+Running as unit: cvw-bv1-vm-preflight-fact-saveandfindbyfilehash-b0-r.service; invocation ID: e9ea4989c7244105b980dd7c6826c091
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:18.407	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:18.407	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001476000 
+2026-11-12 12:14:18.407	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4871418 
+Total function bodies: 2868
+2026-11-12 12:14:18.976	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456858977009265
+2026-11-12 12:14:18.977	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:18.977	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:18.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:18.982	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: da2614d5b263455c997ccaa1f442145f
+endNew:1794456858982166601
+2026-11-12 12:14:18.982	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=da2614d5b263455c997ccaa1f442145f
+2026-11-12 12:14:18.982	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:18.982	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:18.982	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:18.982	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: file_name value:aoteman.jpg 
+key: time value:1794456858 
+key: file_hash value:005521f27d745a04999c6d09f559764f9c44376a 
+2026-11-12 12:14:18.994	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:18.995	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:18.995	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:18.995	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456858995057857
+2026-11-12 12:14:18.995	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:18.997	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:18.999	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 71e55910d4144afb94061c4310e3a83c
+endNew:1794456858999979808
+startNew:1794456858999999833
+2026-11-12 12:14:19.000	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=71e55910d4144afb94061c4310e3a83c inventory_after_get=0 current_size=1 wait_ms=5
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = saveAndFindByFileHash
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 530
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :005521f27d745a04999c6d09f559764f9c44376a
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :aoteman.jpg
+2026-11-12 12:14:19.000	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = fact_bytes, field = 005521f27d745a04999c6d09f559764f9c44376a, value = {} 
+
+2026-11-12 12:14:19.000	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = fact_bytes, field = 005521f27d745a04999c6d09f559764f9c44376a 
+
+2026-11-12 12:14:19.000	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value = {} 
+
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:19.000	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a3f5312156bc46f5aba3d4d1f412bbe2 contract: method:saveAndFindByFileHash instanceId:71e55910d4144afb94061c4310e3a83c same_all_fields:true
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=71e55910d4144afb94061c4310e3a83c inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:19.000	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a3f5312156bc46f5aba3d4d1f412bbe2, contractName:, contractMethod:saveAndFindByFileHash, runtimeContractResult:0 ,startTime:1794456858994929448, endTime:1794456859000875508, executionTime:0.005946 s, callMethodTime:0.000581 s
+2026-11-12 12:14:19.000	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = result:"{\"fileHash\":\"005521f27d745a04999c6d09f559764f9c44376a\",\"fileName\":\"aoteman.jpg\",\"time\":1794456858}" gas_used:1585 contract_event:<topic:"topic_vx" tx_id:"a3f5312156bc46f5aba3d4d1f412bbe2" contract_version:"1.0.0" event_data:"005521f27d745a04999c6d09f559764f9c44376a" event_data:"aoteman.jpg" >  
+
+2026-11-12 12:14:19.000	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a3f5312156bc46f5aba3d4d1f412bbe2] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"fact","method":"saveAndFindByFileHash","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":1585,"result":"{\"fileHash\":\"005521f27d745a04999c6d09f559764f9c44376a\",\"fileName\":\"aoteman.jpg\",\"time\":1794456858}","result_sha256":"6b8e1105c94fdee3e30fdaa84a99648629535859a6ecd66a4536c0e1e72cb3c1","rwset_reads":1,"rwset_writes":1,"events":1,"execution_time_s":0.00594606}
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=71e55910d4144afb94061c4310e3a83c inventory_after_get=0 current_size=1
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = saveAndFindByFileHash
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 530
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :005521f27d745a04999c6d09f559764f9c44376a
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :aoteman.jpg
+2026-11-12 12:14:19.001	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = fact_bytes, field = 005521f27d745a04999c6d09f559764f9c44376a, value = {} 
+
+2026-11-12 12:14:19.001	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = fact_bytes, field = 005521f27d745a04999c6d09f559764f9c44376a 
+
+2026-11-12 12:14:19.001	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value = {} 
+
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:19.001	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ffd490600ae44da2b9d2052845179d67 contract: method:saveAndFindByFileHash instanceId:71e55910d4144afb94061c4310e3a83c same_all_fields:true
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=71e55910d4144afb94061c4310e3a83c inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:19.001	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ffd490600ae44da2b9d2052845179d67, contractName:, contractMethod:saveAndFindByFileHash, runtimeContractResult:0 ,startTime:1794456859001146965, endTime:1794456859001365107, executionTime:0.000218 s, callMethodTime:0.000188 s
+2026-11-12 12:14:19.001	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = result:"{\"fileHash\":\"005521f27d745a04999c6d09f559764f9c44376a\",\"fileName\":\"aoteman.jpg\",\"time\":1794456858}" gas_used:991 contract_event:<topic:"topic_vx" tx_id:"ffd490600ae44da2b9d2052845179d67" contract_version:"1.0.0" event_data:"005521f27d745a04999c6d09f559764f9c44376a" event_data:"aoteman.jpg" >  
+
+2026-11-12 12:14:19.001	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ffd490600ae44da2b9d2052845179d67] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"fact","method":"saveAndFindByFileHash","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":991,"result":"{\"fileHash\":\"005521f27d745a04999c6d09f559764f9c44376a\",\"fileName\":\"aoteman.jpg\",\"time\":1794456858}","result_sha256":"6b8e1105c94fdee3e30fdaa84a99648629535859a6ecd66a4536c0e1e72cb3c1","rwset_reads":1,"rwset_writes":1,"events":1,"execution_time_s":0.000218142}
+2026-11-12 12:14:19.001	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[991:1 1585:1]
+2026-11-12 12:14:19.001	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 1585, minkey = 991, minus = 594, minus/minkey = 0.599394550958628
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"fact","failed":0,"invoke_mean_s":0.0030821010000000003,"invoke_p50_s":0.000218142,"invoke_p95_s":0.000218142,"method":"saveAndFindByFileHash","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":2,"sum_execution_time_s":0.006164202000000001,"vm_invoke_tps":324.45400069627823}
+2026-11-12 12:14:19.001	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=2 compileTime=0.580790048 totalInvokeTime=0.006164202000000001 VM_Invoke_TPS=324.45400069627823 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 163.51%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.006164
+totalExecutionTime 0.006164
+--- PASS: TestInvoke (0.64s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 676ms
+CPU time consumed: 5.539s
+Memory peak: 1.9M
+Memory swap peak: 0B

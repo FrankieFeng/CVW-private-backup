@@ -1,0 +1,96 @@
+Running as unit: cvw-bv1-vm-preflight-exchange-buynow-b0-r.service; invocation ID: 13536d0635054736b808032ece1aa6a9
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:18:42.668	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:18:42.669	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc0011fa000 
+2026-11-12 12:18:42.669	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4283547 
+Total function bodies: 2630
+2026-11-12 12:18:43.156	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457123156222044
+2026-11-12 12:18:43.156	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:18:43.157	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:18:43.159	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:43.161	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: a64e767c7ba54aba9b04459b81d4f2de
+endNew:1794457123161322651
+2026-11-12 12:18:43.161	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=a64e767c7ba54aba9b04459b81d4f2de
+2026-11-12 12:18:43.161	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:18:43.161	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:18:43.161	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:18:43.161	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: from value:8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+key: to value:818fac1ac51525aeedf619a9a339b95854930159 
+key: tokenId value:1 
+key: metadata value:http://chainmaker.org.cn/ 
+2026-11-12 12:18:43.168	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:18:43.168	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:18:43.168	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:18:43.168	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457123168077119
+2026-11-12 12:18:43.168	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:18:43.170	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:43.171	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 2ce317c4e64a4a819ef7b6a87089a9a1
+endNew:1794457123171652894
+startNew:1794457123171660016
+2026-11-12 12:18:43.171	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:18:43.171	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_after_get=0 current_size=1 wait_ms=3
+2026-11-12 12:18:43.171	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:43.171	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:43.171	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:18:43.171	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:43.172	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:286fd83a1d17440393564b2471c4dce2 contract: method:init_contract instanceId:2ce317c4e64a4a819ef7b6a87089a9a1 same_all_fields:true
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:286fd83a1d17440393564b2471c4dce2, contractName:, contractMethod:init_contract, runtimeContractResult:0 ,startTime:1794457123168001705, endTime:1794457123172059197, executionTime:0.004057 s, callMethodTime:0.000191 s
+2026-11-12 12:18:43.172	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[286fd83a1d17440393564b2471c4dce2] access db spend time:0
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_after_get=0 current_size=1
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = buyNow
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 595
+ORIGINAL_CROSSCALL_ERROR is_len=true error="[call contract] expect value length less than 0, but got 81"
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:43.172	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e06a71a265984e76b540aa4f106d0a23 contract: method:buyNow instanceId:2ce317c4e64a4a819ef7b6a87089a9a1 same_all_fields:true
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e06a71a265984e76b540aa4f106d0a23, contractName:, contractMethod:buyNow, runtimeContractResult:1 ,startTime:1794457123172322877, endTime:1794457123172624496, executionTime:0.000302 s, callMethodTime:0.000266 s
+2026-11-12 12:18:43.172	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult = code:1 message:"contract message:[buyNow] addWriteList failed " gas_used:331  
+
+2026-11-12 12:18:43.172	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[e06a71a265984e76b540aa4f106d0a23] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"exchange","method":"buyNow","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":331,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000301619}
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_after_get=0 current_size=1
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:43.172	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = buyNow
+2026-11-12 12:18:43.172	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 595
+ORIGINAL_CROSSCALL_ERROR is_len=true error="[call contract] expect value length less than 0, but got 81"
+2026-11-12 12:18:43.173	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:43.173	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b5234de410984214b5e688c624d616f2 contract: method:buyNow instanceId:2ce317c4e64a4a819ef7b6a87089a9a1 same_all_fields:true
+2026-11-12 12:18:43.173	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=2ce317c4e64a4a819ef7b6a87089a9a1 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:43.173	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b5234de410984214b5e688c624d616f2, contractName:, contractMethod:buyNow, runtimeContractResult:1 ,startTime:1794457123172761056, endTime:1794457123173073288, executionTime:0.000312 s, callMethodTime:0.000254 s
+2026-11-12 12:18:43.173	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult = code:1 message:"contract message:[buyNow] addWriteList failed " gas_used:331  
+
+2026-11-12 12:18:43.173	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b5234de410984214b5e688c624d616f2] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"exchange","method":"buyNow","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":331,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000312232}
+2026-11-12 12:18:43.173	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[331:2]
+2026-11-12 12:18:43.173	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 331, minkey = 331, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"exchange","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"buyNow","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":3,"pool_inventory":1,"pool_reuse_return":3,"pool_revert":3,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:18:43.173	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=0 compileTime=0.499322982 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.55s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 581ms
+CPU time consumed: 4.876s
+Memory peak: 2.1M
+Memory swap peak: 0B

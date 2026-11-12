@@ -1,0 +1,1270 @@
+Running as unit: cvw-bv1-vm-formal-biginput-ioheavy-b3-r.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:23:55.167	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:23:55.167	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc0011a0000 
+2026-11-12 12:23:55.167	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4199792 
+Total function bodies: 2608
+2026-11-12 12:23:55.674	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457435674328254
+2026-11-12 12:23:55.674	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:23:55.675	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:23:55.677	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:23:55.679	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 38fcc73937c54b4c9c345c2f16c9859f
+endNew:1794457435679445016
+2026-11-12 12:23:55.679	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=38fcc73937c54b4c9c345c2f16c9859f
+2026-11-12 12:23:55.679	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:23:55.679	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:23:55.679	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:23:55.679	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:23:55.691	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:23:55.691	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:23:55.691	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:23:55.691	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457435691663659
+2026-11-12 12:23:55.691	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:23:55.693	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:23:55.695	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 91c57db017bb4d75bf1f91fe45645c2b
+endNew:1794457435695933704
+startNew:1794457435695944322
+2026-11-12 12:23:55.696	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1 wait_ms=5
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a0d25b2e5967483e819e61a1e73c043c contract: method:init_contract instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a0d25b2e5967483e819e61a1e73c043c, contractName:, contractMethod:init_contract, runtimeContractResult:0 ,startTime:1794457435691549193, endTime:1794457435696411942, executionTime:0.004863 s, callMethodTime:0.000230 s
+2026-11-12 12:23:55.696	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a0d25b2e5967483e819e61a1e73c043c] access db spend time:0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:dab08c97e9344f2986b4beb9ca6f5df6 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:dab08c97e9344f2986b4beb9ca6f5df6, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435696600569, endTime:1794457435696657053, executionTime:0.000056 s, callMethodTime:0.000024 s
+2026-11-12 12:23:55.696	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult =  
+
+2026-11-12 12:23:55.696	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[dab08c97e9344f2986b4beb9ca6f5df6] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000056484}
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8ec8d5005ddb450ca78c593c46020204 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8ec8d5005ddb450ca78c593c46020204, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435696764020, endTime:1794457435696805827, executionTime:0.000042 s, callMethodTime:0.000023 s
+2026-11-12 12:23:55.696	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult =  
+
+2026-11-12 12:23:55.696	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8ec8d5005ddb450ca78c593c46020204] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000041807}
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:9bf9e4462cd54c44b806887858abbdb4 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:9bf9e4462cd54c44b806887858abbdb4, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435696832135, endTime:1794457435696883645, executionTime:0.000052 s, callMethodTime:0.000034 s
+2026-11-12 12:23:55.696	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 2 contractResult =  
+
+2026-11-12 12:23:55.696	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[9bf9e4462cd54c44b806887858abbdb4] access db spend time:0
+BASELINE_V1_INVOKE {"index":2,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00005151}
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:cd853611773742b697f3502568a73b24 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:cd853611773742b697f3502568a73b24, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435696903733, endTime:1794457435696938476, executionTime:0.000035 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.696	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 3 contractResult =  
+
+2026-11-12 12:23:55.696	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[cd853611773742b697f3502568a73b24] access db spend time:0
+BASELINE_V1_INVOKE {"index":3,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034743}
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.696	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:aa74f7a27b2841ce9f8d445ca8e4e3c8 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.696	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:aa74f7a27b2841ce9f8d445ca8e4e3c8, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435696953798, endTime:1794457435696989349, executionTime:0.000036 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.696	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 4 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[aa74f7a27b2841ce9f8d445ca8e4e3c8] access db spend time:0
+BASELINE_V1_INVOKE {"index":4,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000035551}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:7bec7e584f8346ea814fc02d65af17cf contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:7bec7e584f8346ea814fc02d65af17cf, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697008506, endTime:1794457435697048411, executionTime:0.000040 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 5 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[7bec7e584f8346ea814fc02d65af17cf] access db spend time:0
+BASELINE_V1_INVOKE {"index":5,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000039905}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:2e0c9d9e509646959c901008c9cceae2 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:2e0c9d9e509646959c901008c9cceae2, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697064713, endTime:1794457435697098611, executionTime:0.000034 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 6 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[2e0c9d9e509646959c901008c9cceae2] access db spend time:0
+BASELINE_V1_INVOKE {"index":6,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033898}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c344e50a6d6f403e883e66266c5c3c43 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c344e50a6d6f403e883e66266c5c3c43, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697118198, endTime:1794457435697166658, executionTime:0.000048 s, callMethodTime:0.000032 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 7 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c344e50a6d6f403e883e66266c5c3c43] access db spend time:0
+BASELINE_V1_INVOKE {"index":7,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00004846}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:1bc0c33e35404c42809ef3d6e636f1fe contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:1bc0c33e35404c42809ef3d6e636f1fe, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697206623, endTime:1794457435697267650, executionTime:0.000061 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 8 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[1bc0c33e35404c42809ef3d6e636f1fe] access db spend time:0
+BASELINE_V1_INVOKE {"index":8,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000061027}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c1e60231012b40d2bf35a20b3c7bd155 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c1e60231012b40d2bf35a20b3c7bd155, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697297888, endTime:1794457435697335253, executionTime:0.000037 s, callMethodTime:0.000021 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 9 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c1e60231012b40d2bf35a20b3c7bd155] access db spend time:0
+BASELINE_V1_INVOKE {"index":9,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000037365}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a6af5311627446c9b2bc523c398a3a78 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a6af5311627446c9b2bc523c398a3a78, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697351947, endTime:1794457435697405669, executionTime:0.000054 s, callMethodTime:0.000036 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 10 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a6af5311627446c9b2bc523c398a3a78] access db spend time:0
+BASELINE_V1_INVOKE {"index":10,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000053722}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:35775e47120044c28eac605659f9193e contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:35775e47120044c28eac605659f9193e, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697423216, endTime:1794457435697461594, executionTime:0.000038 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 11 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[35775e47120044c28eac605659f9193e] access db spend time:0
+BASELINE_V1_INVOKE {"index":11,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000038378}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:769f3344347a434b87cac00dcced5651 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:769f3344347a434b87cac00dcced5651, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697476902, endTime:1794457435697674447, executionTime:0.000198 s, callMethodTime:0.000149 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 12 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[769f3344347a434b87cac00dcced5651] access db spend time:0
+BASELINE_V1_INVOKE {"index":12,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000197545}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:302e08bb41534b0785a02050561a97f1 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:302e08bb41534b0785a02050561a97f1, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697697018, endTime:1794457435697737545, executionTime:0.000041 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 13 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[302e08bb41534b0785a02050561a97f1] access db spend time:0
+BASELINE_V1_INVOKE {"index":13,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000040527}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:7ab41509504b40458b6fb5cda82ac8d3 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:7ab41509504b40458b6fb5cda82ac8d3, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697753347, endTime:1794457435697786728, executionTime:0.000033 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 14 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[7ab41509504b40458b6fb5cda82ac8d3] access db spend time:0
+BASELINE_V1_INVOKE {"index":14,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033381}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:cb1a33c5089c4d3aa5251c19fa87935f contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:cb1a33c5089c4d3aa5251c19fa87935f, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697801797, endTime:1794457435697844468, executionTime:0.000043 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 15 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[cb1a33c5089c4d3aa5251c19fa87935f] access db spend time:0
+BASELINE_V1_INVOKE {"index":15,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000042671}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:9a2b8b199e0347dfbe8b0a8a7f42cd42 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:9a2b8b199e0347dfbe8b0a8a7f42cd42, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697860310, endTime:1794457435697892490, executionTime:0.000032 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 16 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[9a2b8b199e0347dfbe8b0a8a7f42cd42] access db spend time:0
+BASELINE_V1_INVOKE {"index":16,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003218}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.697	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:cc01cdf1393749dd9f4fb7acf88f97b6 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:cc01cdf1393749dd9f4fb7acf88f97b6, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697908948, endTime:1794457435697946685, executionTime:0.000038 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.697	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 17 contractResult =  
+
+2026-11-12 12:23:55.697	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[cc01cdf1393749dd9f4fb7acf88f97b6] access db spend time:0
+BASELINE_V1_INVOKE {"index":17,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000037737}
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.697	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:33fef0a2f3084d7d9fcefdef8549f8d1 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:33fef0a2f3084d7d9fcefdef8549f8d1, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435697982182, endTime:1794457435698039928, executionTime:0.000058 s, callMethodTime:0.000033 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 18 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[33fef0a2f3084d7d9fcefdef8549f8d1] access db spend time:0
+BASELINE_V1_INVOKE {"index":18,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000057746}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8666b62be6b747cc87fcd1458a81a48e contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8666b62be6b747cc87fcd1458a81a48e, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698061084, endTime:1794457435698092398, executionTime:0.000031 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 19 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8666b62be6b747cc87fcd1458a81a48e] access db spend time:0
+BASELINE_V1_INVOKE {"index":19,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000031314}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ebedb752a7144711b7c4ecaa2103030b contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ebedb752a7144711b7c4ecaa2103030b, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698122886, endTime:1794457435698165174, executionTime:0.000042 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 20 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ebedb752a7144711b7c4ecaa2103030b] access db spend time:0
+BASELINE_V1_INVOKE {"index":20,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000042288}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:3842d557857e4801b16afbcf4ed09f94 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:3842d557857e4801b16afbcf4ed09f94, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698185994, endTime:1794457435698218442, executionTime:0.000032 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 21 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[3842d557857e4801b16afbcf4ed09f94] access db spend time:0
+BASELINE_V1_INVOKE {"index":21,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000032448}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:061559699a1545799f74a478da0b1e3d contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:061559699a1545799f74a478da0b1e3d, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698249109, endTime:1794457435698308320, executionTime:0.000059 s, callMethodTime:0.000027 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 22 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[061559699a1545799f74a478da0b1e3d] access db spend time:0
+BASELINE_V1_INVOKE {"index":22,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000059211}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a2d1250ca2a3486d8cf64881af933de8 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a2d1250ca2a3486d8cf64881af933de8, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698355926, endTime:1794457435698395825, executionTime:0.000040 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 23 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a2d1250ca2a3486d8cf64881af933de8] access db spend time:0
+BASELINE_V1_INVOKE {"index":23,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000039899}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b301b0922a9b4c8c966eef44d7f4dec5 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b301b0922a9b4c8c966eef44d7f4dec5, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698411145, endTime:1794457435698446252, executionTime:0.000035 s, callMethodTime:0.000015 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 24 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b301b0922a9b4c8c966eef44d7f4dec5] access db spend time:0
+BASELINE_V1_INVOKE {"index":24,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000035107}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5f8d4332fa1545a6bdf68ccb7db57fa7 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5f8d4332fa1545a6bdf68ccb7db57fa7, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698461086, endTime:1794457435698509714, executionTime:0.000049 s, callMethodTime:0.000032 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 25 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5f8d4332fa1545a6bdf68ccb7db57fa7] access db spend time:0
+BASELINE_V1_INVOKE {"index":25,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000048628}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:068aec7bcea74c479f6e0f2b2b9f902a contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:068aec7bcea74c479f6e0f2b2b9f902a, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698527154, endTime:1794457435698562826, executionTime:0.000036 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 26 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[068aec7bcea74c479f6e0f2b2b9f902a] access db spend time:0
+BASELINE_V1_INVOKE {"index":26,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000035672}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5b5495439f3747b59a023b414f297e57 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5b5495439f3747b59a023b414f297e57, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698587288, endTime:1794457435698630371, executionTime:0.000043 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 27 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5b5495439f3747b59a023b414f297e57] access db spend time:0
+BASELINE_V1_INVOKE {"index":27,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000043083}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:3959ca6ca4e548b7bf98d4b3f1fec3d3 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:3959ca6ca4e548b7bf98d4b3f1fec3d3, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698644596, endTime:1794457435698691962, executionTime:0.000047 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 28 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[3959ca6ca4e548b7bf98d4b3f1fec3d3] access db spend time:0
+BASELINE_V1_INVOKE {"index":28,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000047366}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:58429d278736491b98ee7f8d12b9776c contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:58429d278736491b98ee7f8d12b9776c, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698728512, endTime:1794457435698781615, executionTime:0.000053 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 29 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[58429d278736491b98ee7f8d12b9776c] access db spend time:0
+BASELINE_V1_INVOKE {"index":29,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000053103}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c55aaa80ff6346ce916aaae85f1e1966 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c55aaa80ff6346ce916aaae85f1e1966, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698845960, endTime:1794457435698910032, executionTime:0.000064 s, callMethodTime:0.000040 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 30 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c55aaa80ff6346ce916aaae85f1e1966] access db spend time:0
+BASELINE_V1_INVOKE {"index":30,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000064072}
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.698	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:70ba26fd9484402e8d50884c08df8c02 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.698	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:70ba26fd9484402e8d50884c08df8c02, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435698932894, endTime:1794457435698972758, executionTime:0.000040 s, callMethodTime:0.000021 s
+2026-11-12 12:23:55.698	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 31 contractResult =  
+
+2026-11-12 12:23:55.698	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[70ba26fd9484402e8d50884c08df8c02] access db spend time:0
+BASELINE_V1_INVOKE {"index":31,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000039864}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:6222edc65a2049debded27e238632714 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:6222edc65a2049debded27e238632714, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699000314, endTime:1794457435699057613, executionTime:0.000057 s, callMethodTime:0.000039 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 32 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[6222edc65a2049debded27e238632714] access db spend time:0
+BASELINE_V1_INVOKE {"index":32,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000057299}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e37a7480272649eca893f66acb2e74df contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e37a7480272649eca893f66acb2e74df, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699074923, endTime:1794457435699136844, executionTime:0.000062 s, callMethodTime:0.000035 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 33 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[e37a7480272649eca893f66acb2e74df] access db spend time:0
+BASELINE_V1_INVOKE {"index":33,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000061921}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e6b180e7230040d394b81aafc71faa77 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e6b180e7230040d394b81aafc71faa77, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699154598, endTime:1794457435699188155, executionTime:0.000034 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 34 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[e6b180e7230040d394b81aafc71faa77] access db spend time:0
+BASELINE_V1_INVOKE {"index":34,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033557}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:3d7e43004f7b40a0aaaa289cbf26d4ba contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:3d7e43004f7b40a0aaaa289cbf26d4ba, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699221272, endTime:1794457435699259352, executionTime:0.000038 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 35 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[3d7e43004f7b40a0aaaa289cbf26d4ba] access db spend time:0
+BASELINE_V1_INVOKE {"index":35,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003808}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a2968df25cfe4f228e4df0856793d2c0 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a2968df25cfe4f228e4df0856793d2c0, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699277861, endTime:1794457435699311302, executionTime:0.000033 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 36 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a2968df25cfe4f228e4df0856793d2c0] access db spend time:0
+BASELINE_V1_INVOKE {"index":36,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033441}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:777efe637ed7456c9e6ae4845cf11cde contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:777efe637ed7456c9e6ae4845cf11cde, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699329163, endTime:1794457435699399053, executionTime:0.000070 s, callMethodTime:0.000049 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 37 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[777efe637ed7456c9e6ae4845cf11cde] access db spend time:0
+BASELINE_V1_INVOKE {"index":37,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00006989}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:7da0081ac1cb425db4bbd218bbebeda6 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:7da0081ac1cb425db4bbd218bbebeda6, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699417012, endTime:1794457435699469501, executionTime:0.000052 s, callMethodTime:0.000031 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 38 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[7da0081ac1cb425db4bbd218bbebeda6] access db spend time:0
+BASELINE_V1_INVOKE {"index":38,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000052489}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b8fc2e97475f4f0f9ddc1df4bc3cbc00 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b8fc2e97475f4f0f9ddc1df4bc3cbc00, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699494001, endTime:1794457435699641420, executionTime:0.000147 s, callMethodTime:0.000029 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 39 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b8fc2e97475f4f0f9ddc1df4bc3cbc00] access db spend time:0
+BASELINE_V1_INVOKE {"index":39,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000147419}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:762bfa564a9249c9b0a78e8050a7b893 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:762bfa564a9249c9b0a78e8050a7b893, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699663166, endTime:1794457435699712294, executionTime:0.000049 s, callMethodTime:0.000031 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 40 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[762bfa564a9249c9b0a78e8050a7b893] access db spend time:0
+BASELINE_V1_INVOKE {"index":40,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000049128}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:f7115d1c8d7a408fb7ec9b304a9ef25c contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:f7115d1c8d7a408fb7ec9b304a9ef25c, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699736910, endTime:1794457435699767463, executionTime:0.000031 s, callMethodTime:0.000015 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 41 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[f7115d1c8d7a408fb7ec9b304a9ef25c] access db spend time:0
+BASELINE_V1_INVOKE {"index":41,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000030553}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:fbc5cc75737f4f7f84973447d5c6f9be contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:fbc5cc75737f4f7f84973447d5c6f9be, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699785944, endTime:1794457435699824767, executionTime:0.000039 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 42 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[fbc5cc75737f4f7f84973447d5c6f9be] access db spend time:0
+BASELINE_V1_INVOKE {"index":42,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000038823}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:15b30fa1fd834ba995e3d36c3aa6b348 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:15b30fa1fd834ba995e3d36c3aa6b348, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699847102, endTime:1794457435699876916, executionTime:0.000030 s, callMethodTime:0.000014 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 43 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[15b30fa1fd834ba995e3d36c3aa6b348] access db spend time:0
+BASELINE_V1_INVOKE {"index":43,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000029814}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:bf565f36ad944434af7fca0ab3f49900 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:bf565f36ad944434af7fca0ab3f49900, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699894993, endTime:1794457435699929639, executionTime:0.000035 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 44 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[bf565f36ad944434af7fca0ab3f49900] access db spend time:0
+BASELINE_V1_INVOKE {"index":44,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034646}
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.699	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:6bcc822b873d48c7b386ab9b15de5ed7 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.699	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:6bcc822b873d48c7b386ab9b15de5ed7, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435699949345, endTime:1794457435699988318, executionTime:0.000039 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.699	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 45 contractResult =  
+
+2026-11-12 12:23:55.699	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[6bcc822b873d48c7b386ab9b15de5ed7] access db spend time:0
+BASELINE_V1_INVOKE {"index":45,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000038973}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:9512c9b3aac0428eb425a8a91da043f5 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:9512c9b3aac0428eb425a8a91da043f5, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700003281, endTime:1794457435700044035, executionTime:0.000041 s, callMethodTime:0.000022 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 46 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[9512c9b3aac0428eb425a8a91da043f5] access db spend time:0
+BASELINE_V1_INVOKE {"index":46,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000040754}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:2f7e6b41d2654674a65332fa350d5515 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:2f7e6b41d2654674a65332fa350d5515, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700063393, endTime:1794457435700096618, executionTime:0.000033 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 47 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[2f7e6b41d2654674a65332fa350d5515] access db spend time:0
+BASELINE_V1_INVOKE {"index":47,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033225}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:79ea7c4d45d14f2ba23234eb54bc03fd contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:79ea7c4d45d14f2ba23234eb54bc03fd, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700113354, endTime:1794457435700147609, executionTime:0.000034 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 48 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[79ea7c4d45d14f2ba23234eb54bc03fd] access db spend time:0
+BASELINE_V1_INVOKE {"index":48,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034255}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e204265c9d9240ac8ead0b0d09a664ae contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e204265c9d9240ac8ead0b0d09a664ae, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700161730, endTime:1794457435700213192, executionTime:0.000051 s, callMethodTime:0.000034 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 49 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[e204265c9d9240ac8ead0b0d09a664ae] access db spend time:0
+BASELINE_V1_INVOKE {"index":49,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000051462}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:d93d9446ec4149d397d36a43bb728b4b contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:d93d9446ec4149d397d36a43bb728b4b, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700245919, endTime:1794457435700279988, executionTime:0.000034 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 50 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[d93d9446ec4149d397d36a43bb728b4b] access db spend time:0
+BASELINE_V1_INVOKE {"index":50,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034069}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c7a6c1a9cbb04e908c36d3dcd2c51773 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c7a6c1a9cbb04e908c36d3dcd2c51773, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700298935, endTime:1794457435700335771, executionTime:0.000037 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 51 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c7a6c1a9cbb04e908c36d3dcd2c51773] access db spend time:0
+BASELINE_V1_INVOKE {"index":51,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000036836}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c1febd5839734ce087c79af563a738db contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c1febd5839734ce087c79af563a738db, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700351619, endTime:1794457435700383213, executionTime:0.000032 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 52 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c1febd5839734ce087c79af563a738db] access db spend time:0
+BASELINE_V1_INVOKE {"index":52,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000031594}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:96fc4278245744ef970259d73b7c9bae contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:96fc4278245744ef970259d73b7c9bae, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700397684, endTime:1794457435700431825, executionTime:0.000034 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 53 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[96fc4278245744ef970259d73b7c9bae] access db spend time:0
+BASELINE_V1_INVOKE {"index":53,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034141}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8c91fbedc5e34cddad9c40a2de0f98c6 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8c91fbedc5e34cddad9c40a2de0f98c6, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700446305, endTime:1794457435700475948, executionTime:0.000030 s, callMethodTime:0.000015 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 54 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8c91fbedc5e34cddad9c40a2de0f98c6] access db spend time:0
+BASELINE_V1_INVOKE {"index":54,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000029643}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:cc3ce354dd694571a7d933779205e205 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:cc3ce354dd694571a7d933779205e205, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700489685, endTime:1794457435700525578, executionTime:0.000036 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 55 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[cc3ce354dd694571a7d933779205e205] access db spend time:0
+BASELINE_V1_INVOKE {"index":55,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000035893}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:1505dc5640b748c8bc268127e0d1c3b2 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:1505dc5640b748c8bc268127e0d1c3b2, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700543918, endTime:1794457435700595229, executionTime:0.000051 s, callMethodTime:0.000029 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 56 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[1505dc5640b748c8bc268127e0d1c3b2] access db spend time:0
+BASELINE_V1_INVOKE {"index":56,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000051311}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:08a58bd8f9f142b8aba447437b572384 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:08a58bd8f9f142b8aba447437b572384, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700618452, endTime:1794457435700657566, executionTime:0.000039 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 57 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[08a58bd8f9f142b8aba447437b572384] access db spend time:0
+BASELINE_V1_INVOKE {"index":57,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000039114}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:99e50f76d2bf4b918b01d80a6df1dc8a contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:99e50f76d2bf4b918b01d80a6df1dc8a, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700675049, endTime:1794457435700714260, executionTime:0.000039 s, callMethodTime:0.000023 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 58 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[99e50f76d2bf4b918b01d80a6df1dc8a] access db spend time:0
+BASELINE_V1_INVOKE {"index":58,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000039211}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:19107dfcbc004ffd918c6f8002feeb48 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:19107dfcbc004ffd918c6f8002feeb48, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700733080, endTime:1794457435700774100, executionTime:0.000041 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 59 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[19107dfcbc004ffd918c6f8002feeb48] access db spend time:0
+BASELINE_V1_INVOKE {"index":59,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00004102}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b787030bae6b47709825d35f910a341e contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b787030bae6b47709825d35f910a341e, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700795710, endTime:1794457435700834470, executionTime:0.000039 s, callMethodTime:0.000022 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 60 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b787030bae6b47709825d35f910a341e] access db spend time:0
+BASELINE_V1_INVOKE {"index":60,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003876}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:9839cdcb182c4c079b97c4412dd4824a contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:9839cdcb182c4c079b97c4412dd4824a, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700852525, endTime:1794457435700886217, executionTime:0.000034 s, callMethodTime:0.000014 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 61 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[9839cdcb182c4c079b97c4412dd4824a] access db spend time:0
+BASELINE_V1_INVOKE {"index":61,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033692}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:4b5a8fe2328f4b5a8b64d0fc274bf0fe contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:4b5a8fe2328f4b5a8b64d0fc274bf0fe, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700903253, endTime:1794457435700936978, executionTime:0.000034 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 62 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[4b5a8fe2328f4b5a8b64d0fc274bf0fe] access db spend time:0
+BASELINE_V1_INVOKE {"index":62,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033725}
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.700	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ff5f228c2b774842b8e1bc3a269c23d5 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.700	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ff5f228c2b774842b8e1bc3a269c23d5, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435700952239, endTime:1794457435700985709, executionTime:0.000033 s, callMethodTime:0.000019 s
+2026-11-12 12:23:55.700	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 63 contractResult =  
+
+2026-11-12 12:23:55.700	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ff5f228c2b774842b8e1bc3a269c23d5] access db spend time:0
+BASELINE_V1_INVOKE {"index":63,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003347}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:be7901f80e604f2386af09bfa272d5c0 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:be7901f80e604f2386af09bfa272d5c0, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701002037, endTime:1794457435701035111, executionTime:0.000033 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 64 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[be7901f80e604f2386af09bfa272d5c0] access db spend time:0
+BASELINE_V1_INVOKE {"index":64,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033074}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=0 current_size=1
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 853d9d6cb9e545d6900d1d52df8b55ea
+endNew:1794457435701087572
+startNew:1794457435701089435
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:aecc78706d444cbfb78e4b6155f39bd9 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:aecc78706d444cbfb78e4b6155f39bd9, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701057689, endTime:1794457435701213677, executionTime:0.000156 s, callMethodTime:0.000121 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 65 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[aecc78706d444cbfb78e4b6155f39bd9] access db spend time:0
+BASELINE_V1_INVOKE {"index":65,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000155988}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ae1693d7aeb6470a9cf48299166ec9ca contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ae1693d7aeb6470a9cf48299166ec9ca, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701233327, endTime:1794457435701278831, executionTime:0.000046 s, callMethodTime:0.000026 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 66 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ae1693d7aeb6470a9cf48299166ec9ca] access db spend time:0
+BASELINE_V1_INVOKE {"index":66,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000045504}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8636dc13c37c4ee2a4f650f7bed6e71a contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8636dc13c37c4ee2a4f650f7bed6e71a, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701305675, endTime:1794457435701337389, executionTime:0.000032 s, callMethodTime:0.000015 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 67 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8636dc13c37c4ee2a4f650f7bed6e71a] access db spend time:0
+BASELINE_V1_INVOKE {"index":67,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000031714}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:4b42ed6832a640778d49cabc234f5047 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:4b42ed6832a640778d49cabc234f5047, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701354099, endTime:1794457435701494718, executionTime:0.000141 s, callMethodTime:0.000121 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 68 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[4b42ed6832a640778d49cabc234f5047] access db spend time:0
+BASELINE_V1_INVOKE {"index":68,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000140619}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:d7ba551b7a4b4351a946ea3dfe24f763 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:d7ba551b7a4b4351a946ea3dfe24f763, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701521778, endTime:1794457435701569799, executionTime:0.000048 s, callMethodTime:0.000024 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 69 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[d7ba551b7a4b4351a946ea3dfe24f763] access db spend time:0
+BASELINE_V1_INVOKE {"index":69,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000048021}
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.701	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:1cdf47f1950b48b9bf1415f10b33c6ed contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.701	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:1cdf47f1950b48b9bf1415f10b33c6ed, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435701796428, endTime:1794457435701977333, executionTime:0.000181 s, callMethodTime:0.000035 s
+2026-11-12 12:23:55.701	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 70 contractResult =  
+
+2026-11-12 12:23:55.701	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[1cdf47f1950b48b9bf1415f10b33c6ed] access db spend time:0
+BASELINE_V1_INVOKE {"index":70,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000180905}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=3
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ca94ef428da649468303262284742675 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ca94ef428da649468303262284742675, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702108950, endTime:1794457435702442945, executionTime:0.000334 s, callMethodTime:0.000055 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 71 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ca94ef428da649468303262284742675] access db spend time:0
+BASELINE_V1_INVOKE {"index":71,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000333995}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:3d25a3653b4045b7b6ff47ed9892ee17 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:3d25a3653b4045b7b6ff47ed9892ee17, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702475350, endTime:1794457435702522300, executionTime:0.000047 s, callMethodTime:0.000022 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 72 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[3d25a3653b4045b7b6ff47ed9892ee17] access db spend time:0
+BASELINE_V1_INVOKE {"index":72,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00004695}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5f1b061fb68a419197bf7dbe5b9bffb8 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5f1b061fb68a419197bf7dbe5b9bffb8, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702542313, endTime:1794457435702582335, executionTime:0.000040 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 73 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5f1b061fb68a419197bf7dbe5b9bffb8] access db spend time:0
+BASELINE_V1_INVOKE {"index":73,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000040022}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:dc5a0a18bd494886a8f9a6d3a1e7c38a contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:dc5a0a18bd494886a8f9a6d3a1e7c38a, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702602733, endTime:1794457435702661987, executionTime:0.000059 s, callMethodTime:0.000022 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 74 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[dc5a0a18bd494886a8f9a6d3a1e7c38a] access db spend time:0
+BASELINE_V1_INVOKE {"index":74,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000059254}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:7cf9f396b2854ba991d799b54b4a4d03 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:7cf9f396b2854ba991d799b54b4a4d03, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702700460, endTime:1794457435702738414, executionTime:0.000038 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 75 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[7cf9f396b2854ba991d799b54b4a4d03] access db spend time:0
+BASELINE_V1_INVOKE {"index":75,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000037954}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5b93c4f4d4334f4286e80b9f5cb6578c contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5b93c4f4d4334f4286e80b9f5cb6578c, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702755499, endTime:1794457435702789001, executionTime:0.000034 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 76 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5b93c4f4d4334f4286e80b9f5cb6578c] access db spend time:0
+BASELINE_V1_INVOKE {"index":76,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033502}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b105bb1433a74bd1b7de129cf3351c4c contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b105bb1433a74bd1b7de129cf3351c4c, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702804051, endTime:1794457435702868648, executionTime:0.000065 s, callMethodTime:0.000024 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 77 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b105bb1433a74bd1b7de129cf3351c4c] access db spend time:0
+BASELINE_V1_INVOKE {"index":77,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000064597}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b3acd2abf5034c519ce159ce4383e3d8 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b3acd2abf5034c519ce159ce4383e3d8, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702887930, endTime:1794457435702921427, executionTime:0.000033 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 78 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b3acd2abf5034c519ce159ce4383e3d8] access db spend time:0
+BASELINE_V1_INVOKE {"index":78,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033497}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.702	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a178f4067f3a43d9a30774c510dc3261 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a178f4067f3a43d9a30774c510dc3261, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702936795, endTime:1794457435702970991, executionTime:0.000034 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.702	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 79 contractResult =  
+
+2026-11-12 12:23:55.702	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a178f4067f3a43d9a30774c510dc3261] access db spend time:0
+BASELINE_V1_INVOKE {"index":79,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000034196}
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.702	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8ff33cdf6dee40acbe0a972e8de5453e contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8ff33cdf6dee40acbe0a972e8de5453e, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435702985115, endTime:1794457435703035237, executionTime:0.000050 s, callMethodTime:0.000028 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 80 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8ff33cdf6dee40acbe0a972e8de5453e] access db spend time:0
+BASELINE_V1_INVOKE {"index":80,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000050122}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c3f3d215159d47cc8ff0cba46ed14c47 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c3f3d215159d47cc8ff0cba46ed14c47, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703060331, endTime:1794457435703108962, executionTime:0.000049 s, callMethodTime:0.000029 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 81 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c3f3d215159d47cc8ff0cba46ed14c47] access db spend time:0
+BASELINE_V1_INVOKE {"index":81,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000048631}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:c188649a3ee6430aafc4c01bf6ef4751 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:c188649a3ee6430aafc4c01bf6ef4751, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703131045, endTime:1794457435703170125, executionTime:0.000039 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 82 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[c188649a3ee6430aafc4c01bf6ef4751] access db spend time:0
+BASELINE_V1_INVOKE {"index":82,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003908}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:331b8fbc3c324d25abac6d7c63bc2f37 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:331b8fbc3c324d25abac6d7c63bc2f37, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703187060, endTime:1794457435703232445, executionTime:0.000045 s, callMethodTime:0.000028 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 83 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[331b8fbc3c324d25abac6d7c63bc2f37] access db spend time:0
+BASELINE_V1_INVOKE {"index":83,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000045385}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:a1ecfea5458c4b4db5768e6cb1639912 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:a1ecfea5458c4b4db5768e6cb1639912, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703248998, endTime:1794457435703298307, executionTime:0.000049 s, callMethodTime:0.000032 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 84 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[a1ecfea5458c4b4db5768e6cb1639912] access db spend time:0
+BASELINE_V1_INVOKE {"index":84,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000049309}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:d922cd23467d40d88481377bd58df474 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:d922cd23467d40d88481377bd58df474, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703316797, endTime:1794457435703370625, executionTime:0.000054 s, callMethodTime:0.000035 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 85 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[d922cd23467d40d88481377bd58df474] access db spend time:0
+BASELINE_V1_INVOKE {"index":85,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000053828}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8f4f4e9538504a1295fe7b479b186eb2 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8f4f4e9538504a1295fe7b479b186eb2, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703396266, endTime:1794457435703429922, executionTime:0.000034 s, callMethodTime:0.000017 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 86 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8f4f4e9538504a1295fe7b479b186eb2] access db spend time:0
+BASELINE_V1_INVOKE {"index":86,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033656}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:1f2aee19b28d4f539f4a75182d0d799b contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:1f2aee19b28d4f539f4a75182d0d799b, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703448724, endTime:1794457435703482482, executionTime:0.000034 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 87 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[1f2aee19b28d4f539f4a75182d0d799b] access db spend time:0
+BASELINE_V1_INVOKE {"index":87,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033758}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:22dad84d9fba4fb6bebaf7d6fe2ef1d7 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:22dad84d9fba4fb6bebaf7d6fe2ef1d7, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703497120, endTime:1794457435703533817, executionTime:0.000037 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 88 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[22dad84d9fba4fb6bebaf7d6fe2ef1d7] access db spend time:0
+BASELINE_V1_INVOKE {"index":88,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000036697}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:44a6d85c70a54a39be40c7d9a2cd0daf contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:44a6d85c70a54a39be40c7d9a2cd0daf, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703550130, endTime:1794457435703590260, executionTime:0.000040 s, callMethodTime:0.000023 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 89 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[44a6d85c70a54a39be40c7d9a2cd0daf] access db spend time:0
+BASELINE_V1_INVOKE {"index":89,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00004013}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:104f5014c0864e3bb94cb477c280443b contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:104f5014c0864e3bb94cb477c280443b, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703605073, endTime:1794457435703638620, executionTime:0.000034 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 90 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[104f5014c0864e3bb94cb477c280443b] access db spend time:0
+BASELINE_V1_INVOKE {"index":90,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000033547}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:693b237c61eb4c3f87abd969d5155446 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:693b237c61eb4c3f87abd969d5155446, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703654218, endTime:1794457435703690674, executionTime:0.000036 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 91 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[693b237c61eb4c3f87abd969d5155446] access db spend time:0
+BASELINE_V1_INVOKE {"index":91,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000036456}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:34a2d9b6aeca4736ae391814be2a5a45 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:34a2d9b6aeca4736ae391814be2a5a45, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703706665, endTime:1794457435703742668, executionTime:0.000036 s, callMethodTime:0.000018 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 92 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[34a2d9b6aeca4736ae391814be2a5a45] access db spend time:0
+BASELINE_V1_INVOKE {"index":92,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000036003}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ca30759b3b9a4868b7d9779db4779eb6 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ca30759b3b9a4868b7d9779db4779eb6, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703758611, endTime:1794457435703791771, executionTime:0.000033 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 93 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ca30759b3b9a4868b7d9779db4779eb6] access db spend time:0
+BASELINE_V1_INVOKE {"index":93,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003316}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:624699d6fcf84cec85d963ded249ee71 contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:624699d6fcf84cec85d963ded249ee71, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703808339, endTime:1794457435703839577, executionTime:0.000031 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 94 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[624699d6fcf84cec85d963ded249ee71] access db spend time:0
+BASELINE_V1_INVOKE {"index":94,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000031238}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:971fdf259a194fe6b1ead46b402ff2fd contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:971fdf259a194fe6b1ead46b402ff2fd, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703867130, endTime:1794457435703916500, executionTime:0.000049 s, callMethodTime:0.000027 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 95 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[971fdf259a194fe6b1ead46b402ff2fd] access db spend time:0
+BASELINE_V1_INVOKE {"index":95,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00004937}
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.703	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:4cdd25b41fbc4916a090ce38da7a8f0c contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.703	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:4cdd25b41fbc4916a090ce38da7a8f0c, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703941809, endTime:1794457435703983322, executionTime:0.000042 s, callMethodTime:0.000020 s
+2026-11-12 12:23:55.703	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 96 contractResult =  
+
+2026-11-12 12:23:55.703	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[4cdd25b41fbc4916a090ce38da7a8f0c] access db spend time:0
+BASELINE_V1_INVOKE {"index":96,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000041513}
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.704	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:14865af52d7d49afafda7250d3564f37 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:14865af52d7d49afafda7250d3564f37, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435703999444, endTime:1794457435704046891, executionTime:0.000047 s, callMethodTime:0.000027 s
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 97 contractResult =  
+
+2026-11-12 12:23:55.704	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[14865af52d7d49afafda7250d3564f37] access db spend time:0
+BASELINE_V1_INVOKE {"index":97,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000047447}
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.704	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5eab1bc86e1f477099736b66a5b6734f contract: method:ioHeavy instanceId:853d9d6cb9e545d6900d1d52df8b55ea same_all_fields:true
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=853d9d6cb9e545d6900d1d52df8b55ea inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5eab1bc86e1f477099736b66a5b6734f, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435704066613, endTime:1794457435704098763, executionTime:0.000032 s, callMethodTime:0.000016 s
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 98 contractResult =  
+
+2026-11-12 12:23:55.704	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5eab1bc86e1f477099736b66a5b6734f] access db spend time:0
+BASELINE_V1_INVOKE {"index":98,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.00003215}
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_after_get=1 current_size=2
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = ioHeavy
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:23:55.704	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b4125cce3fe943228e01d4f70ace6205 contract: method:ioHeavy instanceId:91c57db017bb4d75bf1f91fe45645c2b same_all_fields:true
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=91c57db017bb4d75bf1f91fe45645c2b inventory_before_revert=1 current_size=2 errCount=0
+2026-11-12 12:23:55.704	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b4125cce3fe943228e01d4f70ace6205, contractName:, contractMethod:ioHeavy, runtimeContractResult:0 ,startTime:1794457435704114415, endTime:1794457435704284804, executionTime:0.000170 s, callMethodTime:0.000038 s
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 99 contractResult =  
+
+2026-11-12 12:23:55.704	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b4125cce3fe943228e01d4f70ace6205] access db spend time:0
+BASELINE_V1_INVOKE {"index":99,"contract":"bigInput","method":"ioHeavy","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000170389}
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[0:100]
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 0, minkey = 0, minus = 0, minus/minkey = NaN
+
+BASELINE_V1_SUMMARY {"attempted":100,"contract":"bigInput","failed":0,"invoke_mean_s":0.00005196561,"invoke_p50_s":0.000039211,"invoke_p95_s":0.000147419,"method":"ioHeavy","mode":"BASE-R","pool_create":3,"pool_current_size":2,"pool_discard_return":0,"pool_get":101,"pool_inventory":2,"pool_reuse_return":101,"pool_revert":101,"success":100,"sum_execution_time_s":0.005196561000000001,"vm_invoke_tps":19243.495842731372}
+2026-11-12 12:23:55.704	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=100 compileTime=0.518080842 totalInvokeTime=0.005196561000000001 VM_Invoke_TPS=19243.495842731372 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 279.61%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.005197
+totalExecutionTime 0.005197
+--- PASS: TestInvoke (0.59s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 613ms
+CPU time consumed: 4.980s
+Memory peak: 5.2M
+Memory swap peak: 0B

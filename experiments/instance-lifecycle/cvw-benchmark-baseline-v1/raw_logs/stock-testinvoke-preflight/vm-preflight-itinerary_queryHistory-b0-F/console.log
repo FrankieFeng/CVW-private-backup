@@ -1,0 +1,98 @@
+Running as unit: cvw-bv1-vm-preflight-itinerary-queryhistory-b0-f.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:30.399	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:30.400	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001410000 
+2026-11-12 12:14:30.400	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4886356 
+Total function bodies: 2879
+2026-11-12 12:14:30.974	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456870975071868
+2026-11-12 12:14:30.975	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:30.976	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:30.979	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:30.980	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 22e328d881744da5b00ebcb1aa0c20ab
+endNew:1794456870980719191
+2026-11-12 12:14:30.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=22e328d881744da5b00ebcb1aa0c20ab
+2026-11-12 12:14:30.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:30.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:30.980	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:30.980	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: itinerary value:{"ip":"117.107.131.195","city":"Beijing","region":"Beijing","country":"CN","loc":"39.9075,116.3972","org":"","timezone":"Asia/Shanghai","asn":{"asn":"AS4847","name":"China Networks Inter-Exchange","domain":"bta.net.cn","route":"117.107.128.0/18","type":"isp"},"company":{"name":"Beijing Sinnet Technology Co., Ltd.","domain":"ghidc.net","type":"business"},"privacy":{"vpn":false,"proxy":false,"tor":false,"relay":false,"hosting":false,"service":""},"abuse":{"address":"Beijing, China","country":"CN","email":"ipas@cnnic.cn","name":"Chen hao","network":"117.107.128.0/17","phone":"+86-13311166160"},"domains":{"total":0,"domains":[]}} 
+key: phone value:18892352495 
+2026-11-12 12:14:30.993	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:30.993	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:30.993	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:30.993	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456870993342578
+2026-11-12 12:14:30.993	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:30.995	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:30.997	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 982881d490e5406e98349298783b9958
+endNew:1794456870997323001
+startNew:1794456870997330582
+2026-11-12 12:14:30.997	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:30.997	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=982881d490e5406e98349298783b9958 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:14:30.997	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:30.997	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:30.997	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = queryHistory
+2026-11-12 12:14:30.997	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 1089
+2026-11-12 12:14:30.998	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = 18892352495, field = , value = {"ip":"117.107.131.195","city":"Beijing","region":"Beijing","country":"CN","loc":"39.9075,116.3972","org":"","timezone":"Asia/Shanghai","asn":{"asn":"AS4847","name":"China Networks Inter-Exchange","domain":"bta.net.cn","route":"117.107.128.0/18","type":"isp"},"company":{"name":"Beijing Sinnet Technology Co., Ltd.","domain":"ghidc.net","type":"business"},"privacy":{"vpn":false,"proxy":false,"tor":false,"relay":false,"hosting":false,"service":""},"abuse":{"address":"Beijing, China","country":"CN","email":"ipas@cnnic.cn","name":"Chen hao","network":"117.107.128.0/17","phone":"+86-13311166160"},"domains":{"total":0,"domains":[]}} 
+
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :18892352495
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :{"ip":"117.107.131.195","city":"Beijing","region":"Beijing","country":"CN","loc":"39.9075,116.3972","org":"","timezone":"Asia/Shanghai","asn":{"asn":"AS4847","name":"China Networks Inter-Exchange","domain":"bta.net.cn","route":"117.107.128.0/18","type":"isp"},"company":{"name":"Beijing Sinnet Technology Co., Ltd.","domain":"ghidc.net","type":"business"},"privacy":{"vpn":false,"proxy":false,"tor":false,"relay":false,"hosting":false,"service":""},"abuse":{"address":"Beijing, China","country":"CN","email":"ipas@cnnic.cn","name":"Chen hao","network":"117.107.128.0/17","phone":"+86-13311166160"},"domains":{"total":0,"domains":[]}}
+2026-11-12 12:14:30.998	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:14:30.998	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:0aa24091b32248ef98fe13b795d9edf6 contract: method:queryHistory instanceId:982881d490e5406e98349298783b9958 same_all_fields:true
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 982881d490e5406e98349298783b9958, errCount: 0
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:0aa24091b32248ef98fe13b795d9edf6, contractName:, contractMethod:queryHistory, runtimeContractResult:1 ,startTime:1794456870993217865, endTime:1794456870998599221, executionTime:0.005381 s, callMethodTime:0.001030 s
+2026-11-12 12:14:30.998	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = code:1 result:"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"117.107.131.195\",\"city\":\"Beijing\",\"region\":\"Beijing\",\"country\":\"CN\",\"loc\":\"39.9075,116.3972\",\"org\":\"\",\"timezone\":\"Asia/Shanghai\",\"asn\":{\"asn\":\"AS4847\",\"name\":\"China Networks Inter-Exchange\",\"domain\":\"bta.net.cn\",\"route\":\"117.107.128.0/18\",\"type\":\"isp\"},\"company\":{\"name\":\"Beijing Sinnet Technology Co., Ltd.\",\"domain\":\"ghidc.net\",\"type\":\"business\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"Beijing, China\",\"country\":\"CN\",\"email\":\"ipas@cnnic.cn\",\"name\":\"Chen hao\",\"network\":\"117.107.128.0/17\",\"phone\":\"+86-13311166160\"},\"domains\":{\"total\":0,\"domains\":[]}}}" message:"implement me"  
+
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=982881d490e5406e98349298783b9958
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:30.998	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:30.998	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[0aa24091b32248ef98fe13b795d9edf6] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"itinerary","method":"queryHistory","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":0,"result":"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"117.107.131.195\",\"city\":\"Beijing\",\"region\":\"Beijing\",\"country\":\"CN\",\"loc\":\"39.9075,116.3972\",\"org\":\"\",\"timezone\":\"Asia/Shanghai\",\"asn\":{\"asn\":\"AS4847\",\"name\":\"China Networks Inter-Exchange\",\"domain\":\"bta.net.cn\",\"route\":\"117.107.128.0/18\",\"type\":\"isp\"},\"company\":{\"name\":\"Beijing Sinnet Technology Co., Ltd.\",\"domain\":\"ghidc.net\",\"type\":\"business\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"Beijing, China\",\"country\":\"CN\",\"email\":\"ipas@cnnic.cn\",\"name\":\"Chen hao\",\"network\":\"117.107.128.0/17\",\"phone\":\"+86-13311166160\"},\"domains\":{\"total\":0,\"domains\":[]}}}","result_sha256":"424dd751be0101daf99b5357c27cccc706832d377449bf92de7625364378547b","rwset_reads":0,"rwset_writes":1,"events":0,"execution_time_s":0.005381356}
+2026-11-12 12:14:30.998	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:31.000	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:31.001	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 445e11ce723c4e7c832767c76addabd5
+endNew:1794456871001359326
+startNew:1794456871001367548
+2026-11-12 12:14:31.001	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=2 total_finalize_new=2
+2026-11-12 12:14:31.001	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=445e11ce723c4e7c832767c76addabd5 inventory_after_get=0 current_size=2 wait_ms=3
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = queryHistory
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 1089
+2026-11-12 12:14:31.001	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = 18892352495, field = , value = {"ip":"117.107.131.195","city":"Beijing","region":"Beijing","country":"CN","loc":"39.9075,116.3972","org":"","timezone":"Asia/Shanghai","asn":{"asn":"AS4847","name":"China Networks Inter-Exchange","domain":"bta.net.cn","route":"117.107.128.0/18","type":"isp"},"company":{"name":"Beijing Sinnet Technology Co., Ltd.","domain":"ghidc.net","type":"business"},"privacy":{"vpn":false,"proxy":false,"tor":false,"relay":false,"hosting":false,"service":""},"abuse":{"address":"Beijing, China","country":"CN","email":"ipas@cnnic.cn","name":"Chen hao","network":"117.107.128.0/17","phone":"+86-13311166160"},"domains":{"total":0,"domains":[]}} 
+
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :18892352495
+2026-11-12 12:14:31.001	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :{"ip":"117.107.131.195","city":"Beijing","region":"Beijing","country":"CN","loc":"39.9075,116.3972","org":"","timezone":"Asia/Shanghai","asn":{"asn":"AS4847","name":"China Networks Inter-Exchange","domain":"bta.net.cn","route":"117.107.128.0/18","type":"isp"},"company":{"name":"Beijing Sinnet Technology Co., Ltd.","domain":"ghidc.net","type":"business"},"privacy":{"vpn":false,"proxy":false,"tor":false,"relay":false,"hosting":false,"service":""},"abuse":{"address":"Beijing, China","country":"CN","email":"ipas@cnnic.cn","name":"Chen hao","network":"117.107.128.0/17","phone":"+86-13311166160"},"domains":{"total":0,"domains":[]}}
+2026-11-12 12:14:31.002	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:6862fbcf514649e6b6d12f8c7328d13d contract: method:queryHistory instanceId:445e11ce723c4e7c832767c76addabd5 same_all_fields:true
+2026-11-12 12:14:31.002	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 445e11ce723c4e7c832767c76addabd5, errCount: 0
+2026-11-12 12:14:31.002	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:6862fbcf514649e6b6d12f8c7328d13d, contractName:, contractMethod:queryHistory, runtimeContractResult:1 ,startTime:1794456870998968874, endTime:1794456871002104903, executionTime:0.003136 s, callMethodTime:0.000551 s
+2026-11-12 12:14:31.002	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = code:1 result:"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"117.107.131.195\",\"city\":\"Beijing\",\"region\":\"Beijing\",\"country\":\"CN\",\"loc\":\"39.9075,116.3972\",\"org\":\"\",\"timezone\":\"Asia/Shanghai\",\"asn\":{\"asn\":\"AS4847\",\"name\":\"China Networks Inter-Exchange\",\"domain\":\"bta.net.cn\",\"route\":\"117.107.128.0/18\",\"type\":\"isp\"},\"company\":{\"name\":\"Beijing Sinnet Technology Co., Ltd.\",\"domain\":\"ghidc.net\",\"type\":\"business\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"Beijing, China\",\"country\":\"CN\",\"email\":\"ipas@cnnic.cn\",\"name\":\"Chen hao\",\"network\":\"117.107.128.0/17\",\"phone\":\"+86-13311166160\"},\"domains\":{\"total\":0,\"domains\":[]}}}" message:"implement me"  
+
+2026-11-12 12:14:31.002	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[6862fbcf514649e6b6d12f8c7328d13d] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"itinerary","method":"queryHistory","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":0,"result":"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"117.107.131.195\",\"city\":\"Beijing\",\"region\":\"Beijing\",\"country\":\"CN\",\"loc\":\"39.9075,116.3972\",\"org\":\"\",\"timezone\":\"Asia/Shanghai\",\"asn\":{\"asn\":\"AS4847\",\"name\":\"China Networks Inter-Exchange\",\"domain\":\"bta.net.cn\",\"route\":\"117.107.128.0/18\",\"type\":\"isp\"},\"company\":{\"name\":\"Beijing Sinnet Technology Co., Ltd.\",\"domain\":\"ghidc.net\",\"type\":\"business\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"Beijing, China\",\"country\":\"CN\",\"email\":\"ipas@cnnic.cn\",\"name\":\"Chen hao\",\"network\":\"117.107.128.0/17\",\"phone\":\"+86-13311166160\"},\"domains\":{\"total\":0,\"domains\":[]}}}","result_sha256":"424dd751be0101daf99b5357c27cccc706832d377449bf92de7625364378547b","rwset_reads":0,"rwset_writes":1,"events":0,"execution_time_s":0.003136029}
+2026-11-12 12:14:31.002	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[0:2]
+2026-11-12 12:14:31.002	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 0, minkey = 0, minus = 0, minus/minkey = NaN
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"itinerary","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"queryHistory","mode":"BASE-F","pool_create":3,"pool_current_size":2,"pool_discard_return":2,"pool_get":2,"pool_inventory":0,"pool_reuse_return":0,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:14:31.002	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=0 compileTime=0.587936273 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.66s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 686ms
+CPU time consumed: 5.758s
+Memory peak: 4.9M
+Memory swap peak: 0B

@@ -1,0 +1,121 @@
+Running as unit: cvw-bv1-vm-preflight-compute-hashcal-b0-r.service; invocation ID: e49852d2cb484226bc6bf215e15e0c66
+flag provided but not defined: -test.args
+Usage of /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/experiments/instance-lifecycle/cvw-benchmark-baseline-v1/binaries/cvw-baseline-v1.test:
+  -biginput_contract_method string
+    	contract method for TestBigInput (default "inputSize")
+  -biginput_contract_name string
+    	contract name for TestBigInput (default "bigInput")
+  -biginput_contract_type string
+    	contract type for TestBigInput (default "go")
+  -biginput_data_size int
+    	data param size in bytes for TestBigInput (default 1024)
+  -biginput_sweep string
+    	comma-separated data sizes in bytes, e.g. 1024,65536,1048576
+  -create_probe_cycles int
+    	how many grow→shrink-to-0 cycles to run per contract (default 2)
+  -create_probe_detail_first
+    	log Finalize/imports/NewInstance/Init only for the first instance of the first cycle (default true)
+  -create_probe_log string
+    	result log path; empty => ./resource_probe_<timestamp>.log
+  -create_probe_repeat int
+    	instances to create per grow phase (default 10)
+  -create_probe_settle duration
+    	sleep after each stage before sampling (lets Tokio threads show up in /proc) (default 200ms)
+  -create_probe_wasms string
+    	comma-separated wasm paths for TestCreateInstanceResourcePhases (default "./testdata/fact-go.wasm,./testdata/exchange-go.wasm,./testdata/erc721-go.wasm,./testdata/compute-go.wasm,./testdata/identity-go.wasm,./testdata/raffle-go.wasm,./testdata/itinerary-go.wasm")
+  -invoke_contract_method string
+    	contract method for TestInvoke (default "bigNumCal")
+  -invoke_contract_name string
+    	contract name for TestInvoke (default "compute-test")
+  -invoke_contract_type string
+    	contract type for TestInvoke (default "go")
+  -invoke_test_time int
+    	loop count for TestInvoke (default 1)
+  -oom_contract_count int
+    	number of contracts (pools) to load (default 1)
+  -oom_contract_name string
+    	logical contract name prefix (default "oom-load-test")
+  -oom_contract_type string
+    	contract type suffix for wasm path (name-type.wasm) (default "go")
+  -oom_duration duration
+    	max wait time; 0 means until process exit (OOM/killed)
+  -oom_mem_warn_mb uint
+    	log warning when runtime.MemStats.Sys exceeds this (MB); 0 disables (default 2048)
+  -oom_sample_interval duration
+    	memory/pool stats log interval (default 5s)
+  -oom_use_manager
+    	load pools via InstancesManager.getVmPool (same as production path) (default true)
+  -oom_wasm string
+    	wasm file for pool OOM test (default "./testdata/fact-go.wasm")
+  -test.bench regexp
+    	run only benchmarks matching regexp
+  -test.benchmem
+    	print memory allocations for benchmarks
+  -test.benchtime d
+    	run each benchmark for duration d or N times if `d` is of the form Nx (default 1s)
+  -test.blockprofile file
+    	write a goroutine blocking profile to file
+  -test.blockprofilerate rate
+    	set blocking profile rate (see runtime.SetBlockProfileRate) (default 1)
+  -test.count n
+    	run tests and benchmarks n times (default 1)
+  -test.coverprofile file
+    	write a coverage profile to file
+  -test.cpu list
+    	comma-separated list of cpu counts to run each test with
+  -test.cpuprofile file
+    	write a cpu profile to file
+  -test.failfast
+    	do not start new tests after the first test failure
+  -test.fullpath
+    	show full file names in error messages
+  -test.fuzz regexp
+    	run the fuzz test matching regexp
+  -test.fuzzcachedir string
+    	directory where interesting fuzzing inputs are stored (for use only by cmd/go)
+  -test.fuzzminimizetime value
+    	time to spend minimizing a value after finding a failing input (default 1m0s)
+  -test.fuzztime value
+    	time to spend fuzzing; default is to run indefinitely
+  -test.fuzzworker
+    	coordinate with the parent process to fuzz random values (for use only by cmd/go)
+  -test.gocoverdir string
+    	write coverage intermediate files to this directory
+  -test.list regexp
+    	list tests, examples, and benchmarks matching regexp then exit
+  -test.memprofile file
+    	write an allocation profile to file
+  -test.memprofilerate rate
+    	set memory allocation profiling rate (see runtime.MemProfileRate)
+  -test.mutexprofile string
+    	write a mutex contention profile to the named file after execution
+  -test.mutexprofilefraction int
+    	if >= 0, calls runtime.SetMutexProfileFraction() (default 1)
+  -test.outputdir dir
+    	write profiles to dir
+  -test.paniconexit0
+    	panic on call to os.Exit(0)
+  -test.parallel n
+    	run at most n tests in parallel (default 8)
+  -test.run regexp
+    	run only tests and examples matching regexp
+  -test.short
+    	run smaller test suite to save time
+  -test.shuffle string
+    	randomize the execution order of tests and benchmarks (default "off")
+  -test.skip regexp
+    	do not list or run tests matching regexp
+  -test.testlogfile file
+    	write test action log to file (for use only by cmd/go)
+  -test.timeout d
+    	panic test binary after duration d (default 0, timeout disabled)
+  -test.trace file
+    	write an execution trace to file
+  -test.v
+    	verbose: print additional output
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=2
+Service runtime: 15ms
+CPU time consumed: 13ms
+Memory peak: 3.6M
+Memory swap peak: 0B

@@ -9,14 +9,18 @@ package wasmer
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"math/big"
 	"math/rand"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -391,14 +395,50 @@ func runInvokeWithConfig(t *testing.T, contractMethod, ContractName, contractTyp
 
 	parameters := prepareFunc(ContractName, contractMethod)
 	fillingBaseParams(parameters)
+	snapshot := SnapshotMock{cache: make(map[string][]byte)}
+	baselineV1Prepare(t, &runtimeInst, &contractId, wasmBytes, ContractName, contractMethod, testTime, snapshot)
 	successCnt := int32(0)
 	totalExecutionTime := float64(0)
 	gasDist := make(map[uint64]uint64)
+	successTimes := make([]float64, 0, testTime)
+	type invokeObservation struct {
+		Index          int     `json:"index"`
+		Contract       string  `json:"contract"`
+		Method         string  `json:"method"`
+		Mode           string  `json:"mode"`
+		TxStatus       string  `json:"tx_status"`
+		ContractCode   uint32  `json:"contract_code"`
+		GasUsed        uint64  `json:"gas_used"`
+		Result         string  `json:"result"`
+		ResultSHA256   string  `json:"result_sha256"`
+		RWSetReads     int     `json:"rwset_reads"`
+		RWSetWrites    int     `json:"rwset_writes"`
+		Events         int     `json:"events"`
+		ExecutionTimeS float64 `json:"execution_time_s"`
+	}
+	mode := "BASE-R"
+	if forceNoReuse {
+		mode = "BASE-F"
+	}
 
 	for j := 0; j < testTime; j++ {
-		txSimContext := prepareTxSimContext(ChainId, BlockVersion, ContractName, contractMethod, parameters, SnapshotMock{})
+		parameters = baselineV1Parameters(ContractName, contractMethod, j)
+		fillingBaseParams(parameters)
+		txSimContext := prepareTxSimContext(ChainId, BlockVersion, ContractName, contractMethod, parameters, snapshot)
 		contractResult, _, _, _, executionTime, _ := runtimeInst.InvokeTime(&contractId, contractMethod, wasmBytes, parameters, txSimContext, 0)
 		log.Infof("testid = %d contractResult = %v \n", j, contractResult)
+		rwSet := txSimContext.GetTxRWSet(true)
+		resultSHA := sha256.Sum256(contractResult.Result)
+		observation := invokeObservation{
+			Index: j, Contract: ContractName, Method: contractMethod, Mode: mode,
+			TxStatus: "N/A_DIRECT_RUNTIME", ContractCode: contractResult.Code,
+			GasUsed: contractResult.GasUsed, Result: string(contractResult.Result),
+			ResultSHA256: hex.EncodeToString(resultSHA[:]),
+			RWSetReads:   len(rwSet.TxReads), RWSetWrites: len(rwSet.TxWrites),
+			Events: len(contractResult.ContractEvent), ExecutionTimeS: executionTime,
+		}
+		observationJSON, _ := json.Marshal(observation)
+		fmt.Printf("BASELINE_V1_INVOKE %s\n", observationJSON)
 		gasUsed := contractResult.GasUsed
 		gasDist[gasUsed]++
 		resultList := strings.Split(string(contractResult.Result), ",")
@@ -411,8 +451,9 @@ func runInvokeWithConfig(t *testing.T, contractMethod, ContractName, contractTyp
 			//t.Fatalf("invoke contract failed, contract code")
 		} else {
 			successCnt += 1
-			// 仅统计 SimContext.CallMethod（allocate + 写内存 + 调导出函数），不含 GetInstance/RevertInstance、SetGasLimit、gas 结算等
 			totalExecutionTime += executionTime
+			successTimes = append(successTimes, executionTime)
+			snapshot.commit(rwSet)
 		}
 	}
 	log.Infof(fmt.Sprint(gasDist))
@@ -428,8 +469,38 @@ func runInvokeWithConfig(t *testing.T, contractMethod, ContractName, contractTyp
 
 	}
 	log.Infof("maxkey = %d, minkey = %d, minus = %d, minus/minkey = %.15f\n", maxkey, minkey, maxkey-minkey, float64(maxkey-minkey)/float64(minkey))
-	TPS := float64(successCnt) / totalExecutionTime
-	log.Infof("successCnt=%d compileTime=%v totalCallMethodTime=%v TPS(callMethod only)=%v \n", successCnt, compileTime, totalExecutionTime, TPS)
+	TPS := float64(0)
+	if totalExecutionTime > 0 {
+		TPS = float64(successCnt) / totalExecutionTime
+	}
+	sort.Float64s(successTimes)
+	percentile := func(values []float64, p float64) float64 {
+		if len(values) == 0 {
+			return 0
+		}
+		index := int(float64(len(values)-1) * p)
+		return values[index]
+	}
+	mean := float64(0)
+	if successCnt > 0 {
+		mean = totalExecutionTime / float64(successCnt)
+	}
+	summary := map[string]interface{}{
+		"contract": ContractName, "method": contractMethod, "mode": mode,
+		"attempted": testTime, "success": successCnt, "failed": int32(testTime) - successCnt,
+		"sum_execution_time_s": totalExecutionTime, "vm_invoke_tps": TPS,
+		"invoke_mean_s": mean, "invoke_p50_s": percentile(successTimes, 0.50),
+		"invoke_p95_s":        percentile(successTimes, 0.95),
+		"pool_get":            atomic.LoadInt32(&vmPool.useCount),
+		"pool_revert":         atomic.LoadUint64(&vmPool.revertCount),
+		"pool_reuse_return":   atomic.LoadUint64(&vmPool.reuseReturnCount),
+		"pool_discard_return": atomic.LoadUint64(&vmPool.discardReturnCount),
+		"pool_create":         atomic.LoadUint64(&vmPool.createCount),
+		"pool_inventory":      len(vmPool.instances), "pool_current_size": atomic.LoadInt32(&vmPool.currentSize),
+	}
+	summaryJSON, _ := json.Marshal(summary)
+	fmt.Printf("BASELINE_V1_SUMMARY %s\n", summaryJSON)
+	log.Infof("successCnt=%d compileTime=%v totalInvokeTime=%v VM_Invoke_TPS=%v \n", successCnt, compileTime, totalExecutionTime, TPS)
 	exRatio := float64(ExportMemoryTime) / float64(totalExecutionTime*1e9) * 100
 	rfRatio := float64(RealFuncTime) / float64(totalExecutionTime*1e9) * 100
 	rrRatio := float64(ReturnResultTime) / float64(totalExecutionTime*1e9) * 100

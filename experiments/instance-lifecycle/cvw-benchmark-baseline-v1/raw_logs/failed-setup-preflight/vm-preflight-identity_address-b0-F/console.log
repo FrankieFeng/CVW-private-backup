@@ -1,0 +1,48 @@
+Running as unit: cvw-bv1-vm-preflight-identity-address-b0-f.service; invocation ID: ddd35f3440d74fc99f2fc01665ecd770
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:18:50.952	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:18:50.952	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc00141a000 
+2026-11-12 12:18:50.952	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4906752 
+Total function bodies: 2889
+2026-11-12 12:18:51.519	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457131519440410
+2026-11-12 12:18:51.519	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:18:51.520	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:18:51.523	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:51.525	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 51967638730b472b8ae44d2fdc8dc28a
+endNew:1794457131525130016
+2026-11-12 12:18:51.525	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=51967638730b472b8ae44d2fdc8dc28a
+2026-11-12 12:18:51.525	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:18:51.525	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:18:51.525	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:18:51.525	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:18:51.538	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:18:51.538	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:18:51.538	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:18:51.538	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457131538658632
+2026-11-12 12:18:51.538	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:18:51.540	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:51.542	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: d6a577dccb39422b8dcc1451a55c2bf8
+endNew:1794457131542818290
+startNew:1794457131542828771
+2026-11-12 12:18:51.542	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:18:51.542	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=d6a577dccb39422b8dcc1451a55c2bf8 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:18:51.542	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:18:51.543	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b91f37ec8e6c401eb02cd08a22f7ca3b contract: method:init_contract instanceId:d6a577dccb39422b8dcc1451a55c2bf8 same_all_fields:true
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: d6a577dccb39422b8dcc1451a55c2bf8, errCount: 0
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b91f37ec8e6c401eb02cd08a22f7ca3b, contractName:, contractMethod:init_contract, runtimeContractResult:1 ,startTime:1794457131538523906, endTime:1794457131543504057, executionTime:0.004980 s, callMethodTime:0.000447 s
+    runtime_test.go:399: BASELINE_V1_SETUP_FAILED contract=identity method=init_contract code=1 message="runtime error: invalid memory address or nil pointer dereference" result=""
+--- FAIL: TestInvoke (0.65s)
+FAIL
+2026-11-12 12:18:51.543	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=d6a577dccb39422b8dcc1451a55c2bf8
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 672ms
+CPU time consumed: 5.520s
+Memory peak: 1.1M
+Memory swap peak: 0B

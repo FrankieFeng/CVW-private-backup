@@ -1,0 +1,92 @@
+Running as unit: cvw-bv1-vm-preflight-biginput-inputsizemulti-b0-r.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:18:11.099	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:18:11.099	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc00120c000 
+2026-11-12 12:18:11.099	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4199792 
+Total function bodies: 2608
+2026-11-12 12:18:11.589	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457091589901023
+2026-11-12 12:18:11.589	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:18:11.591	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:18:11.595	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:11.597	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 5c2462c3ebe24e36aacf25f9d78e7495
+endNew:1794457091597997320
+2026-11-12 12:18:11.598	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=5c2462c3ebe24e36aacf25f9d78e7495
+2026-11-12 12:18:11.598	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:18:11.598	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:18:11.598	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:18:11.598	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: part_count value:2 
+key: data0 value:aaa 
+key: data1 value:bbb 
+2026-11-12 12:18:11.610	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:18:11.611	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:18:11.611	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:18:11.611	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457091611045211
+2026-11-12 12:18:11.611	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:18:11.613	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:18:11.616	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 826e6305697f45d2a61900d1f3526d1f
+endNew:1794457091616194031
+startNew:1794457091616203416
+2026-11-12 12:18:11.616	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=826e6305697f45d2a61900d1f3526d1f inventory_after_get=0 current_size=1 wait_ms=6
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:11.616	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:723742eee37d4dc8ba427316cd3e7bcb contract: method:init_contract instanceId:826e6305697f45d2a61900d1f3526d1f same_all_fields:true
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=826e6305697f45d2a61900d1f3526d1f inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:723742eee37d4dc8ba427316cd3e7bcb, contractName:, contractMethod:init_contract, runtimeContractResult:0 ,startTime:1794457091610951664, endTime:1794457091616663079, executionTime:0.005711 s, callMethodTime:0.000206 s
+2026-11-12 12:18:11.616	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[723742eee37d4dc8ba427316cd3e7bcb] access db spend time:0
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=826e6305697f45d2a61900d1f3526d1f inventory_after_get=0 current_size=1
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = inputSizeMulti
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 474
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:11.616	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:d3dac8e6416f45c99d6baf599ea2388c contract: method:inputSizeMulti instanceId:826e6305697f45d2a61900d1f3526d1f same_all_fields:true
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=826e6305697f45d2a61900d1f3526d1f inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:11.616	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:d3dac8e6416f45c99d6baf599ea2388c, contractName:, contractMethod:inputSizeMulti, runtimeContractResult:0 ,startTime:1794457091616861244, endTime:1794457091616953386, executionTime:0.000092 s, callMethodTime:0.000065 s
+2026-11-12 12:18:11.616	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult = result:"6" gas_used:24  
+
+2026-11-12 12:18:11.616	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[d3dac8e6416f45c99d6baf599ea2388c] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"bigInput","method":"inputSizeMulti","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":24,"result":"6","result_sha256":"e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000092142}
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=826e6305697f45d2a61900d1f3526d1f inventory_after_get=0 current_size=1
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = inputSizeMulti
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 474
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:18:11.617	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:148d9e3f73cd44c1be6e7c4a1c8fc1a5 contract: method:inputSizeMulti instanceId:826e6305697f45d2a61900d1f3526d1f same_all_fields:true
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=826e6305697f45d2a61900d1f3526d1f inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:18:11.617	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:148d9e3f73cd44c1be6e7c4a1c8fc1a5, contractName:, contractMethod:inputSizeMulti, runtimeContractResult:0 ,startTime:1794457091617058723, endTime:1794457091617119642, executionTime:0.000061 s, callMethodTime:0.000036 s
+2026-11-12 12:18:11.617	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult = result:"6" gas_used:24  
+
+2026-11-12 12:18:11.617	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[148d9e3f73cd44c1be6e7c4a1c8fc1a5] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"bigInput","method":"inputSizeMulti","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":24,"result":"6","result_sha256":"e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683","rwset_reads":0,"rwset_writes":0,"events":0,"execution_time_s":0.000060919}
+2026-11-12 12:18:11.617	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[24:2]
+2026-11-12 12:18:11.617	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 24, minkey = 24, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"bigInput","failed":0,"invoke_mean_s":0.0000765305,"invoke_p50_s":0.000060919,"invoke_p95_s":0.000060919,"method":"inputSizeMulti","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":3,"pool_inventory":1,"pool_reuse_return":3,"pool_revert":3,"success":2,"sum_execution_time_s":0.000153061,"vm_invoke_tps":13066.68583113922}
+2026-11-12 12:18:11.617	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=2 compileTime=0.500517033 totalInvokeTime=0.000153061 VM_Invoke_TPS=13066.68583113922 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 8653.49%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.000153
+totalExecutionTime 0.000153
+--- PASS: TestInvoke (0.57s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 595ms
+CPU time consumed: 4.563s
+Memory peak: 4.1M
+Memory swap peak: 0B

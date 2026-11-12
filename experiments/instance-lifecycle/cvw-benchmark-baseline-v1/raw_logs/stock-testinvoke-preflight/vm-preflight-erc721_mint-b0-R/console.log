@@ -1,0 +1,127 @@
+Running as unit: cvw-bv1-vm-preflight-erc721-mint-b0-r.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:13:56.454	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:13:56.454	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc0015d0000 
+2026-11-12 12:13:56.454	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5176627 
+Total function bodies: 3015
+2026-11-12 12:13:57.053	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456837054006440
+2026-11-12 12:13:57.054	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:13:57.055	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:13:57.059	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:13:57.061	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 8c16af29cf484e3c9abbe96ed43bfbae
+endNew:1794456837061268659
+2026-11-12 12:13:57.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=8c16af29cf484e3c9abbe96ed43bfbae
+2026-11-12 12:13:57.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:13:57.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:13:57.061	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:13:57.061	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: to value:8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+key: tokenId value:1 
+key: metadata value:http://chainmaker.org.cn/ 
+2026-11-12 12:13:57.067	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:13:57.067	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:13:57.067	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:13:57.067	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456837067827700
+2026-11-12 12:13:57.067	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:13:57.071	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:13:57.073	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 3c6f4f229a9b4ab5a3d212c8544d59cc
+endNew:1794456837073528222
+startNew:1794456837073575301
+2026-11-12 12:13:57.073	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:13:57.073	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=3c6f4f229a9b4ab5a3d212c8544d59cc inventory_after_get=0 current_size=1 wait_ms=6
+2026-11-12 12:13:57.073	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:13:57.074	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:13:57.074	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = mint
+2026-11-12 12:13:57.074	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 530
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenIds, field = 1 
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = erc721, field = admin 
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = balanceInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = balanceInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0, value = 1 
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenIds, field = 1, value = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+
+2026-11-12 12:13:57.074	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = accountInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0_1, value = 1 
+
+2026-11-12 12:13:57.074	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenInfo, field = 1_metadata, value = http://chainmaker.org.cn/ 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenInfo, field = 1_latestTxInfo, value = {"TxId":"TX_ID","BlockHeight":111,"From":"0000000000000000000000000000000000000000","To":"8acfaca5eeec9f6f7c23c4ffac969b86f27799b0"} 
+
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:13:57.075	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:7af09d92011b4646bd8d0243ac0ab11b contract: method:mint instanceId:3c6f4f229a9b4ab5a3d212c8544d59cc same_all_fields:true
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=3c6f4f229a9b4ab5a3d212c8544d59cc inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:7af09d92011b4646bd8d0243ac0ab11b, contractName:, contractMethod:mint, runtimeContractResult:0 ,startTime:1794456837067563385, endTime:1794456837075236319, executionTime:0.007673 s, callMethodTime:0.001290 s
+2026-11-12 12:13:57.075	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = result:"mint success" gas_used:14469  
+
+2026-11-12 12:13:57.075	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[7af09d92011b4646bd8d0243ac0ab11b] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"erc721","method":"mint","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":14469,"result":"mint success","result_sha256":"193ff82f8199aa6196e75868b4cca4912dc5d348005282645feb351b841d70f1","rwset_reads":3,"rwset_writes":5,"events":0,"execution_time_s":0.007672934}
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=3c6f4f229a9b4ab5a3d212c8544d59cc inventory_after_get=0 current_size=1
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = mint
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 530
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenIds, field = 1 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = erc721, field = admin 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = balanceInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = balanceInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0, value = 1 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenIds, field = 1, value = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = accountInfo, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0_1, value = 1 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenInfo, field = 1_metadata, value = http://chainmaker.org.cn/ 
+
+2026-11-12 12:13:57.075	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = tokenInfo, field = 1_latestTxInfo, value = {"TxId":"TX_ID","BlockHeight":111,"From":"0000000000000000000000000000000000000000","To":"8acfaca5eeec9f6f7c23c4ffac969b86f27799b0"} 
+
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:13:57.075	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:58f70ac4daf340239d59bd9c7cd9befb contract: method:mint instanceId:3c6f4f229a9b4ab5a3d212c8544d59cc same_all_fields:true
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=3c6f4f229a9b4ab5a3d212c8544d59cc inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:13:57.075	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:58f70ac4daf340239d59bd9c7cd9befb, contractName:, contractMethod:mint, runtimeContractResult:0 ,startTime:1794456837075536760, endTime:1794456837075884115, executionTime:0.000347 s, callMethodTime:0.000318 s
+2026-11-12 12:13:57.075	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = result:"mint success" gas_used:10090  
+
+2026-11-12 12:13:57.075	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[58f70ac4daf340239d59bd9c7cd9befb] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"erc721","method":"mint","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":10090,"result":"mint success","result_sha256":"193ff82f8199aa6196e75868b4cca4912dc5d348005282645feb351b841d70f1","rwset_reads":3,"rwset_writes":5,"events":0,"execution_time_s":0.000347355}
+2026-11-12 12:13:57.075	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[10090:1 14469:1]
+2026-11-12 12:13:57.075	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 14469, minkey = 10090, minus = 4379, minus/minkey = 0.433994053518335
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"erc721","failed":0,"invoke_mean_s":0.0040101445,"invoke_p50_s":0.000347355,"invoke_p95_s":0.000347355,"method":"mint","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":2,"sum_execution_time_s":0.008020289,"vm_invoke_tps":249.36757266477554}
+2026-11-12 12:13:57.075	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=2 compileTime=0.612019146 totalInvokeTime=0.008020289 VM_Invoke_TPS=249.36757266477554 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 161.62%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.008020
+totalExecutionTime 0.008020
+--- PASS: TestInvoke (0.68s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 710ms
+CPU time consumed: 6.004s
+Memory peak: 4.9M
+Memory swap peak: 0B

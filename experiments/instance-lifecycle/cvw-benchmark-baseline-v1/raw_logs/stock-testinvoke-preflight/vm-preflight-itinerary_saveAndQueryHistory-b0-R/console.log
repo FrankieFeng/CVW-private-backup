@@ -1,0 +1,271 @@
+Running as unit: cvw-bv1-vm-preflight-itinerary-saveandqueryhistory-b0-r.service; invocation ID: e96cf0b1cdee44c58a9dc03f279cc576
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:32.924	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:32.924	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001400000 
+2026-11-12 12:14:32.924	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4886356 
+Total function bodies: 2879
+2026-11-12 12:14:33.476	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456873476696074
+2026-11-12 12:14:33.476	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:33.477	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:33.480	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:33.482	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 513ad1a59437461fb01be93ace1933ab
+endNew:1794456873482360268
+2026-11-12 12:14:33.482	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=513ad1a59437461fb01be93ace1933ab
+2026-11-12 12:14:33.482	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:33.482	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:33.482	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:33.482	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:14:33.487	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:33.487	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:33.487	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:33.488	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456873488077028
+2026-11-12 12:14:33.488	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:33.491	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:33.493	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 623bb878921d49e5b0ad8f8a00275d1a
+endNew:1794456873493096003
+startNew:1794456873493107811
+2026-11-12 12:14:33.493	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=623bb878921d49e5b0ad8f8a00275d1a inventory_after_get=0 current_size=1 wait_ms=6
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = saveAndQueryHistory
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:14:33.493	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = , field = , value =  
+
+2026-11-12 12:14:33.493	[ERROR]	unit_test	v2@v2.4.0/vm_bridge.go:506	wasmer log>> [] key[] can only consist of numbers, dot, letters and underscores
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).recordMsg
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:506
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).PutState
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge_kv.go:138
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).invoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:306
+chainmaker.org/chainmaker/vm-wasmer/v2.sysCall
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.function_with_environment_trampoline
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:186
+_cgoexp_2223494572ce_function_with_environment_trampoline
+	_cgo_gotypes.go:2611
+runtime.cgocallbackg1
+	/usr/local/go/src/runtime/cgocall.go:446
+runtime.cgocallbackg
+	/usr/local/go/src/runtime/cgocall.go:350
+runtime.cgocallback
+	/usr/local/go/src/runtime/asm_amd64.s:1082
+runtime.systemstack_switch
+	/usr/local/go/src/runtime/asm_amd64.s:478
+runtime.cgocall
+	/usr/local/go/src/runtime/cgocall.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go._Cfunc_wasm_func_call
+	_cgo_gotypes.go:1285
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1.5
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Call
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:256
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).callContract
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:150
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).CallMethod
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:92
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime.func3
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:302
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:303
+chainmaker.org/chainmaker/vm-wasmer/v2.runInvokeWithConfig
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:424
+chainmaker.org/chainmaker/vm-wasmer/v2.TestInvoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:374
+testing.tRunner
+	/usr/local/go/src/testing/testing.go:1934
+2026-11-12 12:14:33.493	[INFO]	[Vm]	v2@v2.4.0/vm_bridge.go:186	invoke WaciInstance error: method = PutState
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :
+2026-11-12 12:14:33.493	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :
+2026-11-12 12:14:33.493	[ERROR]	unit_test	v2@v2.4.0/vm_bridge.go:506	wasmer log>> [] key[] can only consist of numbers, dot, letters and underscores
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).recordMsg
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:506
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).HistoryKvIterator
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge_kv.go:67
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).invoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:327
+chainmaker.org/chainmaker/vm-wasmer/v2.sysCall
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.function_with_environment_trampoline
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:186
+_cgoexp_2223494572ce_function_with_environment_trampoline
+	_cgo_gotypes.go:2611
+runtime.cgocallbackg1
+	/usr/local/go/src/runtime/cgocall.go:446
+runtime.cgocallbackg
+	/usr/local/go/src/runtime/cgocall.go:350
+runtime.cgocallback
+	/usr/local/go/src/runtime/asm_amd64.s:1082
+runtime.systemstack_switch
+	/usr/local/go/src/runtime/asm_amd64.s:478
+runtime.cgocall
+	/usr/local/go/src/runtime/cgocall.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go._Cfunc_wasm_func_call
+	_cgo_gotypes.go:1285
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1.5
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Call
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:256
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).callContract
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:150
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).CallMethod
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:92
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime.func3
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:302
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:303
+chainmaker.org/chainmaker/vm-wasmer/v2.runInvokeWithConfig
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:424
+chainmaker.org/chainmaker/vm-wasmer/v2.TestInvoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:374
+testing.tRunner
+	/usr/local/go/src/testing/testing.go:1934
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/vm_bridge.go:186	invoke WaciInstance error: method = HistoryKvIterator
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:33.494	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:bd0a0ecb85d841f7822440d42ee8fd00 contract: method:saveAndQueryHistory instanceId:623bb878921d49e5b0ad8f8a00275d1a same_all_fields:true
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=623bb878921d49e5b0ad8f8a00275d1a inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:bd0a0ecb85d841f7822440d42ee8fd00, contractName:, contractMethod:saveAndQueryHistory, runtimeContractResult:1 ,startTime:1794456873487930383, endTime:1794456873494082190, executionTime:0.006152 s, callMethodTime:0.000739 s
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = code:1 message:"contract message:'itinerary' should not be empty!. contract message:'phone' should not be empty!. contract message:unmarshal itinerary data failed, unexpected end of JSON input. contract message:'ip','country','city','region' should not be empty, unexpected end of JSON input. error message: key[] can only consist of numbers, dot, letters and underscores. contract message:save data failed. contract message:phone cannot be empty. error message: key[] can only consist of numbers, dot, letters and underscores. contract message:new HistoryKvIter for key=[] failed, %!s(sdk.ResultCode=1)" gas_used:748 contract_event:<topic:"save" tx_id:"bd0a0ecb85d841f7822440d42ee8fd00" contract_version:"1.0.0" event_data:"" event_data:"" >  
+
+2026-11-12 12:14:33.494	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[bd0a0ecb85d841f7822440d42ee8fd00] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"itinerary","method":"saveAndQueryHistory","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":748,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":1,"execution_time_s":0.006151807}
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=623bb878921d49e5b0ad8f8a00275d1a inventory_after_get=0 current_size=1
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = saveAndQueryHistory
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:14:33.494	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = , field = , value =  
+
+2026-11-12 12:14:33.494	[ERROR]	unit_test	v2@v2.4.0/vm_bridge.go:506	wasmer log>> [] key[] can only consist of numbers, dot, letters and underscores
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).recordMsg
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:506
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).PutState
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge_kv.go:138
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).invoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:306
+chainmaker.org/chainmaker/vm-wasmer/v2.sysCall
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.function_with_environment_trampoline
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:186
+_cgoexp_2223494572ce_function_with_environment_trampoline
+	_cgo_gotypes.go:2611
+runtime.cgocallbackg1
+	/usr/local/go/src/runtime/cgocall.go:446
+runtime.cgocallbackg
+	/usr/local/go/src/runtime/cgocall.go:350
+runtime.cgocallback
+	/usr/local/go/src/runtime/asm_amd64.s:1082
+runtime.systemstack_switch
+	/usr/local/go/src/runtime/asm_amd64.s:478
+runtime.cgocall
+	/usr/local/go/src/runtime/cgocall.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go._Cfunc_wasm_func_call
+	_cgo_gotypes.go:1285
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1.5
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Call
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:256
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).callContract
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:150
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).CallMethod
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:92
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime.func3
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:302
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:303
+chainmaker.org/chainmaker/vm-wasmer/v2.runInvokeWithConfig
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:424
+chainmaker.org/chainmaker/vm-wasmer/v2.TestInvoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:374
+testing.tRunner
+	/usr/local/go/src/testing/testing.go:1934
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/vm_bridge.go:186	invoke WaciInstance error: method = PutState
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :
+2026-11-12 12:14:33.494	[ERROR]	unit_test	v2@v2.4.0/vm_bridge.go:506	wasmer log>> [] key[] can only consist of numbers, dot, letters and underscores
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).recordMsg
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:506
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).HistoryKvIterator
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge_kv.go:67
+chainmaker.org/chainmaker/vm-wasmer/v2.(*WaciInstance).invoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:327
+chainmaker.org/chainmaker/vm-wasmer/v2.sysCall
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/vm_bridge.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.function_with_environment_trampoline
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:186
+_cgoexp_2223494572ce_function_with_environment_trampoline
+	_cgo_gotypes.go:2611
+runtime.cgocallbackg1
+	/usr/local/go/src/runtime/cgocall.go:446
+runtime.cgocallbackg
+	/usr/local/go/src/runtime/cgocall.go:350
+runtime.cgocallback
+	/usr/local/go/src/runtime/asm_amd64.s:1082
+runtime.systemstack_switch
+	/usr/local/go/src/runtime/asm_amd64.s:478
+runtime.cgocall
+	/usr/local/go/src/runtime/cgocall.go:185
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go._Cfunc_wasm_func_call
+	_cgo_gotypes.go:1285
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1.5
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Native.func1
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:307
+chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go.(*Function).Call
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/wasmer-go/function.go:256
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).callContract
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:150
+chainmaker.org/chainmaker/vm-wasmer/v2.(*SimContext).CallMethod
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go:92
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime.func3
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:302
+chainmaker.org/chainmaker/vm-wasmer/v2.(*RuntimeInstance).InvokeTime
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime.go:303
+chainmaker.org/chainmaker/vm-wasmer/v2.runInvokeWithConfig
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:424
+chainmaker.org/chainmaker/vm-wasmer/v2.TestInvoke
+	/home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/runtime_test.go:374
+testing.tRunner
+	/usr/local/go/src/testing/testing.go:1934
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/vm_bridge.go:186	invoke WaciInstance error: method = HistoryKvIterator
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:33.494	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b80566ad83ae4fd4986565d802b4b17c contract: method:saveAndQueryHistory instanceId:623bb878921d49e5b0ad8f8a00275d1a same_all_fields:true
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=623bb878921d49e5b0ad8f8a00275d1a inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:33.494	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b80566ad83ae4fd4986565d802b4b17c, contractName:, contractMethod:saveAndQueryHistory, runtimeContractResult:1 ,startTime:1794456873494344446, endTime:1794456873494585102, executionTime:0.000241 s, callMethodTime:0.000217 s
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = code:1 message:"contract message:'itinerary' should not be empty!. contract message:'phone' should not be empty!. contract message:unmarshal itinerary data failed, unexpected end of JSON input. contract message:'ip','country','city','region' should not be empty, unexpected end of JSON input. error message: key[] can only consist of numbers, dot, letters and underscores. contract message:save data failed. contract message:phone cannot be empty. error message: key[] can only consist of numbers, dot, letters and underscores. contract message:new HistoryKvIter for key=[] failed, %!s(sdk.ResultCode=1)" gas_used:748 contract_event:<topic:"save" tx_id:"b80566ad83ae4fd4986565d802b4b17c" contract_version:"1.0.0" event_data:"" event_data:"" >  
+
+2026-11-12 12:14:33.494	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b80566ad83ae4fd4986565d802b4b17c] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"itinerary","method":"saveAndQueryHistory","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":748,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":0,"rwset_writes":0,"events":1,"execution_time_s":0.000240656}
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[748:2]
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 748, minkey = 748, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"itinerary","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"saveAndQueryHistory","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:14:33.494	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=0 compileTime=0.56634889 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.63s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 657ms
+CPU time consumed: 5.493s
+Memory peak: 1.4M
+Memory swap peak: 0B

@@ -1,0 +1,90 @@
+Running as unit: cvw-bv1-vm-preflight-erc721-setapprovalforall2-b0-r.service; invocation ID: b20d3916ce2d4707941ea1eeba15bbd2
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:03.355	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:03.355	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001552000 
+2026-11-12 12:14:03.355	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5176627 
+Total function bodies: 3015
+2026-11-12 12:14:03.965	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456843965458466
+2026-11-12 12:14:03.965	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:03.966	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:03.969	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:03.970	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 377318ee186c4bcdb9fb25eecf9ca67e
+endNew:1794456843970770927
+2026-11-12 12:14:03.970	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=377318ee186c4bcdb9fb25eecf9ca67e
+2026-11-12 12:14:03.970	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:03.970	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:03.970	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:03.970	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: approvalFrom value:8acfaca5eeec9f6f7c23c4ffac969b86f27799b0 
+2026-11-12 12:14:03.976	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:03.976	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:03.976	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:03.976	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456843976499525
+2026-11-12 12:14:03.976	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:03.978	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:03.979	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: ee60b6da15f14cfbbf6c9467aab70ca1
+endNew:1794456843979967240
+startNew:1794456843979975617
+2026-11-12 12:14:03.980	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=ee60b6da15f14cfbbf6c9467aab70ca1 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = setApprovalForAll2
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 467
+2026-11-12 12:14:03.980	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = operatorApprove, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0_SENDER_PK, value = 1 
+
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :8acfaca5eeec9f6f7c23c4ffac969b86f27799b0
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :SENDER_PK
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :1
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:03.980	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:e7e3924626dd478da58c4d58c7b93a26 contract: method:setApprovalForAll2 instanceId:ee60b6da15f14cfbbf6c9467aab70ca1 same_all_fields:true
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=ee60b6da15f14cfbbf6c9467aab70ca1 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:e7e3924626dd478da58c4d58c7b93a26, contractName:, contractMethod:setApprovalForAll2, runtimeContractResult:0 ,startTime:1794456843976415216, endTime:1794456843980533581, executionTime:0.004118 s, callMethodTime:0.000365 s
+2026-11-12 12:14:03.980	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = result:"setApprovalForAll2 success" gas_used:293 contract_event:<topic:"ApprovalForAll2" tx_id:"e7e3924626dd478da58c4d58c7b93a26" contract_version:"1.0.0" event_data:"8acfaca5eeec9f6f7c23c4ffac969b86f27799b0" event_data:"SENDER_PK" event_data:"1" >  
+
+2026-11-12 12:14:03.980	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[e7e3924626dd478da58c4d58c7b93a26] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"erc721","method":"setApprovalForAll2","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":293,"result":"setApprovalForAll2 success","result_sha256":"15886849819d61bfd5986516d93384e8f599748224f7b645d8d496bb2fcd04aa","rwset_reads":0,"rwset_writes":1,"events":1,"execution_time_s":0.004118365}
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=ee60b6da15f14cfbbf6c9467aab70ca1 inventory_after_get=0 current_size=1
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = setApprovalForAll2
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 467
+2026-11-12 12:14:03.980	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = operatorApprove, field = 8acfaca5eeec9f6f7c23c4ffac969b86f27799b0_SENDER_PK, value = 1 
+
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :8acfaca5eeec9f6f7c23c4ffac969b86f27799b0
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :SENDER_PK
+2026-11-12 12:14:03.980	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :1
+2026-11-12 12:14:03.981	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:03.981	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:8113ef307a8f489eb699065a30c97564 contract: method:setApprovalForAll2 instanceId:ee60b6da15f14cfbbf6c9467aab70ca1 same_all_fields:true
+2026-11-12 12:14:03.981	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=ee60b6da15f14cfbbf6c9467aab70ca1 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:03.981	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:8113ef307a8f489eb699065a30c97564, contractName:, contractMethod:setApprovalForAll2, runtimeContractResult:0 ,startTime:1794456843980785495, endTime:1794456843981042140, executionTime:0.000257 s, callMethodTime:0.000225 s
+2026-11-12 12:14:03.981	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = result:"setApprovalForAll2 success" gas_used:293 contract_event:<topic:"ApprovalForAll2" tx_id:"8113ef307a8f489eb699065a30c97564" contract_version:"1.0.0" event_data:"8acfaca5eeec9f6f7c23c4ffac969b86f27799b0" event_data:"SENDER_PK" event_data:"1" >  
+
+2026-11-12 12:14:03.981	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[8113ef307a8f489eb699065a30c97564] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"erc721","method":"setApprovalForAll2","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":293,"result":"setApprovalForAll2 success","result_sha256":"15886849819d61bfd5986516d93384e8f599748224f7b645d8d496bb2fcd04aa","rwset_reads":0,"rwset_writes":1,"events":1,"execution_time_s":0.000256645}
+2026-11-12 12:14:03.981	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[293:2]
+2026-11-12 12:14:03.981	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 293, minkey = 293, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"erc721","failed":0,"invoke_mean_s":0.0021875049999999997,"invoke_p50_s":0.000256645,"invoke_p95_s":0.000256645,"method":"setApprovalForAll2","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":2,"sum_execution_time_s":0.0043750099999999995,"vm_invoke_tps":457.14181224728634}
+2026-11-12 12:14:03.981	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=2 compileTime=0.622800598 totalInvokeTime=0.0043750099999999995 VM_Invoke_TPS=457.14181224728634 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 200.69%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.004375
+totalExecutionTime 0.004375
+--- PASS: TestInvoke (0.68s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 703ms
+CPU time consumed: 6.096s
+Memory peak: 972.0K
+Memory swap peak: 0B

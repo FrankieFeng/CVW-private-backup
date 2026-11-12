@@ -1,0 +1,77 @@
+Running as unit: cvw-bv1-vm-preflight-identity-address-b0-r.service
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:20:35.250	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:20:35.250	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc00141a000 
+2026-11-12 12:20:35.250	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4906752 
+Total function bodies: 2889
+2026-11-12 12:20:35.843	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457235843470511
+2026-11-12 12:20:35.843	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:20:35.844	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:20:35.847	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:20:35.849	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 303bf9aec78d484590df1d8146e8d651
+endNew:1794457235850022249
+2026-11-12 12:20:35.850	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=303bf9aec78d484590df1d8146e8d651
+2026-11-12 12:20:35.850	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:20:35.850	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:20:35.850	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:20:35.850	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:20:35.855	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:20:35.855	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:20:35.855	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:20:35.855	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457235855830660
+2026-11-12 12:20:35.855	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:20:35.858	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:20:35.860	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 9822f5e2f6fd4e5ab132b4331dc9632c
+endNew:1794457235860089209
+startNew:1794457235860098859
+2026-11-12 12:20:35.860	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=9822f5e2f6fd4e5ab132b4331dc9632c inventory_after_get=0 current_size=1 wait_ms=5
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = address
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:20:35.860	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:15350214c01545bdbada6e2c44c89d30 contract: method:address instanceId:9822f5e2f6fd4e5ab132b4331dc9632c same_all_fields:true
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=9822f5e2f6fd4e5ab132b4331dc9632c inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:15350214c01545bdbada6e2c44c89d30, contractName:, contractMethod:address, runtimeContractResult:1 ,startTime:1794457235855735134, endTime:1794457235860573540, executionTime:0.004838 s, callMethodTime:0.000220 s
+2026-11-12 12:20:35.860	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult = code:1 message:"runtime error: invalid memory address or nil pointer dereference"  
+
+2026-11-12 12:20:35.860	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[15350214c01545bdbada6e2c44c89d30] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"identity","method":"address","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.004838406}
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=9822f5e2f6fd4e5ab132b4331dc9632c inventory_after_get=0 current_size=1
+2026-11-12 12:20:35.860	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:20:35.861	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:20:35.861	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = address
+2026-11-12 12:20:35.861	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:20:35.861	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:2548c64cb7b642529cbe0a2009332a37 contract: method:address instanceId:9822f5e2f6fd4e5ab132b4331dc9632c same_all_fields:true
+2026-11-12 12:20:35.861	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=9822f5e2f6fd4e5ab132b4331dc9632c inventory_before_revert=0 current_size=1 errCount=1
+2026-11-12 12:20:35.861	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:2548c64cb7b642529cbe0a2009332a37, contractName:, contractMethod:address, runtimeContractResult:1 ,startTime:1794457235860927583, endTime:1794457235861424537, executionTime:0.000497 s, callMethodTime:0.000344 s
+2026-11-12 12:20:35.861	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult = code:1 message:"runtime error: invalid memory address or nil pointer dereference"  
+
+2026-11-12 12:20:35.861	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[2548c64cb7b642529cbe0a2009332a37] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"identity","method":"address","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":0,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.000496954}
+2026-11-12 12:20:35.861	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[0:2]
+2026-11-12 12:20:35.861	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 0, minkey = 0, minus = 0, minus/minkey = NaN
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"identity","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"address","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:20:35.861	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=0 compileTime=0.604630774 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.66s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 695ms
+CPU time consumed: 5.682s
+Memory peak: 4.1M
+Memory swap peak: 0B

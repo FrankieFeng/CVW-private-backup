@@ -1,0 +1,102 @@
+Running as unit: cvw-bv1-vm-preflight-erc721-tokenlatesttxinfo-b0-f.service; invocation ID: 19a8c36544bb4a329fe4daaa89b7c294
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:07.635	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:07.635	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001460000 
+2026-11-12 12:14:07.635	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5176627 
+Total function bodies: 3015
+2026-11-12 12:14:08.242	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456848242873999
+2026-11-12 12:14:08.242	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:08.243	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:08.246	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:08.247	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 6b44326b9fe4469c9c21a900616553ed
+endNew:1794456848247982887
+2026-11-12 12:14:08.247	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=6b44326b9fe4469c9c21a900616553ed
+2026-11-12 12:14:08.248	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:08.248	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:08.248	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:08.248	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: tokenId value:1 
+2026-11-12 12:14:08.260	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:08.260	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:08.260	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:08.260	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456848260589304
+2026-11-12 12:14:08.260	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:08.263	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:08.264	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: cd10a27254604bc4a03f9598e6a75e09
+endNew:1794456848265025690
+startNew:1794456848265040824
+2026-11-12 12:14:08.265	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=cd10a27254604bc4a03f9598e6a75e09 inventory_after_get=0 current_size=1 wait_ms=5
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = tokenLatestTxInfo
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 423
+2026-11-12 12:14:08.265	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenInfo, field = 1_latestTxInfo 
+
+2026-11-12 12:14:08.265	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:08.265	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:4bf93082b7674c108e32cb6b25f183a7 contract: method:tokenLatestTxInfo instanceId:cd10a27254604bc4a03f9598e6a75e09 same_all_fields:true
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: cd10a27254604bc4a03f9598e6a75e09, errCount: 0
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:4bf93082b7674c108e32cb6b25f183a7, contractName:, contractMethod:tokenLatestTxInfo, runtimeContractResult:1 ,startTime:1794456848260475832, endTime:1794456848265660758, executionTime:0.005185 s, callMethodTime:0.000345 s
+2026-11-12 12:14:08.265	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = code:1 message:"contract message:get latest tx info failed, err" gas_used:691  
+
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=cd10a27254604bc4a03f9598e6a75e09
+2026-11-12 12:14:08.265	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[4bf93082b7674c108e32cb6b25f183a7] access db spend time:0
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:08.265	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+BASELINE_V1_INVOKE {"index":0,"contract":"erc721","method":"tokenLatestTxInfo","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":691,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.005184926}
+2026-11-12 12:14:08.265	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:08.266	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:14:08.268	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:08.270	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 287ac5d2d1354b91b69d0226f4324274
+endNew:1794456848270288533
+2026-11-12 12:14:08.270	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=287ac5d2d1354b91b69d0226f4324274 inventory_after_get=0 current_size=2 wait_ms=5
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+startNew:1794456848270346250
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = tokenLatestTxInfo
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 423
+2026-11-12 12:14:08.270	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=2 total_finalize_new=2
+2026-11-12 12:14:08.270	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenInfo, field = 1_latestTxInfo 
+
+2026-11-12 12:14:08.270	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:08.270	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:2118a004c1194c4388936a47633992fc contract: method:tokenLatestTxInfo instanceId:287ac5d2d1354b91b69d0226f4324274 same_all_fields:true
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 287ac5d2d1354b91b69d0226f4324274, errCount: 0
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:2118a004c1194c4388936a47633992fc, contractName:, contractMethod:tokenLatestTxInfo, runtimeContractResult:1 ,startTime:1794456848265944793, endTime:1794456848270499305, executionTime:0.004555 s, callMethodTime:0.000141 s
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=287ac5d2d1354b91b69d0226f4324274
+2026-11-12 12:14:08.270	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = code:1 message:"contract message:get latest tx info failed, err" gas_used:691  
+
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:08.270	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:08.270	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[2118a004c1194c4388936a47633992fc] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"erc721","method":"tokenLatestTxInfo","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":691,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.004554512}
+2026-11-12 12:14:08.270	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[691:2]
+2026-11-12 12:14:08.270	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 691, minkey = 691, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"erc721","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"tokenLatestTxInfo","mode":"BASE-F","pool_create":3,"pool_current_size":2,"pool_discard_return":2,"pool_get":2,"pool_inventory":0,"pool_reuse_return":0,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:14:08.270	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=0 compileTime=0.619385446 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.69s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 719ms
+CPU time consumed: 6.061s
+Memory peak: 716.0K
+Memory swap peak: 0B

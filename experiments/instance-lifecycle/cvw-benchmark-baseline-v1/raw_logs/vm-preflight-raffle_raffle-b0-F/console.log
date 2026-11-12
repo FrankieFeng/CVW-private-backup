@@ -1,0 +1,146 @@
+Running as unit: cvw-bv1-vm-preflight-raffle-raffle-b0-f.service; invocation ID: 09eadde6f819400e8087c599aa941d65
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:19:06.548	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:19:06.549	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001512000 
+2026-11-12 12:19:06.549	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5260316 
+Total function bodies: 3083
+2026-11-12 12:19:07.099	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457147099181941
+2026-11-12 12:19:07.099	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:19:07.100	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:19:07.103	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:07.105	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: f5812edc4e504a698bd2cf5e27e23c6f
+endNew:1794457147105136259
+2026-11-12 12:19:07.105	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=f5812edc4e504a698bd2cf5e27e23c6f
+2026-11-12 12:19:07.105	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:07.105	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:07.105	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:19:07.105	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:19:07.111	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:07.111	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:19:07.111	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:19:07.111	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457147111743635
+2026-11-12 12:19:07.111	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:19:07.113	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:07.115	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: ae5d5d5552bc4011b15e2b3eb33ca9b9
+endNew:1794457147115157340
+startNew:1794457147115167005
+2026-11-12 12:19:07.115	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=ae5d5d5552bc4011b15e2b3eb33ca9b9 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:07.115	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:5c24df12f9724b8b8a8cb4e78a308c60 contract: method:init_contract instanceId:ae5d5d5552bc4011b15e2b3eb33ca9b9 same_all_fields:true
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: ae5d5d5552bc4011b15e2b3eb33ca9b9, errCount: 0
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:5c24df12f9724b8b8a8cb4e78a308c60, contractName:, contractMethod:init_contract, runtimeContractResult:0 ,startTime:1794457147111673770, endTime:1794457147115676271, executionTime:0.004003 s, callMethodTime:0.000229 s
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=ae5d5d5552bc4011b15e2b3eb33ca9b9
+2026-11-12 12:19:07.115	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[5c24df12f9724b8b8a8cb4e78a308c60] access db spend time:0
+2026-11-12 12:19:07.115	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:07.115	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:07.116	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:19:07.119	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:07.121	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 1bdfbb97e739434dbf7443866be5106b
+endNew:1794457147121890703
+startNew:1794457147121925447
+2026-11-12 12:19:07.121	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=2 total_finalize_new=2
+2026-11-12 12:19:07.122	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=1bdfbb97e739434dbf7443866be5106b inventory_after_get=0 current_size=2 wait_ms=7
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = registerAll
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 508
+2026-11-12 12:19:07.122	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :{"peoples":[{"num":1,"name":"Alice"},{"num":2,"name":"Bob"},{"num":3,"name":"Carol"}]}
+2026-11-12 12:19:07.123	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = peoples, field = , value = {"peoples":[{"num":1,"name":"Alice"},{"num":2,"name":"Bob"},{"num":3,"name":"Carol"}]} 
+
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:07.123	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:3cdb640c1fda4ab19278ce035768b5ab contract: method:registerAll instanceId:1bdfbb97e739434dbf7443866be5106b same_all_fields:true
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 1bdfbb97e739434dbf7443866be5106b, errCount: 0
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:3cdb640c1fda4ab19278ce035768b5ab, contractName:, contractMethod:registerAll, runtimeContractResult:0 ,startTime:1794457147115876210, endTime:1794457147123248807, executionTime:0.007373 s, callMethodTime:0.000960 s
+2026-11-12 12:19:07.123	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[3cdb640c1fda4ab19278ce035768b5ab] access db spend time:0
+2026-11-12 12:19:07.123	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=1bdfbb97e739434dbf7443866be5106b
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:07.123	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:07.124	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:07.125	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: a6f8d1eb4a06477c856204197fb88537
+endNew:1794457147125244777
+startNew:1794457147125250906
+2026-11-12 12:19:07.125	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=3 total_finalize_new=2
+2026-11-12 12:19:07.125	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=a6f8d1eb4a06477c856204197fb88537 inventory_after_get=0 current_size=3 wait_ms=2
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = raffle
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 456
+2026-11-12 12:19:07.125	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = peoples, field =  
+
+2026-11-12 12:19:07.125	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value = {"peoples":[{"num":1,"name":"Alice"},{"num":2,"name":"Bob"},{"num":3,"name":"Carol"}]} 
+
+2026-11-12 12:19:07.125	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = peoples, field = , value = {"peoples":[{"num":1,"name":"Alice"},{"num":2,"name":"Bob"}]} 
+
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:07.125	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:467f23b80d074e1fb5e38264da3f9eb5 contract: method:raffle instanceId:a6f8d1eb4a06477c856204197fb88537 same_all_fields:true
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: a6f8d1eb4a06477c856204197fb88537, errCount: 0
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:467f23b80d074e1fb5e38264da3f9eb5, contractName:, contractMethod:raffle, runtimeContractResult:0 ,startTime:1794457147123357549, endTime:1794457147125756770, executionTime:0.002399 s, callMethodTime:0.000372 s
+2026-11-12 12:19:07.125	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult = result:"num: 3, name: Carol, level: 1" gas_used:12944  
+
+2026-11-12 12:19:07.125	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[467f23b80d074e1fb5e38264da3f9eb5] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"raffle","method":"raffle","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":12944,"result":"num: 3, name: Carol, level: 1","result_sha256":"e720d2fcf4b5b6e8a301bde371427cda75b8b973ee631c9bf97089f12e54881c","rwset_reads":1,"rwset_writes":1,"events":0,"execution_time_s":0.002399221}
+2026-11-12 12:19:07.125	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=a6f8d1eb4a06477c856204197fb88537
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:07.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:07.128	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:07.129	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 8a58903608814cf9ac29400e9e752b49
+endNew:1794457147129439027
+startNew:1794457147129447982
+2026-11-12 12:19:07.129	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=4 total_finalize_new=2
+2026-11-12 12:19:07.129	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=8a58903608814cf9ac29400e9e752b49 inventory_after_get=0 current_size=4 wait_ms=4
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = raffle
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 456
+2026-11-12 12:19:07.129	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = peoples, field =  
+
+2026-11-12 12:19:07.129	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value = {"peoples":[{"num":1,"name":"Alice"},{"num":2,"name":"Bob"}]} 
+
+2026-11-12 12:19:07.129	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = peoples, field = , value = {"peoples":[{"num":1,"name":"Alice"}]} 
+
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:07.129	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:f0c3084298c840099df38ec6d95620a2 contract: method:raffle instanceId:8a58903608814cf9ac29400e9e752b49 same_all_fields:true
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 8a58903608814cf9ac29400e9e752b49, errCount: 0
+2026-11-12 12:19:07.129	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:f0c3084298c840099df38ec6d95620a2, contractName:, contractMethod:raffle, runtimeContractResult:0 ,startTime:1794457147125878412, endTime:1794457147129993006, executionTime:0.004115 s, callMethodTime:0.000377 s
+2026-11-12 12:19:07.130	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult = result:"num: 2, name: Bob, level: 1" gas_used:10377  
+
+2026-11-12 12:19:07.130	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[f0c3084298c840099df38ec6d95620a2] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"raffle","method":"raffle","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":10377,"result":"num: 2, name: Bob, level: 1","result_sha256":"0caa3474c012ab872877664b3ec514984b3e13bd027cad0e8adc1099f2161ecc","rwset_reads":1,"rwset_writes":1,"events":0,"execution_time_s":0.004114594}
+2026-11-12 12:19:07.130	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[10377:1 12944:1]
+2026-11-12 12:19:07.130	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 12944, minkey = 10377, minus = 2567, minus/minkey = 0.247374000192734
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"raffle","failed":0,"invoke_mean_s":0.0032569075,"invoke_p50_s":0.002399221,"invoke_p95_s":0.002399221,"method":"raffle","mode":"BASE-F","pool_create":5,"pool_current_size":4,"pool_discard_return":4,"pool_get":4,"pool_inventory":0,"pool_reuse_return":0,"pool_revert":4,"success":2,"sum_execution_time_s":0.006513815,"vm_invoke_tps":307.0397301734851}
+2026-11-12 12:19:07.130	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=2 compileTime=0.564017708 totalInvokeTime=0.006513815 VM_Invoke_TPS=307.0397301734851 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 362.29%
+创建实例 平均开销: 0.02%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.006514
+totalExecutionTime 0.006514
+--- PASS: TestInvoke (0.64s)
+PASS
+2026-11-12 12:19:07.130	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=8a58903608814cf9ac29400e9e752b49
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 665ms
+CPU time consumed: 5.490s
+Memory peak: 1.1M
+Memory swap peak: 0B

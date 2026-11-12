@@ -1,0 +1,87 @@
+Running as unit: cvw-bv1-vm-preflight-erc721-symbol-b0-r.service; invocation ID: 4440daf300754750aaf3c209568d258a
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:05.928	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:05.929	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001552000 
+2026-11-12 12:14:05.929	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5176627 
+Total function bodies: 3015
+2026-11-12 12:14:06.517	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456846518167731
+2026-11-12 12:14:06.518	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:06.519	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:06.522	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:06.524	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 635cb2389ec243249a3561a10117884b
+endNew:1794456846524041472
+2026-11-12 12:14:06.524	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=635cb2389ec243249a3561a10117884b
+2026-11-12 12:14:06.524	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:06.524	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:06.524	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:06.524	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:14:06.529	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:06.529	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:06.529	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:06.529	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456846529902685
+2026-11-12 12:14:06.529	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:06.532	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:06.533	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 7df507668b4c42d5aa32f40a6362ac39
+endNew:1794456846533661776
+startNew:1794456846533674789
+2026-11-12 12:14:06.533	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:06.533	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=7df507668b4c42d5aa32f40a6362ac39 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:14:06.533	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = symbol
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:14:06.534	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = erc721, field = symbol 
+
+2026-11-12 12:14:06.534	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:06.534	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:325df7bf752c499380a129315f8f6509 contract: method:symbol instanceId:7df507668b4c42d5aa32f40a6362ac39 same_all_fields:true
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=7df507668b4c42d5aa32f40a6362ac39 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:325df7bf752c499380a129315f8f6509, contractName:, contractMethod:symbol, runtimeContractResult:1 ,startTime:1794456846529787392, endTime:1794456846534352226, executionTime:0.004565 s, callMethodTime:0.000302 s
+2026-11-12 12:14:06.534	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = code:1 message:"contract message:get symbol from erc721Info failed, no symbol" gas_used:145  
+
+2026-11-12 12:14:06.534	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[325df7bf752c499380a129315f8f6509] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"erc721","method":"symbol","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":145,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.004564834}
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:646	ORIGINAL_POOL_TRACE event=get instance_id=7df507668b4c42d5aa32f40a6362ac39 inventory_after_get=0 current_size=1
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = symbol
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:14:06.534	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = erc721, field = symbol 
+
+2026-11-12 12:14:06.534	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:06.534	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:23e822ea67004151a44efd8b2f019089 contract: method:symbol instanceId:7df507668b4c42d5aa32f40a6362ac39 same_all_fields:true
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:691	ORIGINAL_POOL_TRACE event=revert_reuse instance_id=7df507668b4c42d5aa32f40a6362ac39 inventory_before_revert=0 current_size=1 errCount=0
+2026-11-12 12:14:06.534	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:23e822ea67004151a44efd8b2f019089, contractName:, contractMethod:symbol, runtimeContractResult:1 ,startTime:1794456846534624201, endTime:1794456846534716542, executionTime:0.000092 s, callMethodTime:0.000067 s
+2026-11-12 12:14:06.534	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = code:1 message:"contract message:get symbol from erc721Info failed, no symbol" gas_used:145  
+
+2026-11-12 12:14:06.534	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[23e822ea67004151a44efd8b2f019089] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"erc721","method":"symbol","mode":"BASE-R","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":145,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.000092341}
+2026-11-12 12:14:06.534	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[145:2]
+2026-11-12 12:14:06.534	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 145, minkey = 145, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"erc721","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"symbol","mode":"BASE-R","pool_create":2,"pool_current_size":1,"pool_discard_return":0,"pool_get":2,"pool_inventory":1,"pool_reuse_return":2,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:14:06.534	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=0 compileTime=0.601752328 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.01%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.66s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 681ms
+CPU time consumed: 5.961s
+Memory peak: 720.0K
+Memory swap peak: 0B

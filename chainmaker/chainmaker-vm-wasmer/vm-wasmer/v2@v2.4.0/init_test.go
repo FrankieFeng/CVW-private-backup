@@ -107,7 +107,21 @@ func (s SnapshotMock) GetLastChainConfig() *config.ChainConfig {
 
 func (s SnapshotMock) GetKey(txExecSeq int, contractName string, key []byte) ([]byte, error) {
 	combinedKey := fmt.Sprintf("%d-%s-%s", txExecSeq, contractName, key)
-	return s.cache[combinedKey], nil
+	if value, ok := s.cache[combinedKey]; ok {
+		return value, nil
+	}
+	return s.cache[contractName+"\x00"+string(key)], nil
+}
+
+func (s SnapshotMock) commit(rwSet *commonPb.TxRWSet) {
+	for _, write := range rwSet.TxWrites {
+		key := write.ContractName + "\x00" + string(write.Key)
+		if write.Value == nil {
+			delete(s.cache, key)
+		} else {
+			s.cache[key] = append([]byte(nil), write.Value...)
+		}
+	}
 }
 
 func (s SnapshotMock) GetTxRWSetTable() []*commonPb.TxRWSet {

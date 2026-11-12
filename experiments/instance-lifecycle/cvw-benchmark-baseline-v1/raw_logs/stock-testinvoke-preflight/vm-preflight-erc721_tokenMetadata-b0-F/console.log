@@ -1,0 +1,102 @@
+Running as unit: cvw-bv1-vm-preflight-erc721-tokenmetadata-b0-f.service; invocation ID: 4965f4c528ce47bdbbb2289c19d20178
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:14:08.500	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:14:08.500	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001550000 
+2026-11-12 12:14:08.500	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 5176627 
+Total function bodies: 3015
+2026-11-12 12:14:09.108	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794456849108221393
+2026-11-12 12:14:09.108	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:14:09.109	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:14:09.112	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:09.114	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 7deac74cf4e0497492815ef022c379ff
+endNew:1794456849114659911
+2026-11-12 12:14:09.114	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=7deac74cf4e0497492815ef022c379ff
+2026-11-12 12:14:09.114	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:09.114	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:09.114	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:14:09.114	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+key: tokenId value:1 
+2026-11-12 12:14:09.121	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:09.121	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:14:09.121	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:14:09.121	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794456849121263072
+2026-11-12 12:14:09.121	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:14:09.123	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:09.125	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: cf9fc74ac74842e88b46e4c12f545fc8
+endNew:1794456849125659097
+startNew:1794456849125669125
+2026-11-12 12:14:09.125	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:09.125	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=cf9fc74ac74842e88b46e4c12f545fc8 inventory_after_get=0 current_size=1 wait_ms=4
+2026-11-12 12:14:09.125	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:09.125	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = tokenMetadata
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 423
+2026-11-12 12:14:09.126	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenInfo, field = 1_metadata 
+
+2026-11-12 12:14:09.126	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:09.126	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ce84d5bc927c4e8eba44e6c135db4df0 contract: method:tokenMetadata instanceId:cf9fc74ac74842e88b46e4c12f545fc8 same_all_fields:true
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: cf9fc74ac74842e88b46e4c12f545fc8, errCount: 0
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ce84d5bc927c4e8eba44e6c135db4df0, contractName:, contractMethod:tokenMetadata, runtimeContractResult:1 ,startTime:1794456849121199473, endTime:1794456849126209387, executionTime:0.005010 s, callMethodTime:0.000278 s
+2026-11-12 12:14:09.126	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 0 contractResult = code:1 message:"contract message:get metadata of erc721Info failed" gas_used:691  
+
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=cf9fc74ac74842e88b46e4c12f545fc8
+2026-11-12 12:14:09.126	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ce84d5bc927c4e8eba44e6c135db4df0] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"erc721","method":"tokenMetadata","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":691,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.005009914}
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:09.126	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:14:09.126	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:14:09.127	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:14:09.129	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:14:09.131	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 74a17637d75c4c6fae51dd454705352a
+endNew:1794456849131654729
+startNew:1794456849131666698
+2026-11-12 12:14:09.131	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=2 total_finalize_new=2
+2026-11-12 12:14:09.131	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:14:09.131	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=74a17637d75c4c6fae51dd454705352a inventory_after_get=0 current_size=2 wait_ms=5
+2026-11-12 12:14:09.131	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = tokenMetadata
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 423
+2026-11-12 12:14:09.132	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:167	wacsiImpl::GetState() ==> key = tokenInfo, field = 1_metadata 
+
+2026-11-12 12:14:09.132	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:173	wacsiImpl::GetState() ==> value =  
+
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:14:09.132	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:284a8207bb794b56b4855f977e2b5e6c contract: method:tokenMetadata instanceId:74a17637d75c4c6fae51dd454705352a same_all_fields:true
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 74a17637d75c4c6fae51dd454705352a, errCount: 0
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:284a8207bb794b56b4855f977e2b5e6c, contractName:, contractMethod:tokenMetadata, runtimeContractResult:1 ,startTime:1794456849126483922, endTime:1794456849132402436, executionTime:0.005919 s, callMethodTime:0.000329 s
+2026-11-12 12:14:09.132	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:425	testid = 1 contractResult = code:1 message:"contract message:get metadata of erc721Info failed" gas_used:691  
+
+2026-11-12 12:14:09.132	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[284a8207bb794b56b4855f977e2b5e6c] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"erc721","method":"tokenMetadata","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":1,"gas_used":691,"result":"","result_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","rwset_reads":1,"rwset_writes":0,"events":0,"execution_time_s":0.005918514}
+2026-11-12 12:14:09.132	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:454	map[691:2]
+2026-11-12 12:14:09.132	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:466	maxkey = 691, minkey = 691, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"erc721","failed":2,"invoke_mean_s":0,"invoke_p50_s":0,"invoke_p95_s":0,"method":"tokenMetadata","mode":"BASE-F","pool_create":3,"pool_current_size":2,"pool_discard_return":2,"pool_get":2,"pool_inventory":0,"pool_reuse_return":0,"pool_revert":2,"success":0,"sum_execution_time_s":0,"vm_invoke_tps":0}
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=74a17637d75c4c6fae51dd454705352a
+2026-11-12 12:14:09.132	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:498	successCnt=0 compileTime=0.618902493 totalInvokeTime=0 VM_Invoke_TPS=0 
+
+内存导入 平均占比: NaN%
+读取参数 平均占比: NaN%
+实际函数 平均占比: NaN%
+结果拷贝 平均占比: NaN%
+创建实例 平均占比: +Inf%
+创建实例 平均开销: 0.02%
+TotalFuncTime/totalExecutionTime 平均占比: NaN%
+minus 0.000000
+totalExecutionTime 0.000000
+--- PASS: TestInvoke (0.68s)
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:14:09.132	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 708ms
+CPU time consumed: 6.082s
+Memory peak: 1.4M
+Memory swap peak: 0B

@@ -1,0 +1,38 @@
+ordinal,contract,method,status,result_sha_match,gas_match,rwset_count_match,event_count_match,all_calls_success
+1,bigInput,inputSize,MEASURED,True,True,True,True,True
+2,bigInput,inputSizeMulti,MEASURED,True,True,True,True,True
+3,bigInput,ioHeavy,INVALID_BUSINESS_RESULT: expected 100; observed empty result and gas=0,N/A,N/A,N/A,N/A,False
+4,compute,bigNumCal,MEASURED,True,True,True,True,True
+5,compute,hashCal,MEASURED,True,True,True,True,True
+6,compute,normalCal,MEASURED,True,True,True,True,True
+7,erc721,accountTokens,UNSUPPORTED_BY_CURRENT_TESTINVOKE: Code=1 after legal mint setup,N/A,N/A,N/A,N/A,False
+8,erc721,approve,UNSUPPORTED_BY_CURRENT_TESTINVOKE: empty synthetic sender cannot authorize approve,N/A,N/A,N/A,N/A,False
+9,erc721,balanceOf,MEASURED,True,True,True,True,True
+10,erc721,getApproved,MEASURED,True,True,True,True,True
+11,erc721,mint,MEASURED,True,False,True,True,True
+12,erc721,mint2,MEASURED,True,False,True,True,True
+13,erc721,name,MEASURED,True,True,True,True,True
+14,erc721,ownerOf,MEASURED,True,True,True,True,True
+15,erc721,setApprovalForAll2,MEASURED,True,True,True,True,True
+16,erc721,symbol,MEASURED,True,True,True,True,True
+17,erc721,tokenLatestTxInfo,MEASURED,True,True,True,True,True
+18,erc721,tokenMetadata,MEASURED,True,True,True,True,True
+19,erc721,tokenURI,MEASURED,True,True,True,True,True
+20,erc721,transferFrom,MEASURED,True,False,True,True,True
+21,exchange,buyNow,VM_INVOKE_CROSS_CONTRACT_INCOMPLETE,N/A,N/A,N/A,N/A,False
+22,fact,findByFileHash,MEASURED,True,True,True,True,True
+23,fact,save,MEASURED,True,True,True,True,True
+24,fact,saveAndFindByFileHash,MEASURED,True,False,True,True,True
+25,identity,addWriteList,MEASURED,True,True,True,True,True
+26,identity,address,UNSUPPORTED_BY_CURRENT_TESTINVOKE: empty synthetic sender,N/A,N/A,N/A,N/A,False
+27,identity,alterAdminAddress,UNSUPPORTED_BY_CURRENT_TESTINVOKE: empty synthetic sender/admin,N/A,N/A,N/A,N/A,False
+28,identity,callerAddress,VM_INVOKE_CROSS_CONTRACT_INCOMPLETE,N/A,N/A,N/A,N/A,False
+29,identity,isApprovedUser,MEASURED,True,True,True,True,True
+30,identity,removeWriteList,MEASURED,True,True,True,True,True
+31,itinerary,queryHistory,UNSUPPORTED_BY_CURRENT_TESTINVOKE: Guest returns Code=1,N/A,N/A,N/A,N/A,False
+32,itinerary,save,MEASURED,True,False,True,True,True
+33,itinerary,saveAndQueryHistory,UNSUPPORTED_BY_CURRENT_TESTINVOKE: Guest returns Code=1,N/A,N/A,N/A,N/A,False
+34,raffle,query,MEASURED,True,True,True,True,True
+35,raffle,raffle,INVALID_BUSINESS_RESULT: 97/100 empty results despite ContractResult.Code=0,N/A,N/A,N/A,N/A,False
+36,raffle,registRaffle,MEASURED,True,False,True,True,True
+37,raffle,registerAll,MEASURED,True,False,True,True,True

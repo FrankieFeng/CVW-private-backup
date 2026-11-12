@@ -1,0 +1,118 @@
+Running as unit: cvw-bv1-vm-preflight-itinerary-save-b0-f.service; invocation ID: 959262bdcbed4a89a4488acd849fbf5a
+=== RUN   TestInvoke
+opmap length 216 
+2026-11-12 12:19:00.488	[INFO]	unit_test	wasmer-go/module.go:102	store.inner() => &{{{}}} 
+2026-11-12 12:19:00.488	[INFO]	unit_test	wasmer-go/module.go:103	wasmBytesPtr => 0xc001480000 
+2026-11-12 12:19:00.488	[INFO]	unit_test	wasmer-go/module.go:104	wasmBytesLength => 4886356 
+Total function bodies: 2879
+2026-11-12 12:19:01.039	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1049	[_1.0.0], new module success
+startNew:1794457141039878489
+2026-11-12 12:19:01.039	[DEBUG]	[Vm]	v2@v2.4.0/vm_bridge.go:527	init vmBridgeManager
+2026-11-12 12:19:01.040	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=0 total_finalize_new=1
+2026-11-12 12:19:01.043	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:01.044	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: e525a0f87ce74aaab1f40b0b3c8a9669
+endNew:1794457141044765587
+2026-11-12 12:19:01.044	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=e525a0f87ce74aaab1f40b0b3c8a9669
+2026-11-12 12:19:01.044	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:01.044	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:01.044	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1076	vm pool verify byteCode finish.
+2026-11-12 12:19:01.044	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1079	vm pool startRefreshingLoop...
+2026-11-12 12:19:01.050	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:01.050	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:660	send 'applySignal' to vmPool.
+2026-11-12 12:19:01.050	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1093	vmPool handling an `apply` Signal
+2026-11-12 12:19:01.051	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:1096	vmPool should grow 5 wrappedInstance.
+startNew:1794457141051013815
+2026-11-12 12:19:01.051	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=1 total_finalize_new=1
+2026-11-12 12:19:01.053	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:01.054	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: ac6b0a9e31b445538f7599c16b1b6418
+endNew:1794457141054953187
+startNew:1794457141054962259
+2026-11-12 12:19:01.054	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=ac6b0a9e31b445538f7599c16b1b6418 inventory_after_get=0 current_size=1 wait_ms=5
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = init_contract
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 399
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:01.055	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:9376714d6a7b4c698d249d715bcb3120 contract: method:init_contract instanceId:ac6b0a9e31b445538f7599c16b1b6418 same_all_fields:true
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: ac6b0a9e31b445538f7599c16b1b6418, errCount: 0
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:9376714d6a7b4c698d249d715bcb3120, contractName:, contractMethod:init_contract, runtimeContractResult:0 ,startTime:1794457141050894398, endTime:1794457141055360755, executionTime:0.004466 s, callMethodTime:0.000199 s
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=ac6b0a9e31b445538f7599c16b1b6418
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:01.055	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:01.055	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[9376714d6a7b4c698d249d715bcb3120] access db spend time:0
+2026-11-12 12:19:01.055	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:01.056	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:743	[_1.0.0] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=1 total_finalize_new=2
+2026-11-12 12:19:01.058	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:01.059	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 9f67d1dd727440099f2f07e6d9b4c370
+endNew:1794457141059925756
+startNew:1794457141059936310
+2026-11-12 12:19:01.059	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=2 total_finalize_new=2
+2026-11-12 12:19:01.059	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:01.059	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=9f67d1dd727440099f2f07e6d9b4c370 inventory_after_get=0 current_size=2 wait_ms=4
+2026-11-12 12:19:01.059	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = save
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 527
+2026-11-12 12:19:01.060	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = 13800000000, field = , value = {"ip":"127.0.0.1","country":"CN","city":"Shanghai","region":"Shanghai"} 
+
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :13800000000
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :{"ip":"127.0.0.1","country":"CN","city":"Shanghai","region":"Shanghai"}
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:01.060	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:ac686eda05e1484083274e85bc280d44 contract: method:save instanceId:9f67d1dd727440099f2f07e6d9b4c370 same_all_fields:true
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 9f67d1dd727440099f2f07e6d9b4c370, errCount: 0
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:ac686eda05e1484083274e85bc280d44, contractName:, contractMethod:save, runtimeContractResult:0 ,startTime:1794457141055615923, endTime:1794457141060809205, executionTime:0.005193 s, callMethodTime:0.000766 s
+2026-11-12 12:19:01.060	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 0 contractResult = result:"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"127.0.0.1\",\"city\":\"Shanghai\",\"region\":\"Shanghai\",\"country\":\"CN\",\"loc\":\"\",\"org\":\"\",\"timezone\":\"\",\"asn\":{\"asn\":\"\",\"name\":\"\",\"domain\":\"\",\"route\":\"\",\"type\":\"\"},\"company\":{\"name\":\"\",\"domain\":\"\",\"type\":\"\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"\",\"country\":\"\",\"email\":\"\",\"name\":\"\",\"network\":\"\",\"phone\":\"\"},\"domains\":{\"total\":0,\"domains\":null}}}" gas_used:51461 contract_event:<topic:"save" tx_id:"ac686eda05e1484083274e85bc280d44" contract_version:"1.0.0" event_data:"13800000000" event_data:"{\"ip\":\"127.0.0.1\",\"country\":\"CN\",\"city\":\"Shanghai\",\"region\":\"Shanghai\"}" >  
+
+2026-11-12 12:19:01.060	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[ac686eda05e1484083274e85bc280d44] access db spend time:0
+BASELINE_V1_INVOKE {"index":0,"contract":"itinerary","method":"save","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":51461,"result":"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"127.0.0.1\",\"city\":\"Shanghai\",\"region\":\"Shanghai\",\"country\":\"CN\",\"loc\":\"\",\"org\":\"\",\"timezone\":\"\",\"asn\":{\"asn\":\"\",\"name\":\"\",\"domain\":\"\",\"route\":\"\",\"type\":\"\"},\"company\":{\"name\":\"\",\"domain\":\"\",\"type\":\"\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"\",\"country\":\"\",\"email\":\"\",\"name\":\"\",\"network\":\"\",\"phone\":\"\"},\"domains\":{\"total\":0,\"domains\":null}}}","result_sha256":"e411404cec9a9cda2613131805911e35dd96ebe738e0e40c78331ab50086494c","rwset_reads":0,"rwset_writes":1,"events":1,"execution_time_s":0.005193282}
+2026-11-12 12:19:01.060	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:708	CallDeallocate site=CloseInstance instance_id=9f67d1dd727440099f2f07e6d9b4c370
+2026-11-12 12:19:01.060	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:652	can't get wrappedInstance from vmPool.
+2026-11-12 12:19:01.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:767	[_1.0.0] wasiEnv release freelist_len=1
+2026-11-12 12:19:01.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:720	instance closed.
+2026-11-12 12:19:01.061	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:1277	newInstanceFromModule success
+2026-11-12 12:19:01.062	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:1306	new instance id: 5e444a5a11d641528b3ca67a116b49f4
+endNew:1794457141062723264
+startNew:1794457141062732110
+2026-11-12 12:19:01.062	[INFO]	unit_test	v2@v2.4.0/vm_pool.go:732	[_1.0.0] wasiEnv acquire from_freelist freelist_len=0 total_from_freelist=3 total_finalize_new=2
+2026-11-12 12:19:01.062	[DEBUG]	[Vm]	v2@v2.4.0/vm_pool.go:664	got an wrappedInstance from vmPool.
+2026-11-12 12:19:01.062	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:670	ORIGINAL_POOL_TRACE event=get_waited instance_id=5e444a5a11d641528b3ca67a116b49f4 inventory_after_get=0 current_size=3 wait_ms=2
+2026-11-12 12:19:01.062	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:284	gasLimit:2147483647
+2026-11-12 12:19:01.062	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:97	sc.Contract = version:"1.0.0" runtime_type:WASMER 
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:98	sc.method = save
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:111	lengthOfSubject: 527
+2026-11-12 12:19:01.063	[DEBUG]	[Vm]	v2@v2.4.0/wasi.go:135	wacsiImpl::PutState() ==> key = 13800000001, field = , value = {"ip":"127.0.0.1","country":"CN","city":"Shanghai","region":"Shanghai"} 
+
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :13800000001
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/wasi.go:651	[emit event] event data :{"ip":"127.0.0.1","country":"CN","city":"Shanghai","region":"Shanghai"}
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/sim_context.go:154	contract invoke success
+2026-11-12 12:19:01.063	[INFO]	unit_test	v2@v2.4.0/runtime.go:272	instance_compare tx:b0bed1f733e6482bb4fe9fe7f0c488e5 contract: method:save instanceId:5e444a5a11d641528b3ca67a116b49f4 same_all_fields:true
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/vm_pool.go:680	instance not reused, instance id: 5e444a5a11d641528b3ca67a116b49f4, errCount: 0
+2026-11-12 12:19:01.063	[DEBUG]	unit_test	v2@v2.4.0/runtime.go:246	invoke vm, tx id:b0bed1f733e6482bb4fe9fe7f0c488e5, contractName:, contractMethod:save, runtimeContractResult:0 ,startTime:1794457141060981906, endTime:1794457141063502300, executionTime:0.002520 s, callMethodTime:0.000505 s
+2026-11-12 12:19:01.063	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:429	testid = 1 contractResult = result:"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"127.0.0.1\",\"city\":\"Shanghai\",\"region\":\"Shanghai\",\"country\":\"CN\",\"loc\":\"\",\"org\":\"\",\"timezone\":\"\",\"asn\":{\"asn\":\"\",\"name\":\"\",\"domain\":\"\",\"route\":\"\",\"type\":\"\"},\"company\":{\"name\":\"\",\"domain\":\"\",\"type\":\"\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"\",\"country\":\"\",\"email\":\"\",\"name\":\"\",\"network\":\"\",\"phone\":\"\"},\"domains\":{\"total\":0,\"domains\":null}}}" gas_used:51461 contract_event:<topic:"save" tx_id:"b0bed1f733e6482bb4fe9fe7f0c488e5" contract_version:"1.0.0" event_data:"13800000001" event_data:"{\"ip\":\"127.0.0.1\",\"country\":\"CN\",\"city\":\"Shanghai\",\"region\":\"Shanghai\"}" >  
+
+2026-11-12 12:19:01.063	[DEBUG]	test	v2@v2.4.0/tx_sim_context.go:767	txSimContext[b0bed1f733e6482bb4fe9fe7f0c488e5] access db spend time:0
+BASELINE_V1_INVOKE {"index":1,"contract":"itinerary","method":"save","mode":"BASE-F","tx_status":"N/A_DIRECT_RUNTIME","contract_code":0,"gas_used":51461,"result":"{\"code\":200,\"msg\":\"\",\"data\":{\"ip\":\"127.0.0.1\",\"city\":\"Shanghai\",\"region\":\"Shanghai\",\"country\":\"CN\",\"loc\":\"\",\"org\":\"\",\"timezone\":\"\",\"asn\":{\"asn\":\"\",\"name\":\"\",\"domain\":\"\",\"route\":\"\",\"type\":\"\"},\"company\":{\"name\":\"\",\"domain\":\"\",\"type\":\"\"},\"privacy\":{\"vpn\":false,\"proxy\":false,\"tor\":false,\"relay\":false,\"hosting\":false,\"service\":\"\"},\"abuse\":{\"address\":\"\",\"country\":\"\",\"email\":\"\",\"name\":\"\",\"network\":\"\",\"phone\":\"\"},\"domains\":{\"total\":0,\"domains\":null}}}","result_sha256":"e411404cec9a9cda2613131805911e35dd96ebe738e0e40c78331ab50086494c","rwset_reads":0,"rwset_writes":1,"events":1,"execution_time_s":0.002520394}
+2026-11-12 12:19:01.063	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:459	map[51461:2]
+2026-11-12 12:19:01.063	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:471	maxkey = 51461, minkey = 51461, minus = 0, minus/minkey = 0.000000000000000
+
+BASELINE_V1_SUMMARY {"attempted":2,"contract":"itinerary","failed":0,"invoke_mean_s":0.0038568379999999996,"invoke_p50_s":0.002520394,"invoke_p95_s":0.002520394,"method":"save","mode":"BASE-F","pool_create":4,"pool_current_size":3,"pool_discard_return":3,"pool_get":3,"pool_inventory":0,"pool_reuse_return":0,"pool_revert":3,"success":2,"sum_execution_time_s":0.007713675999999999,"vm_invoke_tps":259.2797519626181}
+2026-11-12 12:19:01.063	[INFO]	[Vm]	v2@v2.4.0/runtime_test.go:503	successCnt=2 compileTime=0.563395841 totalInvokeTime=0.007713675999999999 VM_Invoke_TPS=259.2797519626181 
+
+内存导入 平均占比: 0.00%
+读取参数 平均占比: 0.00%
+实际函数 平均占比: 0.00%
+结果拷贝 平均占比: 0.00%
+创建实例 平均占比: 214.90%
+创建实例 平均开销: 0.02%
+TotalFuncTime/totalExecutionTime 平均占比: 0.00%
+minus 0.007714
+totalExecutionTime 0.007714
+--- PASS: TestInvoke (0.63s)
+PASS
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 658ms
+CPU time consumed: 5.598s
+Memory peak: 1.4M
+Memory swap peak: 0B
