@@ -1,18 +1,33 @@
 {
-  "baseline": "CVW unified performance baseline V1",
-  "branch_head_before_report_commit": "c845afa369738b6c2234109f4acab7fbdf5a3934",
+  "baseline": "CVW Original Pool baseline V1",
   "base_cvw": "c3e8f2cc1479a11450d61e342a93c3b2416b7cff",
-  "reuse_parent": "c845afa369738b6c2234109f4acab7fbdf5a3934",
-  "binary_sha256": "0db7aee09422320fdf4220d6020adec0238cd000b4d7d06d6f0b2917eeb684f9",
+  "vm_report_commit_used_by_node_build": "53357887195d3990b57e4feae88fab134a263937",
+  "vm_testinvoke_binary_sha256": "0db7aee09422320fdf4220d6020adec0238cd000b4d7d06d6f0b2917eeb684f9",
   "native_sha256": "dcdfa7164c58856f6e0c01597fd52c9a4c5f7da772751e3a874f7333612c3db9",
-  "vm_formal_processes": 178,
-  "vm_primary_methods": 27,
-  "vm_unsupported_methods": 10,
-  "node_stage": "NOT_RUN",
-  "node_blockers": [
-    "\u538b\u6d4b\u64cd\u4f5c\u8bf4\u660e(1).md not found",
-    "chainmaker-go is dirty and resolves vm-wasmer to main CVW rather than this baseline worktree",
-    "const_config.yml currently has loop_num=10, not standard 100"
-  ],
-  "clock_incident": "fact.findByFileHash BASE-F batch1 invocation99=-0.631912208s and compute.normalCal BASE-F batch1 invocation50=-0.647816598s after host clock steps; raw retained; paired batch4 runs added"
+  "node_source_commit": "86894c25c12cd633568c5fbe839ecaf16d7e3312",
+  "node_dependency_commit": "e61ce2baf9777fb413f88d864ae7ff4f49053292",
+  "node_binary_sha256": "1f1c963d16cdf3e15c0d482e54abccb6bd2d2f9da562055888ab2c1ae5ab9472",
+  "toolkit_binary_sha256": "2301650bd4a63b515713dc0c58c6d5de2ad187c7d0e069961eee4e5157151b3c",
+  "node_protocol": {
+    "model": "PermissionWithCert",
+    "nodes": 4,
+    "thread_num_total": 4,
+    "loop_num": 100,
+    "climb_time": 0,
+    "sleep_time": 10,
+    "add_option": "no",
+    "pool_drain_timeout_seconds": 180,
+    "external_timeout_seconds": 600,
+    "retry2_peak_node_rss_watchdog_kib": 4194304
+  },
+  "node_stage": {
+    "priority_methods_completed": 12,
+    "formal_mode_runs": 24,
+    "valid_comparable_runs": 16,
+    "abnormal_or_terminated_runs": 8,
+    "expanded_37_methods": false,
+    "expansion_reason": "resource and replay failures in the priority matrix"
+  },
+  "metric_name": "4-node VM-log TPS",
+  "metric_warning": "not unique successful chain transaction TPS"
 }

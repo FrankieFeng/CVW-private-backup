@@ -1,0 +1,36 @@
+--- /home/frankie/mygitprojects/chainmaker-test-toolkit-master/chainmaker-performance-test/example/test.go	2026-09-08 00:48:37.917197517 +0800
++++ /home/frankie/mygitprojects/.worktrees/cvw-original-pool-reuse-12methods/experiments/instance-lifecycle/cvw-benchmark-baseline-v1/node_harness/example/test.go	2026-11-12 15:08:41.595944717 +0800
+@@ -9,6 +9,7 @@
+ 	"chain-performance-test/parallel"
+ 	"flag"
+ 	"fmt"
++	"os"
+ 	"os/exec"
+ 	"time"
+ 	//"time"
+@@ -37,7 +38,7 @@
+ 	// 处理敏捷测试任务
+ 	var totalResult TestResult
+ 	testCount := 1
+-	scriptDir := "/home/frankie/mygitprojects/chainmaker-go/scripts"
++	scriptDir := "/home/frankie/mygitprojects/.worktrees/chainmaker-baseline-v1/scripts"
+ 	for i := 0; i < testCount; i++ {
+ 		fmt.Printf("开始第 %d 轮测试...\n", i+1)
+ 		result := parallel.ProcessPressureTest(i)
+@@ -56,6 +57,16 @@
+ 		totalResult.TPS += result.TPS
+ 		totalResult.CTPS += result.CTPS
+ 		fmt.Printf("第 %d 轮测试结果: %+v\n", i+1, result)
++		// Archive the four live node logs and /proc environments before the
++		// original clean step removes the ledger and logs.
++		if archiveScript := os.Getenv("BASELINE_ARCHIVE_SCRIPT"); archiveScript != "" {
++			cmdArchive := exec.Command(archiveScript)
++			cmdArchive.Stdout = os.Stdout
++			cmdArchive.Stderr = os.Stderr
++			if err := cmdArchive.Run(); err != nil {
++				fmt.Println("归档四节点证据失败:", err)
++			}
++		}
+ 		// 先停止集群
+ 		cmdStop := exec.Command("./cluster_quick_stop.sh", "clean")
+ 		cmdStop.Dir = scriptDir // 设置工作目录
