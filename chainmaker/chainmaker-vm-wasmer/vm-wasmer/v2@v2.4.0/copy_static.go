@@ -5,16 +5,19 @@ import (
 	commonPb "chainmaker.org/chainmaker/pb-go/v2/common"
 	wasm "chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go"
 	"fmt"
+	"os"
 	"sort"
 )
 
 type staticRange struct{ Begin, End int }
 type staticMemoryPlan struct {
-	ConfigID string
-	Image    []byte
-	Ranges   []staticRange
-	Module   *wasm.Module
-	NoData   []byte
+	ConfigID   string
+	Image      []byte
+	Ranges     []staticRange
+	Module     *wasm.Module
+	NoData     []byte
+	cowBacking *os.File
+	cowSize    int
 }
 
 type staticReader struct {
@@ -220,6 +223,12 @@ func prepareStaticMemory(source []byte, c *commonPb.Contract, config string) (pl
 	plan.NoData = out
 	return plan, nil
 }
+func (p *staticMemoryPlan) closeCOW() {
+	if p != nil && p.cowBacking != nil {
+		_ = p.cowBacking.Close()
+	}
+}
+
 func (p *staticMemoryPlan) restore(module *wasm.Module, instance *wasm.Instance, source []byte, contract *commonPb.Contract, config string) error {
 	if p.Module != module || p.ConfigID != config {
 		return fmt.Errorf("static template module/config mismatch")
@@ -229,6 +238,9 @@ func (p *staticMemoryPlan) restore(module *wasm.Module, instance *wasm.Instance,
 	memory, e := instance.Exports.GetMemory("memory")
 	if e != nil {
 		return e
+	}
+	if p.cowBacking != nil {
+		return p.mapCOW(memory)
 	}
 	dst := memory.Data()
 	if len(dst) != len(p.Image) {

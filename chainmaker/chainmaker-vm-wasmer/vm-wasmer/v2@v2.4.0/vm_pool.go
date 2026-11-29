@@ -1012,9 +1012,11 @@ func newVmPool(contractId *commonPb.Contract, byteCode []byte, log *logger.CMLog
 	engine := wasmergo.NewEngineWithConfig(config)
 	store := wasmergo.NewStore(engine)
 	var module *wasmergo.Module
+	var copyPlan *staticMemoryPlan
 	initialized := false
 	defer func() {
 		if !initialized {
+			copyPlan.closeCOW()
 			if module != nil {
 				module.Close()
 			}
@@ -1028,14 +1030,23 @@ func newVmPool(contractId *commonPb.Contract, byteCode []byte, log *logger.CMLog
 
 	startTime := time.Now().UnixNano()
 	compileCode := byteCode
-	var copyPlan *staticMemoryPlan
 	isolated := processIsolationEnabled()
+	copyEnabled := os.Getenv("CM_CVW_COPY") == "1"
+	cowEnabled := os.Getenv("CM_CVW_COW") == "1"
+	if cowEnabled && (isolated || !copyEnabled || os.Getenv("CM_WASMER_FORCE_NO_REUSE") != "1") {
+		return nil, fmt.Errorf("COW requires an in-process static plan and forced fresh instances")
+	}
 	// The worker receives only a serialized Module, so it needs the original data segments.
-	if !isolated && os.Getenv("CM_CVW_COPY") == "1" {
+	if !isolated && copyEnabled {
 		var planErr error
 		copyPlan, planErr = prepareStaticMemory(byteCode, contractId, "cvw-copy-C0")
 		if planErr != nil {
 			return nil, planErr
+		}
+		if cowEnabled {
+			if err := copyPlan.enableCOW(); err != nil {
+				return nil, fmt.Errorf("create sealed COW backing: %w", err)
+			}
 		}
 		compileCode = copyPlan.NoData
 	}
@@ -1176,6 +1187,7 @@ func (p *vmPool) startRefreshingLoop() {
 			}
 		poolDrained:
 			close(p.instances)
+			p.copyPlan.closeCOW()
 			p.module.Close()
 			p.store.Close()
 			if p.engine != nil {
