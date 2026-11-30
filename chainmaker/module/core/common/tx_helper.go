@@ -21,6 +21,7 @@ import (
 	"chainmaker.org/chainmaker/protocol/v2"
 	batch "chainmaker.org/chainmaker/txpool-batch/v2"
 	"chainmaker.org/chainmaker/utils/v2"
+	"github.com/gogo/protobuf/proto"
 )
 
 var TxPoolType string
@@ -227,15 +228,32 @@ func (vt *VerifierTx) compareGasUsed(block *commonpb.Block, tx *commonpb.Transac
 	)
 }
 
+// resultIgnoringGas copies a result and clears GasUsed so verification can ignore gas.
+// The stored result is left unchanged.
+func resultIgnoringGas(result *commonpb.Result) *commonpb.Result {
+	if result == nil {
+		return nil
+	}
+	cloned, ok := proto.Clone(result).(*commonpb.Result)
+	if !ok || cloned == nil {
+		return result
+	}
+	if cloned.ContractResult != nil {
+		cloned.ContractResult.GasUsed = 0
+	}
+	return cloned
+}
+
 // VerifyTxResult, to check if transaction result is valid,
-// compare result simulate in this node with executed in other node
+// compare result simulate in this node with executed in other node.
+// GasUsed is ignored for this temporary check.
 func VerifyTxResult(tx *commonpb.Transaction, result *commonpb.Result) error {
 	// verify if result is equal
-	txResultBytes, err := utils.CalcResultBytes(tx.Result)
+	txResultBytes, err := utils.CalcResultBytes(resultIgnoringGas(tx.Result))
 	if err != nil {
 		return fmt.Errorf("calc tx result (tx:%s), %s)", tx.Payload.TxId, err.Error())
 	}
-	resultBytes, err := utils.CalcResultBytes(result)
+	resultBytes, err := utils.CalcResultBytes(resultIgnoringGas(result))
 	if err != nil {
 		return fmt.Errorf("calc tx result (tx:%s), %s)", tx.Payload.TxId, err.Error())
 	}

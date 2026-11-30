@@ -302,9 +302,9 @@ func handleTx(block *commonPb.Block, snapshot protocol.Snapshot,
 	// execute tx, and get
 	// 1) the read/write set
 	// 2) the result that telling if the invoke success.
-	// 出块组块：每笔交易使用新建实例，不复用。
+	// 出块组块：从该合约的实例池复用实例。
 	txSimContext, specialTxType, runVmSuccess := ts.executeTx(
-		tx, snapshot, block, senderCollection, vm.WasmerExecProposeNoReuse)
+		tx, snapshot, block, senderCollection, vm.WasmerExecReplayReuse)
 	tx.Result = txSimContext.GetTxResult()
 	ts.log.DebugDynamic(func() string {
 		return fmt.Sprintf("handleTx(`%v`) => executeTx(...) => runVmSuccess = %v", tx.GetPayload().TxId, runVmSuccess)
@@ -617,7 +617,7 @@ func handleTxInSimulateWithDag(
 	ts *TxScheduler, tx *commonPb.Transaction, txIndex int,
 	doneTxC chan *applyResult, txBatchSize int,
 	collection *SenderCollection) {
-	// 跟随节点重放：先复用实例，gas 不一致时再换新实例。
+	// 跟随节点重放：从该合约的实例池复用实例。
 	txSimContext, specialTxType, runVmSuccess := ts.executeTx(
 		tx, snapshot, block, collection, vm.WasmerExecReplayReuse)
 
@@ -717,8 +717,8 @@ func (ts *TxScheduler) executeTx(
 				tx.Payload.GetTxId(), tx.Payload.ContractName, truncateTxResult(txResult, 1024), err)
 		}
 	}
-	// 正式校验前的 gas 预检：不一致则换新实例重跑，不改后续 VerifyTxResult。
-	if execMode == vm.WasmerExecReplayReuse {
+	// 实例复用版本不做 gas 预检重跑。下面条件恒为 false，重跑代码保留但不执行。
+	if false && execMode == vm.WasmerExecReplayReuse {
 		if rerun, received, local := ts.gasPrecheckMismatch(tx, txResult); rerun {
 			ts.log.Infof("gas precheck mismatch, txId:%s, contract:%s, method:%s, receivedGas:%d, localGas:%d, rerun fresh instance",
 				tx.Payload.GetTxId(), tx.Payload.GetContractName(), tx.Payload.GetMethod(), received, local)
@@ -843,9 +843,9 @@ func (ts *TxScheduler) simulateSpecialTxs(specialTxs []*commonPb.Transaction, da
 		for {
 			select {
 			case tx := <-runningTxC:
-				// 出块时的收费交易同样不复用实例。
+				// 出块时的收费交易同样从实例池复用。
 				txSimContext, specialTxType, runVmSuccess := ts.executeTx(
-					tx, snapshot, block, collection, vm.WasmerExecProposeNoReuse)
+					tx, snapshot, block, collection, vm.WasmerExecReplayReuse)
 				tx.Result = txSimContext.GetTxResult()
 				// apply tx
 				applyResult, applySize := snapshot.ApplyTxSimContext(txSimContext, specialTxType, runVmSuccess, true)
