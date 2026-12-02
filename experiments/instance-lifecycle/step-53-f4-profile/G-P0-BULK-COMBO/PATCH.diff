@@ -1,0 +1,397 @@
+--- sim_context.go before
++++ sim_context.go after
+@@ -8,6 +8,7 @@
+ package wasmer
+ 
+ import (
++ "os"
+ 	"fmt"
+ 	"strconv"
+ 	"sync"
+@@ -55,6 +56,8 @@
+ 	return &sc
+ }
+ 
++var step53BulkCopy = os.Getenv("CM_STEP53_BULK_COPY") == "1"
++
+ // CallMethod will call contract method
+ func (sc *SimContext) CallMethod(instance *wasmer.Instance) error {
+ 	var bytes []byte
+@@ -134,9 +137,14 @@
+ 	memory := exportMemory.Data()[dataPtr:]
+ 
+ 	//copy(memory, bytes)
+-	for nth := 0; nth < lengthOfSubject; nth++ {
++	if step53BulkCopy {
++        // Retain the legacy failure on a destination shorter than the encoded input.
++        copy(memory[:lengthOfSubject], bytes)
++    } else {
++        for nth := 0; nth < lengthOfSubject; nth++ {
+ 		memory[nth] = bytes[nth]
+ 	}
++    }
+ 
+ 	exportFunc, err := instance.Exports.GetRawFunction(methodName)
+ 	if err != nil {
+--- sim_context.go before
++++ sim_context.go after
+@@ -8,7 +8,7 @@
+ package wasmer
+ 
+ import (
+- "os"
++ "time"
+ 	"fmt"
+ 	"strconv"
+ 	"sync"
+@@ -56,7 +56,7 @@
+ 	return &sc
+ }
+ 
+-var step53BulkCopy = os.Getenv("CM_STEP53_BULK_COPY") == "1"
++var step53BulkCopy = step53GGroup == "G2" || step53GGroup == "G3"
+ 
+ // CallMethod will call contract method
+ func (sc *SimContext) CallMethod(instance *wasmer.Instance) error {
+@@ -90,7 +90,7 @@
+ 		//rust、tinygo没有这个问题是因为他们的字节码比较短
+ 		sc.parameters["CONTRACT_BYTECODE"] = []byte("")
+ 		ec := serialize.NewEasyCodecWithMap(sc.parameters)
+-		bytes = ec.Marshal()
++		gBegin:=time.Now(); bytes = ec.Marshal(); if g:=step53GCurrent; g!=nil {g.marshalNS=time.Since(gBegin).Nanoseconds()}
+ 	} else {
+ 		return fmt.Errorf("runtime type error, expect rust:[%d], but got %d",
+ 			uint64(commonPb.RuntimeType_WASMER), runtimeSdkType)
+@@ -118,7 +118,7 @@
+ 	sc.Log.Debugf("lengthOfSubject: %d", lengthOfSubject)
+ 
+ 	// Allocate memory for the subject, and get a pointer to it.
+-	allocateResult, err := allocateFunc.Call(lengthOfSubject)
++	gAlloc:=time.Now(); allocateResult, err := allocateFunc.Call(lengthOfSubject); if g:=step53GCurrent; g!=nil {g.allocateNS=time.Since(gAlloc).Nanoseconds()}
+ 	if err != nil {
+ 		sc.Log.Errorf("contract invoke %s failed, %s", protocol.ContractAllocateMethod, err.Error())
+ 		return fmt.Errorf("%s invoke failed. There may not be enough memory or CPU", protocol.ContractAllocateMethod)
+@@ -137,7 +137,7 @@
+ 	memory := exportMemory.Data()[dataPtr:]
+ 
+ 	//copy(memory, bytes)
+-	if step53BulkCopy {
++	gMove:=time.Now(); if step53BulkCopy {
+         // Retain the legacy failure on a destination shorter than the encoded input.
+         copy(memory[:lengthOfSubject], bytes)
+     } else {
+@@ -146,6 +146,7 @@
+ 	}
+     }
+ 
++	if g:=step53GCurrent; g!=nil {g.moveNS=time.Since(gMove).Nanoseconds()}
+ 	exportFunc, err := instance.Exports.GetRawFunction(methodName)
+ 	if err != nil {
+ 		//if methodName == "init_contract" {
+--- step53_inventory.go before
++++ step53_inventory.go after
+@@ -28,12 +28,13 @@
+ 	produced, taken, closed, discarded, empty, waitNS, createNS atomic.Int64
+ 	primeNS                                                     atomic.Int64
+ 	depthSamples                                                [33]atomic.Int64
++ delivered, createFailures, gDepthMin, gDepthMax atomic.Int64
+ 	waitMu                                                      sync.Mutex
+ 	waits                                                       []int64
+ }
+ 
+ func newFreshInventory(p *vmPool) (*freshInventory, error) {
+-	mode := os.Getenv("CM_STEP53_INVENTORY")
++	mode := ""; if step53GGroup=="G1" || step53GGroup=="G3" {mode="P0"}
+ 	if mode == "" {
+ 		return nil, nil
+ 	}
+@@ -51,6 +52,7 @@
+ 	for n := 0; n < capacity; n++ {
+ 		i.slots <- struct{}{}
+ 	}
++	i.gDepthMin.Store(4); step53GInventory.Store(i)
+ 	return i, nil
+ }
+ 
+@@ -72,13 +74,14 @@
+ 		instance, err := i.pool.newInstanceWithStart(i.deferStart, true, i.frozenGoGuest)
+ 		i.createNS.Add(time.Since(begin).Nanoseconds())
+ 		if err != nil {
+-			i.failed.Store(&err)
++			i.createFailures.Add(1); i.failed.Store(&err)
+ 			return
+ 		}
+ 		instance.freshOwner = i
+ 		produced := i.produced.Add(1)
+ 		// The slot is reserved until a borrower consumes the instance.
+ 		i.ready <- instance
++		i.delivered.Add(1); i.recordDepthG()
+ 		if produced == int64(cap(i.ready)) {
+ 			i.primeNS.Store(time.Since(i.begin).Nanoseconds())
+ 			close(i.primed)
+@@ -142,7 +145,8 @@
+ 		return nil, errors.New("Step53 producer stopped")
+ 	}
+ 	i.slots <- struct{}{}
+-	i.taken.Add(1)
++	i.taken.Add(1); i.recordDepthG()
++ if g:=step53GCurrent; g!=nil {g.acquired=time.Now()}
+ 	if instance.pendingStart != nil {
+ 		err := (*instance.pendingStart)()
+ 		instance.pendingStart = nil
+@@ -181,7 +185,7 @@
+ 				step53InventoryTrim()
+ 			}
+ 		}
+-		i.discarded.Add(1)
++		fmt.Printf("STEP53_G_DISCARD id=%s\n",instance.id); i.discarded.Add(1)
+ 	}
+ 	fmt.Printf("STEP53_INVENTORY cap=%d produced=%d consumed=%d closed=%d discarded=%d empty=%d wait_ns=%d create_ns=%d depth=%d prime_ns=%d lifetime_ns=%d drain_ns=%d\n",
+ 		cap(i.ready), i.produced.Load(), i.taken.Load(), i.closed.Load(), i.discarded.Load(),
+--- /dev/null
++++ recordDepthG addition
+@@ -0,0 +1,6 @@
++
++func (i *freshInventory) recordDepthG() {
++ d:=int64(len(i.ready))
++ for a:=i.gDepthMin.Load(); d<a && !i.gDepthMin.CompareAndSwap(a,d); a=i.gDepthMin.Load() {}
++ for a:=i.gDepthMax.Load(); d>a && !i.gDepthMax.CompareAndSwap(a,d); a=i.gDepthMax.Load() {}
++}
+--- vm_pool.go before
++++ vm_pool.go after
+@@ -613,6 +613,7 @@
+ type wrappedInstance struct {
+  freshOwner *freshInventory
+  pendingStart *func() error
++ gStartupNS *int64
+ 	// id
+ 	id string
+ 	// wasmergo instance provided by wasmer
+@@ -1420,7 +1421,9 @@
+ 		return nil, err
+ 	}
+ 	// 如果有wasi，获取并执行 WASI start 函数
+-    startGuest := func() error {
++    var startupNS int64
++ startGuest := func() error {
++ startAt:=time.Now(); defer func(){startupNS=time.Since(startAt).Nanoseconds()}()
+         start, err := wasmInstance.Exports.GetWasiStartRawFunction()
+         if start != nil {
+             _, err = start.Call()
+@@ -1450,7 +1453,7 @@
+ 		createTime:   utils.CurrentTimeMillisSeconds(),
+ 		errCount:     0,
+ 	}
+-	if deferStart { instance.pendingStart=&startGuest }
++	instance.gStartupNS=&startupNS; if deferStart { instance.pendingStart=&startGuest }
+ 	p.log.Infof("new instance id: %s", instance.id)
+ 	endTime := time.Now().UnixNano()
+ 	fmt.Printf("endNew:%d\n", endTime)
+--- runtime.go before
++++ runtime.go after
+@@ -132,7 +132,7 @@
+ 	}()
+ 
+ 	var borrowErr error
+-	instanceInfo, borrowErr = r.borrowInstance(reuse, createFresh)
++	gAcquire:=time.Now(); instanceInfo, borrowErr = r.borrowInstance(reuse, createFresh); if g:=step53GCurrent; g!=nil {g.acquireNS=time.Since(gAcquire).Nanoseconds(); if instanceInfo!=nil && instanceInfo.gStartupNS!=nil {g.startNS=*instanceInfo.gStartupNS}; if g.acquired.IsZero(){g.acquired=time.Now()}}
+ 	if borrowErr != nil {
+ 		contractResult.Code = 1
+ 		contractResult.Message = borrowErr.Error()
+@@ -142,7 +142,7 @@
+ 	if step51Trace && instanceInfo != nil {
+ 		r.log.Infof("STEP51_INSTANCE tx=%s id=%s reuse=%t create_fresh=%t", txContext.GetTx().Payload.TxId, instanceInfo.id, reuse, createFresh)
+ 	}
+-	defer r.returnInstance(instanceInfo, createFresh)
++	defer func(){at:=time.Now(); r.returnInstance(instanceInfo,createFresh); if g:=step53GCurrent;g!=nil {g.closeNS=time.Since(at).Nanoseconds()}}()
+ 
+ 	var sc = NewSimContext(method, r.log, r.chainId)
+ 	defer sc.removeCtxPointer()
+--- strategy37_fixture_test.go before
++++ strategy37_fixture_test.go after
+@@ -28,12 +28,28 @@
+  for _,name:=range c.InitialContracts{args:=map[string]string{};if name=="erc721"{args=map[string]string{"name":"huanletoken","symbol":"hlt","tokenURI":"https://chainmaker.org.cn"}};checked(f.run("init-"+name,name,"init_contract",benchID("init-"+name),args))}
+  for i,s:=range c.Setup{checked(f.run(fmt.Sprint("setup-",i),s.Contract,s.Method,benchID(fmt.Sprint("setup-",c.Case,"-",i)),s.Params))}
+  admin:="";if c.Contract=="identity"{var a []string;json.Unmarshal([]byte(f.state("identity","identity","adminAddress")),&a);if len(a)>0{admin=a[0]}}
+- var windowStart time.Time; var windowNS int64
+- for _,target:=range c.Targets{
++ if step53GGroup!=os.Getenv("STEP53_G_GROUP"){t.Fatal("ELF strategy mismatch")}; expEmit("STEP53_G_GROUP",map[string]interface{}{"group":step53GGroup,"bulk":step53BulkCopy})
++ var windowStart time.Time; var windowNS int64; count:=0; traffic:=&gTraffic{}
++ for arrival:=range gTargets(t,c,&count,traffic){
++  target:=arrival.target
+   for i,s:=range c.PerTargetSetup[strconv.Itoa(target.Index)]{checked(f.run(fmt.Sprint("per-target-",target.Index,"-",i),s.Contract,s.Method,benchID(fmt.Sprint("per-target-",target.Index,"-",i)),s.Params))}
+   if c.Kind=="identity_admin"{target.Params["address"]=admin+","+target.Params["address"]}
+   benchMu.Lock();benchInvokes=nil;benchMu.Unlock()
+-  if windowStart.IsZero(){windowStart=time.Now()};r:=f.run(fmt.Sprint("target-",target.Index),c.Contract,c.Method,target.TxID,target.Params);windowNS=time.Since(windowStart).Nanoseconds();checked(r);result:=string(r.Result.Result)
++  if windowStart.IsZero(){windowStart=time.Now()}
++  observation:=&gRequestTiming{submitted:arrival.submitted,started:time.Now()}
++  step53GCurrent=observation
++  r:=f.run(fmt.Sprint("target-",target.Index),c.Contract,c.Method,target.TxID,target.Params)
++  observation.finished=time.Now();step53GCurrent=nil
++  windowNS=time.Since(windowStart).Nanoseconds();checked(r);result:=string(r.Result.Result)
++  if observation.acquired.IsZero(){t.Fatal("missing acquire observation")}
++  expEmit("STEP53_G_REQUEST",map[string]interface{}{"index":target.Index,"tx_id":target.TxID,
++   "offer_lateness_ns":arrival.submitted.Sub(arrival.due).Nanoseconds(),
++   "wait_before_dispatch_ns":observation.started.Sub(observation.submitted).Nanoseconds(),
++   "request_acquire_ns":observation.acquired.Sub(observation.submitted).Nanoseconds(),
++   "e2e_ns":observation.finished.Sub(observation.submitted).Nanoseconds(),"acquire_ns":observation.acquireNS,
++   "start_ns":observation.startNS,"marshal_ns":observation.marshalNS,"allocate_ns":observation.allocateNS,
++   "move_ns":observation.moveNS,"close_ns":observation.closeNS})
++
+   expect:=c.Expected
+   if c.Method=="ownerOf"{expect="";if result!=f.state("erc721","tokenIds",target.Params["tokenId"]){t.Fatal("INVALID_FIXTURE actual owner query mismatch")}}
+   if c.Contract=="erc721"&&c.Method=="tokenURI"{expect="https://chainmaker.org.cn/"+target.Params["tokenId"]}
+@@ -69,9 +85,9 @@
+   context:=map[string]interface{}{"kind":"controlled test block; not a consensus block","header":benchHeader(f.snapshot),"fingerprint":f.snapshot.GetBlockFingerprint(),"tx_timestamp":int64(1700000000),"block_version":BlockVersion,"sender":f.member.member,"chain_config":f.snapshot.store.cfg,"position":target.Index}
+   row:=map[string]interface{}{"method":c.Contract+"."+c.Method,"index":target.Index,"invoke_ns":rootNS,"tx_id":target.TxID,"block_context":context,"before_hash":r.BeforeHash,"after_hash":r.AfterHash,"result":r.Result,"gas":r.Result.GasUsed,"rwset":r.RWSet,"calls":calls};data,_:=json.Marshal(row);fmt.Printf("BENCH_RECEIPT %s\n",data)
+  }
+- expEmit("STEP51_WINDOW",map[string]interface{}{"duration_ns":windowNS,"targets":len(c.Targets)});
++ expEmit("STEP51_WINDOW",map[string]interface{}{"duration_ns":windowNS,"targets":count});
+  closeBegin:=time.Now();var stack []byte;for time.Since(closeBegin)<5*time.Second{stack=make([]byte,2<<20);n:=runtime.Stack(stack,true);if !strings.Contains(string(stack[:n]),"vmPool).RevertInstance.func"){break};time.Sleep(10*time.Millisecond)};f.instances.CloseAllVmPool();drained:=false
+- for time.Since(closeBegin)<5*time.Second{stack=make([]byte,2<<20);n:=runtime.Stack(stack,true);stack=stack[:n];if !strings.Contains(string(stack),"vmPool).startRefreshingLoop")&&!strings.Contains(string(stack),"vmPool).RevertInstance.func"){drained=true;break};time.Sleep(10*time.Millisecond)}
++ for time.Since(closeBegin)<5*time.Second{stack=make([]byte,2<<20);n:=runtime.Stack(stack,true);stack=stack[:n];if !strings.Contains(string(stack),"vmPool).startRefreshingLoop")&&!strings.Contains(string(stack),"vmPool).RevertInstance.func")&&!strings.Contains(string(stack),"freshInventory).produce"){drained=true;break};time.Sleep(10*time.Millisecond)}
+  if !drained{os.WriteFile(os.Getenv("BENCH_OUTPUT")+"-shutdown-stacks.txt",stack,0600)}
+  expEmit("VM_ONLY_SHUTDOWN",map[string]interface{}{"drained":drained,"close_ns":time.Since(closeBegin).Nanoseconds()})
+ 
+--- /dev/null
++++ step53_g_observe.go
+@@ -0,0 +1,19 @@
++package wasmer
++
++import (
++	"sync/atomic"
++	"time"
++)
++
++// Assigned in four independent links. Optimizations stay in their existing helpers.
++var step53GGroup string
++var step53GInventory atomic.Pointer[freshInventory]
++
++type gRequestTiming struct {
++	submitted, started, acquired, finished                     time.Time
++	acquireNS, startNS, marshalNS, allocateNS, moveNS, closeNS int64
++}
++
++// Only the serial fixture consumer mutates this observation. The producer
++// constructs private instances and never reads per-request instrumentation.
++var step53GCurrent *gRequestTiming
+--- /dev/null
++++ step53_g_traffic_test.go
+@@ -0,0 +1,100 @@
++package wasmer
++
++import (
++	"fmt"
++	"iter"
++	"os"
++	"strconv"
++	"sync/atomic"
++	"testing"
++	"time"
++)
++
++type gArrival struct {
++	target         benchTarget
++	due, submitted time.Time
++}
++
++type gTraffic struct {
++	offered, submitted, dropped, completed atomic.Int64
++	start                                  time.Time
++}
++
++func gTargets(t *testing.T, c benchFixture, total *int, traffic *gTraffic) iter.Seq[gArrival] {
++	return func(yield func(gArrival) bool) {
++		rate, _ := strconv.Atoi(os.Getenv("STEP53_G_RATE"))
++		seconds, _ := strconv.Atoi(os.Getenv("STEP53_G_SECONDS"))
++		if rate == 0 {
++			for _, target := range c.Targets {
++				*total++
++				now := time.Now()
++				if !yield(gArrival{target: target, due: now, submitted: now}) {
++					return
++				}
++			}
++			return
++		}
++		if len(c.Targets) != 1 || (c.Method != "ownerOf" && c.Method != "inputSize") || rate < 1 || rate > 5000 || seconds < 1 || seconds > 300 {
++			t.Fatal("invalid Step53 open-loop load")
++		}
++		inv := step53GInventory.Load()
++		if inv == nil {
++			t.Fatal("P0 inventory required for open loop")
++		}
++		queue := make(chan gArrival, 256)
++		stop := make(chan struct{})
++		finished := make(chan struct{})
++		defer func() { close(stop); <-finished }()
++		traffic.start = time.Now().Add(50 * time.Millisecond)
++		inv.sampleG(traffic, len(queue), 0)
++		go func() {
++			defer close(finished)
++			defer close(queue)
++			nextSample := 1
++			for i := 0; i < rate*seconds; i++ {
++				scheduledNS := int64(i) * int64(time.Second) / int64(rate)
++				due := traffic.start.Add(time.Duration(scheduledNS))
++				if delay := time.Until(due); delay > 0 {
++					timer := time.NewTimer(delay)
++					select {
++					case <-timer.C:
++					case <-stop:
++						timer.Stop()
++						return
++					}
++				} else {
++					select {
++					case <-stop:
++						return
++					default:
++					}
++				}
++				traffic.offered.Add(1)
++				target := c.Targets[0]
++				target.Index = i
++				target.TxID = benchID(fmt.Sprintf("%s/open/%d", os.Getenv("STEP53_G_BATCH"), i))
++				select {
++				case queue <- gArrival{target, due, time.Now()}:
++					traffic.submitted.Add(1)
++				default:
++					traffic.dropped.Add(1)
++				}
++				if nextSample*rate == i+1 {
++					inv.sampleG(traffic, len(queue), nextSample)
++					nextSample++
++				}
++			}
++		}()
++		for arrival := range queue {
++			*total++
++			if !yield(arrival) {
++				return
++			}
++			traffic.completed.Add(1)
++		}
++		expEmit("STEP53_G_OFFER", map[string]interface{}{"rate": rate, "seconds": seconds,
++			"offered": traffic.offered.Load(), "submitted": traffic.submitted.Load(), "dropped": traffic.dropped.Load(),
++			"completed": traffic.completed.Load(), "elapsed_ns": time.Since(traffic.start).Nanoseconds()})
++		inv.sampleG(traffic, 0, -1)
++	}
++}
+--- /dev/null
++++ step53_g_supply_test.go
+@@ -0,0 +1,14 @@
++package wasmer
++
++import "time"
++
++func (i *freshInventory) sampleG(traffic *gTraffic, backlog, tick int) {
++	expEmit("STEP53_G_SUPPLY", map[string]interface{}{
++		"tick": tick, "elapsed_ns": time.Since(traffic.start).Nanoseconds(),
++		"offered": traffic.offered.Load(), "submitted": traffic.submitted.Load(), "dropped": traffic.dropped.Load(),
++		"completed": traffic.completed.Load(), "backlog": backlog, "depth": len(i.ready),
++		"ready": i.delivered.Load(), "consumed": i.taken.Load(), "closed": i.closed.Load(),
++		"empty": i.empty.Load(), "create_ns": i.createNS.Load(), "failures": i.createFailures.Load(),
++		"depth_min": i.gDepthMin.Swap(4), "depth_max": i.gDepthMax.Swap(0),
++	})
++}

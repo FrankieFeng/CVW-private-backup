@@ -1,0 +1,39 @@
+--- a/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
++++ b/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
+@@ -8,6 +8,7 @@
+ package wasmer
+ 
+ import (
++ "os"
+ 	"fmt"
+ 	"strconv"
+ 	"sync"
+--- a/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
++++ b/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
+@@ -56,6 +56,8 @@
+ 	return &sc
+ }
+ 
++var step53BulkCopy = os.Getenv("CM_STEP53_BULK_COPY") == "1"
++
+ // CallMethod will call contract method
+ func (sc *SimContext) CallMethod(instance *wasmer.Instance) error {
+ 	var bytes []byte
+--- a/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
++++ b/build/source/chainmaker/chainmaker-vm-wasmer/vm-wasmer/v2@v2.4.0/sim_context.go
+@@ -137,9 +137,14 @@
+ 	memory := exportMemory.Data()[dataPtr:]
+ 
+ 	//copy(memory, bytes)
+-	for nth := 0; nth < lengthOfSubject; nth++ {
++	if step53BulkCopy {
++        // Retain the legacy failure on a destination shorter than the encoded input.
++        copy(memory[:lengthOfSubject], bytes)
++    } else {
++        for nth := 0; nth < lengthOfSubject; nth++ {
+ 		memory[nth] = bytes[nth]
+ 	}
++    }
+ 
+ 	exportFunc, err := instance.Exports.GetRawFunction(methodName)
+ 	if err != nil {
