@@ -21,6 +21,9 @@ def local(path):
 run=raw/"p3-g-short-final"
 measure=rows(run/"batches.csv")
 supply=rows(raw/"p3-g-open-01/trials.csv")
+live=defaultdict(list)
+for sample in rows(raw/"p3-g-open-01/live-cgroup.csv"):
+    live[sample["trial"]].append(sample)
 dumps("PERFORMANCE.csv",measure, list(measure[0]) if measure else ["method","phase","batch","group","status","reason"])
 correct=[]
 resources=[]
@@ -34,14 +37,35 @@ for row in measure+supply:
         return json.loads(f.read_text()) if f.exists() else {}
     ident=read("identity.json")
     details=read("result.json")
+    samples=live.get("/".join(row[k] for k in ("method","group","trial"))) if row.get("trial") else None
+    peak_sample=max(samples,key=lambda s:int(s["memory_current"])) if samples else {}
     if row.get("status") == "FAILED" and not row.get("reason"):
-        row["reason"] = details.get("reason", "isolated worker produced no result")
+        if int(peak_sample.get("memory_max_events") or 0):
+            row["reason"] = "observer stopped the worker after cgroup memory.max events"
+        else:
+            row["reason"] = details.get("reason", "isolated worker produced no result")
     summary={k:row.get(k,"") for k in ("method","phase","trial","batch","group","status","reason","committed","gas_values","raw_path")}
     summary.update({k:ident.get(k,"") for k in ("elf_sha","native_sha","guest_sha","params_bytes","params_sha")})
     correct.append(dict(summary,**read("parity.json"),**{f"open_{k}":v for k,v in read("open-parity.json").items()},
                         **read("lifecycle.json")))
-    resources.append(dict(summary,**{k:row.get(k) or details.get(k,"") for k in ("peak_rss_kib","cpu_user_s","cpu_sys_s","peak_threads","peak_fd")},
-                          cgroup_peak_bytes=read("cgroup.json").get("after",{}).get("memory.peak","").strip()))
+    cgroup=read("cgroup.json").get("after",{})
+    event_counts=dict(l.split() for l in cgroup.get("memory.events","").splitlines())
+    process_samples=rows(path/"resources.csv") if not row.get("peak_rss_kib") and not details.get("peak_rss_kib") else []
+    if process_samples:
+        details["peak_rss_kib"]=max(int(s["rss_kib"]) for s in process_samples)
+        details["peak_threads"]=max(int(s["threads"]) for s in process_samples)
+        fd_samples=rows(path/"fd-samples.csv")
+        if fd_samples:
+            details["peak_fd"]=max(int(s["open_fds"]) for s in fd_samples)
+    resources.append(dict(
+        summary,
+        **{k:row.get(k) or details.get(k,"") for k in ("peak_rss_kib","cpu_user_s","cpu_sys_s","peak_threads","peak_fd")},
+        cgroup_peak_bytes=cgroup.get("memory.peak","").strip() or peak_sample.get("memory_peak",""),
+        cgroup_max_events=event_counts.get("max",peak_sample.get("memory_max_events","")),
+        cgroup_oom_kill=event_counts.get("oom_kill",peak_sample.get("oom_kill","")),
+        cgroup_anon_at_peak_sample_bytes=peak_sample.get("anon",""),
+        cgroup_file_at_peak_sample_bytes=peak_sample.get("file",""),
+    ))
     saved=read("supply.json")
     if not saved:
         saved=read("recovered-diagnostic.json").get("supply", [])

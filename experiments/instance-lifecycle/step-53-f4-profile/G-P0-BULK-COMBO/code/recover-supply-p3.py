@@ -28,15 +28,18 @@ for row in failures:
     if not log.is_file():
         continue
     data = {name: [] for name in prefixes.values()}
+    decoder = json.JSONDecoder()
     with log.open("rb") as f:
         for line in f:
             for prefix, key in prefixes.items():
-                if line.startswith(prefix):
+                _, found, payload = line.partition(prefix)
+                if found:
                     try:
-                        data[key].append(json.loads(line[len(prefix):]))
+                        data[key].append(decoder.raw_decode(payload.decode(errors="replace"))[0])
                     except ValueError:
                         pass
-                    break
-    with (directory / "recovered-diagnostic.json").open("x") as f:
+    pending = directory / "recovered-diagnostic.json.tmp"
+    with pending.open("w") as f:
         json.dump(data, f)
+    pending.replace(directory / "recovered-diagnostic.json")
     print(row["method"], row["group"], row["trial"], len(data["supply"]), len(data["offer"]), flush=True)
