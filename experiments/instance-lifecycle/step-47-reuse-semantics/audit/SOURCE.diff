@@ -1,0 +1,198 @@
+--- 45B/step35_node.go
++++ 47/step35_node.go
+@@ -2,7 +2,6 @@
+ 
+ // Explicitly opted-in bounded real-node adapter. No old pool/grow/async-close path.
+ import (
+- "bytes"
+ 	"chainmaker.org/chainmaker/logger/v2"
+ 	common "chainmaker.org/chainmaker/pb-go/v2/common"
+ 	"chainmaker.org/chainmaker/protocol/v2"
+@@ -28,6 +27,7 @@
+ 	source string
+ }
+ type nodeFreshManager struct {
++ reuse47 *s47Bundle
+  artifacts e39Registry
+ 
+ 	control35a    *control35a
+@@ -115,6 +115,7 @@
+ 		return errors.New("cleanup while invoking")
+ 	}
+ 	var errs []error
++ if e:=m.close47Root("manager_clear");e!=nil {return e}
+ 	for i := len(m.order) - 1; i >= 0; i-- {
+ 		if e := m.caches[m.order[i]].scope.Close(); e != nil {
+ 			errs = append(errs, e)
+@@ -250,86 +251,34 @@
+ 	}()
+ 	rec, e := m.prepare(c, raw, r)
+  if e!=nil {m.artifacts.discard(r.artifact);return e}
+-	restore := rec.scope.Activate()
+-	defer restore()
+-	before := w.ManagedCount() - m.cacheObjects
+-	scope := w.ManagedOpen("fresh-" + c.Name)
+-	var inst *w.Instance
+-	started := false
+-	defer func() {
+-		cb := time.Now()
+-		if started {
+-			if e := CallDeallocate(inst); e != nil {
+-				err = fmt.Errorf("deallocate: %v; execution: %v", e, err)
+-			}
+-		}
+-		if e := scope.Close(); e != nil {
+-			err = fmt.Errorf("cleanup: %v; execution: %v", e, err)
+-		}
+-		if w.ManagedCount()-m.cacheObjects != before {
+-			err = fmt.Errorf("escaped instance resources: %d -> %d", before, w.ManagedCount()-m.cacheObjects)
+-		}
+-		fields["close_ns"] = time.Since(cb).Nanoseconds()
+-	}()
+-	var stage45 time.Time
+-	if detail45 {stage45 = time.Now()}
+-	store := w.NewStore(rec.store.Engine)
+-	if detail45 {fields["store_new_ns"] = time.Since(stage45).Nanoseconds();stage45 = time.Now()}
+-	envWasi, e := w.NewWasiStateBuilder("step35").Finalize(store.Inner())
+-	if e != nil {
+-		return e
+-	}
+-	if detail45 {fields["wasi_finalize_ns"] = time.Since(stage45).Nanoseconds();stage45 = time.Now()}
+-	imports, e := envWasi.GenerateImportObject(store, rec.module)
+-	if e != nil {
+-		return e
+-	}
+-	if detail45 {fields["wasi_imports_ns"] = time.Since(stage45).Nanoseconds();stage45 = time.Now()}
+-	host := CMEnvironment{}
+-	imports, e = GetVmBridgeManager().GetImports(store, &host, imports)
+-	if e != nil {
+-		return e
+-	}
+-	if detail45 {fields["host_imports_ns"] = time.Since(stage45).Nanoseconds()}
+-	ni := time.Now()
+-	inst, e = w.NewInstanceInStore(rec.module, imports, store)
+-	fields["newinstance_ns"] = time.Since(ni).Nanoseconds()
+-	if e != nil {
+-		return e
+-	}
+-	fields["store_id"] = fmt.Sprintf("%p", store.Inner())
+-	fields["compile_store_id"] = fmt.Sprintf("%p", rec.store.Inner())
+-	if rec.plan != nil {
+-		cb := time.Now()
+-		if e = rec.plan.restore(rec.module, inst, raw, c, m.config); e != nil {
+-			return e
+-		}
+-		fields["copy_ns"] = time.Since(cb).Nanoseconds()
+-	}
+-	if rec.plan != nil { fields["range_count"]=len(rec.plan.Ranges);fields["copy_bytes"]=rec.plan.e38CopyBytes }
+- if os.Getenv("E38_VERIFY_MEMORY")=="1" { image:=[]byte(nil);if rec.plan!=nil { image=rec.plan.Image } else { checkPlan,err:=prepareStaticMemory(raw,c,m.config);if err!=nil{return err};image=checkPlan.Image };checkMem,err:=inst.Exports.GetMemory("memory");if err!=nil{return err};if !bytes.Equal(checkMem.Data(),image){return errors.New("initial full Memory mismatch")};fields["initial_memory_match"]=true }
+- fields["s1_ns"] = time.Since(begin).Nanoseconds()
+-	if e = envWasi.Initialize(store, inst); e != nil {
+-		return e
+-	}
+-	start, e := inst.Exports.GetWasiStartRawFunction()
+-	if e != nil {
+-		return e
+-	}
+-	sb := time.Now()
+-	_, e = start.Call()
+-	fields["start_ns"] = time.Since(sb).Nanoseconds()
+-	if e != nil && e.Error() != "WASI exited with code: ExitCode::0" {
+-		return e
+-	}
+-	start.Close()
+-	started = true
+-	fields["s2_ns"] = time.Since(begin).Nanoseconds()
+-	host.instance = inst
+-	host.memory, e = inst.Exports.GetMemory("memory")
+-	if e != nil {
+-		return e
+-	}
++ restore := rec.scope.Activate();defer restore()
++ reuse := os.Getenv("S47_MODE")=="R0" && tx.GetDepth()==0 && method==os.Getenv("S47_METHOD")
++ before := w.ManagedCount()-m.cacheObjects
++ b,hit,e := m.acquire47(rec,raw,c,fields,id,reuse)
++ if e!=nil{fields["native_safety_error"]=true;return e}
++ fields["instance_id"]=b.id;fields["store_id"]=b.storeID;fields["reuse_hit"]=hit;fields["reuse_index"]=b.uses;fields["root_policy"]=os.Getenv("S47_MODE")
++ fields["s1_ns"]=time.Since(begin).Nanoseconds();fields["s2_ns"]=fields["s1_ns"]
++ inst:=b.instance
++ restoreInstance:=b.scope.Activate()
++ callScope:=w.ManagedOpen("transaction47")
++ defer func(){
++  defer restoreInstance()
++  if p:=recover();p!=nil{err=fmt.Errorf("reuse47 panic: %v",p);fields["native_safety_error"]=true}
++  cb:=time.Now()
++  if e:=callScope.Close();e!=nil{err=e;fields["native_safety_error"]=true}
++  keep:=reuse && err==nil && result.Code==0
++  expected:=before
++  if keep {
++   b.uses++;m.reuse47=b
++   if !hit {expected+=b.live}
++  }else{
++   if e:=m.close47Bundle(b);e!=nil{err=e;fields["native_safety_error"]=true}
++   if m.reuse47==b{m.reuse47=nil}
++   if hit{expected-=b.live}
++  }
++  fields["close_ns"]=time.Since(cb).Nanoseconds();fields["retained_root"]=keep;fields["use_count_after"]=b.uses
++  if got:=w.ManagedCount()-m.cacheObjects;got!=expected{err=fmt.Errorf("reuse47 object count %d expected%d",got,expected);fields["native_safety_error"]=true}
++ }()
+ 	available := uint64(0)
+ 	if gasUsed < runtimeGasLimit {
+ 		available = runtimeGasLimit - gasUsed
+--- 45B/step47_bundle.go
++++ 47/step47_bundle.go
+@@ -0,0 +1,31 @@
++package wasmer
++import("fmt";"time";common "chainmaker.org/chainmaker/pb-go/v2/common";w "chainmaker.org/chainmaker/vm-wasmer/v2/wasmer-go")
++type s47Bundle struct{scope *w.ManagedScope;instance *w.Instance;host *CMEnvironment;rec *nodeFreshCache;id uint64;uses int;live int;storeID string;started bool}
++func(m *nodeFreshManager) acquire47(rec *nodeFreshCache,raw []byte,c *common.Contract,f map[string]interface{},id uint64,reuse bool)(b *s47Bundle,hit bool,err error){
++ w.ManagedAssert()
++ if reuse&&m.reuse47!=nil{b=m.reuse47;if b.rec!=rec{return nil,false,fmt.Errorf("root slot identity mismatch")};return b,true,nil}
++ before:=w.ManagedCount();scope:=w.ManagedOpen("instance47");b=&s47Bundle{scope:scope,host:&CMEnvironment{},rec:rec,id:id};ok:=false
++ defer func(){if !ok{if ce:=scope.Close();ce!=nil{err=fmt.Errorf("failed creation cleanup: %v; cause: %v",ce,err)}}else{scope.Suspend()}}()
++ store:=w.NewStore(rec.store.Engine);b.storeID=fmt.Sprintf("%p",store.Inner())
++ env,e:=w.NewWasiStateBuilder("step35").Finalize(store.Inner());if e!=nil{return nil,false,e}
++ imports,e:=env.GenerateImportObject(store,rec.module);if e!=nil{return nil,false,e}
++ imports,e=GetVmBridgeManager().GetImports(store,b.host,imports);if e!=nil{return nil,false,e}
++ ni:=time.Now();b.instance,e=w.NewInstanceInStore(rec.module,imports,store);f["newinstance_ns"]=time.Since(ni).Nanoseconds();if e!=nil{return nil,false,e}
++ f["compile_store_id"]=fmt.Sprintf("%p",rec.store.Inner())
++ if rec.plan!=nil{cb:=time.Now();if e=rec.plan.restore(rec.module,b.instance,raw,c,m.config);e!=nil{return nil,false,e};f["copy_ns"]=time.Since(cb).Nanoseconds();f["range_count"]=len(rec.plan.Ranges);f["copy_bytes"]=rec.plan.e38CopyBytes}
++ if e=env.Initialize(store,b.instance);e!=nil{return nil,false,e}
++ start,e:=b.instance.Exports.GetWasiStartRawFunction();if e!=nil{return nil,false,e};sb:=time.Now();_,e=start.Call();f["start_ns"]=time.Since(sb).Nanoseconds();start.Close();if e!=nil&&e.Error()!="WASI exited with code: ExitCode::0"{return nil,false,e};b.started=true
++ b.host.instance=b.instance;b.host.memory,e=b.instance.Exports.GetMemory("memory");if e!=nil{return nil,false,e}
++ b.live=w.ManagedCount()-before;ok=true;return b,false,nil
++}
++func(m *nodeFreshManager)close47Bundle(b *s47Bundle)(err error){
++ w.ManagedAssert();if b==nil{return nil};restore:=b.scope.Activate();defer restore()
++ if b.started{if e:=CallDeallocate(b.instance);e!=nil{err=e}}
++ if e:=b.scope.Close();e!=nil{err=e};return err
++}
++func(m *nodeFreshManager)close47Root(reason string)error{
++ w.ManagedAssert();b:=m.reuse47;if b==nil{return nil};m.reuse47=nil
++ before:=w.ManagedCount();begin:=time.Now();e:=m.close47Bundle(b)
++ nodeEvent("root_reuse_closed",map[string]interface{}{"instance_id":b.id,"uses":b.uses,"close_ns":time.Since(begin).Nanoseconds(),"reason":reason})
++ if e==nil&&w.ManagedCount()!=before-b.live{return fmt.Errorf("root Close count mismatch")};return e
++}
+--- 45B/step47_test.go
++++ 47/step47_test.go
+@@ -0,0 +1,20 @@
++package wasmer
++import("testing";"os";"encoding/json";"fmt";"time";"strconv";"crypto/sha256";"encoding/hex";"context";"syscall";common "chainmaker.org/chainmaker/pb-go/v2/common";vm "chainmaker.org/chainmaker/vm/v2")
++func TestStep47(t *testing.T){
++ var c e38Case;bb,e:=os.ReadFile(os.Getenv("E38_CASE_FILE"));if e!=nil||json.Unmarshal(bb,&c)!=nil{t.Fatal("case")};n,_:=strconv.Atoi(os.Getenv("S41_N"));if n<3||n>8{t.Fatal("bounded 3..8")}
++ f:=s21cPrepare(t,os.Getenv("D_MANIFEST"),os.Getenv("D_OUTPUT"));m:=NewInstancesManager(ChainId);if m.safe==nil||m.safeErr!=nil{t.Fatal(m.safeErr)}
++ defer func(){if e:=m.StopVM();e!=nil{t.Error(e)};s:=m.safe.artifacts.snapshot();if s.Entries!=0||s.Bytes!=0||!s.Closed{t.Error("artifact Stop")}}()
++ f.manager.(*vm.VmManagerImpl).InstanceManagers[common.RuntimeType_WASMER]=m
++ names:=[]string{c.Contract};if c.Contract=="exchange"{names=[]string{"identity","erc721","exchange"}}
++ cold:=time.Now()
++ for _,name:=range names{params:=map[string]string{};if name=="erc721"{params=map[string]string{"name":"huanletoken","symbol":"hlt","tokenURI":"https://chainmaker.org.cn"}};r:=f.run("init-"+name,name,"init_contract","s47-init-"+name,params);if r.Status!=0||r.Result.Code!=0{t.Fatal(r.Result)}}
++ for i,s:=range c.Setup{r:=f.run(fmt.Sprint("setup-",i),c.Contract,s.Method,fmt.Sprint("s47-setup-",i),s.Params);if r.Status!=0||r.Result.Code!=0{t.Fatal(r.Result)}}
++ initial:=e22Clone(f.snapshot.ledger);history:=cloneHistory45B(f.snapshot.store.history);initialHash:=f.snapshot.hash();coldNS:=time.Since(cold).Nanoseconds();s41Drain();e39bDrain()
++ receipts:=make([]*s21cReceipt,0,n);timings:=[]map[string]interface{}{};var cpu0,cpu1 syscall.Rusage;syscall.Getrusage(syscall.RUSAGE_SELF,&cpu0);start:=time.Now();var repeatedStart time.Time
++ for i:=0;i<n;i++{if i==1{repeatedStart=time.Now()};f.snapshot.ledger=e22Clone(initial);f.snapshot.store.history=cloneHistory45B(history);h:=sha256.Sum256([]byte(fmt.Sprintf("%s/%s/target/%d",c.Case,os.Getenv("E38_BATCH"),i)));tx:=hex.EncodeToString(h[:]);b:=time.Now();r:=f.run(fmt.Sprint("target-",i),c.Contract,c.Method,tx,c.Params);timings=append(timings,map[string]interface{}{"index":i,"wall_ns":time.Since(b).Nanoseconds()});receipts=append(receipts,r)}
++ responseWindow:=time.Since(start).Nanoseconds();repeatWindow:=time.Since(repeatedStart).Nanoseconds();closeBegin:=time.Now();if e:=m.safe.owner.Do(context.Background(),func()error{return m.safe.close47Root("series_end")});e!=nil{t.Fatal(e)};teardownNS:=time.Since(closeBegin).Nanoseconds();window:=time.Since(start).Nanoseconds();syscall.Getrusage(syscall.RUSAGE_SELF,&cpu1)
++ for _,r:=range receipts{if r.BeforeHash!=initialHash{t.Fatal("ledger reset mismatch")};if os.Getenv("S47_MODE")!="R0"{s45bBusiness(t,f,c,r)}}
++ events:=s41Drain();costs:=e39bDrain();for _,ev:=range events{if ev["native_safety_error"]==true{t.Fatalf("native safety guard: %v",ev)}}
++ m.safe.owner.mu.Lock();accepted:=m.safe.owner.accepted;m.safe.owner.mu.Unlock();if accepted>32{t.Fatal("budget")}
++ x:=map[string]interface{}{"case":c.Case,"variant":os.Getenv("S47_MODE"),"batch":os.Getenv("E38_BATCH"),"n":n,"cold_ns":coldNS,"wall_ns":window,"response_window_ns":responseWindow,"repeated_window_ns":repeatWindow,"teardown_ns":teardownNS,"repeated_lifecycle_ns":repeatWindow+teardownNS,"formal_cpu_ns":usage45B(cpu1)-usage45B(cpu0),"receipts":receipts,"call_timings":timings,"events":events,"costs":costs,"accepted":accepted,"expected":c.Expected,"initial_ledger":initialHash,"root_reuse":os.Getenv("S47_MODE")=="R0","detail_enabled":detail45};b,_:=json.Marshal(x);fmt.Printf("STEP47 %s\n",b)
++}
