@@ -571,8 +571,8 @@ type vmPool struct {
 	// the corresponding contract info
 	contractId *commonPb.Contract
 	byteCode   []byte
-	// engine is shared by all instances; template store is used only to compile
-	// Module and as the Engine source for CloneStore (one Store per instance).
+	// engine and store are shared by every instance in this contract pool.
+	// The store is closed only when the pool itself shuts down.
 	engine        *wasmergo.Engine
 	store         *wasmergo.Store
 	module        *wasmergo.Module
@@ -614,7 +614,7 @@ type wrappedInstance struct {
 	id string
 	// wasmergo instance provided by wasmer
 	wasmInstance *wasmergo.Instance
-	// store is private to this instance (cloned from the pool template Store).
+	// store is the pool's shared Store. CloseInstance must not close it.
 	store *wasmergo.Store
 	// wasiEnv is destroyed on CloseInstance via wasi_env_delete.
 	wasiEnv *wasmergo.WasiEnvironment
@@ -719,10 +719,8 @@ func (p *vmPool) CloseInstance(instance *wrappedInstance) {
 		instance.wasiEnv.Close()
 		instance.wasiEnv = nil
 	}
-	if instance.store != nil {
-		instance.store.Close()
-		instance.store = nil
-	}
+	// The Store belongs to the pool and is still used by other instances.
+	instance.store = nil
 	// CM_WASMER_CLOSE_DRAIN_TRIM: "0"/"false"/"off" skips drain+trim (A/B experiments).
 	// Default: enabled (drain coroutine stack pool + glibc malloc_trim).
 	if closeDrainTrimEnabled() {
@@ -1310,10 +1308,8 @@ func (p *vmPool) shouldDiscard(instance *wrappedInstance) bool {
 
 func (p *vmPool) NewInstanceFromByteCode() (*wrappedInstance, error) {
 	vb := GetVmBridgeManager()
-	store := wasmergo.CloneStore(p.store)
-	wasmInstance, err := vb.NewWasmInstance(store, p.byteCode)
+	wasmInstance, err := vb.NewWasmInstance(p.store, p.byteCode)
 	if err != nil {
-		store.Close()
 		p.log.Errorf("newInstanceFromByteCode fail: %s", err.Error())
 		return nil, err
 	}
@@ -1321,7 +1317,7 @@ func (p *vmPool) NewInstanceFromByteCode() (*wrappedInstance, error) {
 	instance := &wrappedInstance{
 		id:           uuid.GetUUID(),
 		wasmInstance: wasmInstance,
-		store:        store,
+		store:        p.store,
 		lastUseTime:  utils.CurrentTimeMillisSeconds(),
 		createTime:   utils.CurrentTimeMillisSeconds(),
 		errCount:     0,
@@ -1341,33 +1337,29 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 		memory:   nil,
 	}
 
-	// One Store per instance; Module/Engine stay shared on the pool.
-	store := wasmergo.CloneStore(p.store)
+	// All instances in this pool share p.store. Do not close it on failure.
+	store := p.store
 
 	wasiEnv, err := p.newWasiEnv(store)
 	if err != nil {
-		store.Close()
 		return nil, fmt.Errorf("create WASI environment: %w", err)
 	}
 
 	importObject, err := wasiEnv.GenerateImportObject(store, p.module)
 	if err != nil {
 		p.deleteWasiEnv(wasiEnv)
-		store.Close()
 		return nil, err
 	}
 
 	imports, err := vb.GetImports(store, &env, importObject)
 	if imports == nil && err != nil {
 		p.deleteWasiEnv(wasiEnv)
-		store.Close()
 		return nil, errors.New("get imports failed when new instance from module, because of " + err.Error())
 	}
 
 	wasmInstance, err := wasmergo.NewInstanceByStore(p.module, imports, store)
 	if err != nil {
 		p.deleteWasiEnv(wasiEnv)
-		store.Close()
 		p.log.Errorf("newInstanceFromModule fail: %s", err.Error())
 		return nil, err
 	}
@@ -1377,7 +1369,6 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 		if err = p.copyPlan.restore(p.module, wasmInstance, p.byteCode, p.contractId, "cvw-copy-C0"); err != nil {
 			wasmInstance.Close()
 			p.deleteWasiEnv(wasiEnv)
-			store.Close()
 			return nil, err
 		}
 	}
@@ -1385,7 +1376,6 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 	if err != nil {
 		wasmInstance.Close()
 		p.deleteWasiEnv(wasiEnv)
-		store.Close()
 		return nil, err
 	}
 	// 如果有wasi，获取并执行 WASI start 函数
