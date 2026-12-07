@@ -41,6 +41,10 @@ const (
 	defaultApplyThreshold = 100
 	// if wasmer instance invoke error more than N times, should close and discard this instance
 	defaultDiscardCount = 10
+	// max recycled wasiEnvs kept per contract pool. Cap is a safety net against
+	// unbounded Tokio runtime accumulation if release/acquire ordering regresses;
+	// steady-state freelist stays near concurrent discard depth (≤ pool size).
+	defaultWasiFreelistMax = 10
 )
 
 var (
@@ -599,6 +603,17 @@ type vmPool struct {
 	removeInstanceC chan struct{}
 	addInstanceC    chan struct{}
 	log             *logger.CMLogger
+	// freeWasiEnvs recycles WASI environments across wasm instance recreate.
+	// Each Finalize creates a dedicated Tokio multi-thread runtime (~nproc workers)
+	// that packaged libwasmer does not reclaim on wasi_env_delete; recycling avoids
+	// spawning a new runtime on every discard/grow. One wasiEnv is bound to at most
+	// one live wasm instance at a time (serial reuse).
+	wasiMu       sync.Mutex
+	freeWasiEnvs []*wasmergo.WasiEnvironment
+	// wasiEnv acquire counters (production reuse proof via system.log)
+	wasiFromFreelist uint64 // atomic
+	wasiFinalizeNew  uint64 // atomic
+	wasiFreelistDrop uint64 // atomic: release rejected by freelist cap
 
 	// Process isolation (optional): one warm worker per contract hosts many instances.
 	processIsolation bool
@@ -616,7 +631,8 @@ type wrappedInstance struct {
 	wasmInstance *wasmergo.Instance
 	// store is the pool's shared Store. CloseInstance must not close it.
 	store *wasmergo.Store
-	// wasiEnv is destroyed on CloseInstance via wasi_env_delete.
+	// wasiEnv is recycled into the pool freelist on CloseInstance.
+	// It is not deleted: wasi_env_delete does not reclaim the Tokio workers.
 	wasiEnv *wasmergo.WasiEnvironment
 	// processWorker / processInstID set when CHAINMAKER_WASMER_PROCESS_ISOLATION=1
 	processWorker *processWorker
@@ -696,7 +712,10 @@ func (p *vmPool) NewInstance() (*wrappedInstance, error) {
 	return p.newInstanceFromModule()
 }
 
-// CloseInstance closes the wasm instance, its WASI env, and its private Store.
+// CloseInstance closes the wasm instance and recycles its wasiEnv into the pool.
+// Do not call wasi_env_delete here: packaged Wasmer does not reclaim Tokio worker
+// threads after delete; freelist reuse keeps Threads flat across discard/recreate.
+// The Store belongs to the pool and is closed only when the pool shuts down.
 func (p *vmPool) CloseInstance(instance *wrappedInstance) {
 	if instance == nil {
 		return
@@ -716,7 +735,7 @@ func (p *vmPool) CloseInstance(instance *wrappedInstance) {
 		instance.wasmInstance = nil
 	}
 	if instance.wasiEnv != nil {
-		instance.wasiEnv.Close()
+		p.releaseWasiEnv(instance.wasiEnv)
 		instance.wasiEnv = nil
 	}
 	// The Store belongs to the pool and is still used by other instances.
@@ -748,6 +767,64 @@ func (p *vmPool) deleteWasiEnv(env *wasmergo.WasiEnvironment) {
 	if env != nil {
 		env.Close()
 	}
+}
+
+func (p *vmPool) acquireWasiEnv() (*wasmergo.WasiEnvironment, error) {
+	key := p.contractKey()
+	p.wasiMu.Lock()
+	if n := len(p.freeWasiEnvs); n > 0 {
+		env := p.freeWasiEnvs[n-1]
+		p.freeWasiEnvs = p.freeWasiEnvs[:n-1]
+		remain := len(p.freeWasiEnvs)
+		p.wasiMu.Unlock()
+		from := atomic.AddUint64(&p.wasiFromFreelist, 1)
+		p.log.Infof("[%s] wasiEnv acquire from_freelist freelist_len=%d total_from_freelist=%d total_finalize_new=%d",
+			key, remain, from, atomic.LoadUint64(&p.wasiFinalizeNew))
+		return env, nil
+	}
+	p.wasiMu.Unlock()
+
+	env, err := wasmergo.NewWasiStateBuilder("wasi-program").Finalize(p.store.Inner())
+	if err != nil {
+		return nil, err
+	}
+	neu := atomic.AddUint64(&p.wasiFinalizeNew, 1)
+	p.log.Infof("[%s] wasiEnv acquire finalize_new freelist_len=0 total_from_freelist=%d total_finalize_new=%d",
+		key, atomic.LoadUint64(&p.wasiFromFreelist), neu)
+	return env, nil
+}
+
+func (p *vmPool) releaseWasiEnv(env *wasmergo.WasiEnvironment) {
+	if env == nil {
+		return
+	}
+	key := p.contractKey()
+	p.wasiMu.Lock()
+	if len(p.freeWasiEnvs) >= defaultWasiFreelistMax {
+		p.wasiMu.Unlock()
+		drop := atomic.AddUint64(&p.wasiFreelistDrop, 1)
+		// Abandon excess env (GC may finalize). wasi_env_delete does not reclaim
+		// Tokio workers; dropping prevents unbounded freelist growth under fault.
+		p.log.Warnf("[%s] wasiEnv freelist_drop cap=%d total_drop=%d total_from_freelist=%d total_finalize_new=%d",
+			key, defaultWasiFreelistMax, drop,
+			atomic.LoadUint64(&p.wasiFromFreelist), atomic.LoadUint64(&p.wasiFinalizeNew))
+		return
+	}
+	p.freeWasiEnvs = append(p.freeWasiEnvs, env)
+	remain := len(p.freeWasiEnvs)
+	p.wasiMu.Unlock()
+	p.log.Debugf("[%s] wasiEnv release freelist_len=%d", key, remain)
+}
+
+// WasiEnvStats returns freelist reuse counters for probes / diagnostics.
+func (p *vmPool) WasiEnvStats() (fromFreelist, finalizeNew, freelistDrop uint64, freelistLen int) {
+	p.wasiMu.Lock()
+	freelistLen = len(p.freeWasiEnvs)
+	p.wasiMu.Unlock()
+	return atomic.LoadUint64(&p.wasiFromFreelist),
+		atomic.LoadUint64(&p.wasiFinalizeNew),
+		atomic.LoadUint64(&p.wasiFreelistDrop),
+		freelistLen
 }
 
 func (p *vmPool) contractKey() string {
@@ -1174,6 +1251,11 @@ func (p *vmPool) startRefreshingLoop() {
 			}
 		poolDrained:
 			close(p.instances)
+			// Drop freelist refs; GC finalizers may call wasi_env_delete (threads
+			// still may not reclaim — process is shutting this pool down).
+			p.wasiMu.Lock()
+			p.freeWasiEnvs = nil
+			p.wasiMu.Unlock()
 			p.module.Close()
 			p.store.Close()
 			if p.engine != nil {
@@ -1190,6 +1272,7 @@ func (p *vmPool) startRefreshingLoop() {
 				p.releaseInstanceSlot()
 			}
 			close(p.instances)
+			// Keep recycled wasiEnvs across reset; grow() will reuse them.
 			p.instances = make(chan *wrappedInstance, defaultMaxSize)
 			p.grow(defaultMinSize)
 		case <-p.removeInstanceC:
@@ -1340,26 +1423,26 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 	// All instances in this pool share p.store. Do not close it on failure.
 	store := p.store
 
-	wasiEnv, err := p.newWasiEnv(store)
+	wasiEnv, err := p.acquireWasiEnv()
 	if err != nil {
 		return nil, fmt.Errorf("create WASI environment: %w", err)
 	}
 
 	importObject, err := wasiEnv.GenerateImportObject(store, p.module)
 	if err != nil {
-		p.deleteWasiEnv(wasiEnv)
+		p.releaseWasiEnv(wasiEnv)
 		return nil, err
 	}
 
 	imports, err := vb.GetImports(store, &env, importObject)
 	if imports == nil && err != nil {
-		p.deleteWasiEnv(wasiEnv)
+		p.releaseWasiEnv(wasiEnv)
 		return nil, errors.New("get imports failed when new instance from module, because of " + err.Error())
 	}
 
 	wasmInstance, err := wasmergo.NewInstanceByStore(p.module, imports, store)
 	if err != nil {
-		p.deleteWasiEnv(wasiEnv)
+		p.releaseWasiEnv(wasiEnv)
 		p.log.Errorf("newInstanceFromModule fail: %s", err.Error())
 		return nil, err
 	}
@@ -1368,14 +1451,14 @@ func (p *vmPool) newInstanceFromModule() (*wrappedInstance, error) {
 	if p.copyPlan != nil {
 		if err = p.copyPlan.restore(p.module, wasmInstance, p.byteCode, p.contractId, "cvw-copy-C0"); err != nil {
 			wasmInstance.Close()
-			p.deleteWasiEnv(wasiEnv)
+			p.releaseWasiEnv(wasiEnv)
 			return nil, err
 		}
 	}
 	err = wasiEnv.Initialize(store, wasmInstance)
 	if err != nil {
 		wasmInstance.Close()
-		p.deleteWasiEnv(wasiEnv)
+		p.releaseWasiEnv(wasiEnv)
 		return nil, err
 	}
 	// 如果有wasi，获取并执行 WASI start 函数
